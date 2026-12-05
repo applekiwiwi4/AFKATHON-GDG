@@ -30,7 +30,7 @@
 - [x] [P1] [@builder3] 재방문 자동 실행: 마지막 실행 후 24시간이 지났으면 보드 진입 시 자동 실행하고 "새로 찾은 공고 N건" 배지, 자동 실행 켜기·끄기 버튼. 검증: 마지막 실행 시각을 과거로 바꾸면 자동 실행됨
 - [ ] [P1] [@builder2] `src/features/profile/PasteJob.tsx`: 공고 원문 붙여넣기(placeholder) → `분석하기` 버튼 → 추출 결과와 적합도 미리보기 → `보드에 저장` 버튼. 검증: 저장한 공고가 보드와 상세에 나타남
 - [x] [P2] 공고 상세에서 `/api/plan` 호출·저장·다시 만들기 버튼, 할 일 체크 상태 저장, 초안 수정(textarea). 검증: 새로고침 후 체크와 수정 내용 유지
-- [ ] [P4] Firebase Hosting 설정(`firebase.json`, `npm run deploy`)과 `/api/**` rewrite, Cloud Run 배포 스크립트, README 초안(실행 방법, 첫 3줄에 누가·무엇을·왜). 검증: `npm run build` 산출물이 `dist/`에 생기고 README 명령이 그대로 동작
+- [x] [P4] Firebase Hosting 설정(`firebase.json`, `npm run deploy`)과 `/api/**` rewrite, Cloud Run 배포 스크립트, README 초안(실행 방법, 첫 3줄에 누가·무엇을·왜). 검증: `npm run build` 산출물이 `dist/`에 생기고 README 명령이 그대로 동작
 - [ ] [P1] [@builder5] 추출 정확도 측정: 예시 공고 6–8건의 사람이 확인한 정답(`src/sample/`) 대비 `/api/analyze` 추출의 필수·우대 스킬 일치율을 재는 스크립트(`scripts/eval-extract.mjs`). 검증: 일치율 숫자가 출력되고 `docs/PROGRESS.md` Log에 기록
 - [ ] [P1] [@builder4] 통합본에서 로봇 리허설 재실행(1280px)과 375px 스크린샷, 콘솔 에러 수집. 검증: 결과와 실패 지점을 TEAM.md에 담당 파트 대상 코멘트로
 

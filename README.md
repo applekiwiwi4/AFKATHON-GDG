@@ -31,11 +31,11 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # 적합도·저장소 단위 테스트
 npm run build      # dist/
-npm run server     # API 서버(:8080), GEMINI_API_KEY 없으면 예시 스냅샷·규칙 기반으로 동작
+npm run server     # API 서버(:8080, server/ 준비 후). 서버가 없어도 3단계는 예시 스냅샷·규칙 기반으로 동작
 ```
 
 ## 구조
 - 프런트: React + Vite + TypeScript, 해시 라우터, 저장은 브라우저 localStorage
 - 서버: Node(Cloud Run) + Gemini Flash. 키는 서버 환경변수에만 둔다
-- 배포: Firebase Hosting(`dist/`) + `/api/**` → Cloud Run (`npm run deploy`)
+- 배포: Firebase Hosting(`dist/`) + `/api/**` → Cloud Run (`npm run deploy`). 서버 배포 전에는 `npm run deploy:web:static`(정적만)
 - 기획: [docs/PRD.md](docs/PRD.md), 팀 분담: [docs/TEAM.md](docs/TEAM.md), 해커톤 하네스: [docs/HARNESS.md](docs/HARNESS.md)
