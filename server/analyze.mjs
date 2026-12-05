@@ -3,7 +3,7 @@ import { canonicalKey, validDeadline } from './plan.mjs';
 
 const requiredHeader = /^(?:지원\s*자격|자격\s*요건|필수\s*(?:요건|사항|스킬|자격|기술)|기본\s*자격|(?:minimum\s+|basic\s+)?qualifications|requirements|required(?:\s+skills)?)(?=\s|[:：]|$)/i;
 const preferredHeader = /^(?:우대\s*(?:사항|조건|요건|스킬|기술)|preferred(?:\s+(?:skills|qualifications))?|nice to have)(?=\s|[:：]|$)/i;
-const otherHeader = /^(?:주요\s*업무|담당\s*업무|복리후생|채용\s*절차|전형\s*(?:절차|방법)|근무\s*조건|responsibilities|benefits|hiring process)(?=\s|[:：]|$)/i;
+const otherHeader = /^(?:주요\s*업무|담당\s*업무|기술\s*스택|복리후생|채용\s*절차|전형\s*(?:절차|방법)|근무\s*조건|서류에 함께|responsibilities|benefits|hiring process|tech stack)(?=\s|[:：]|$)/i;
 const deadlinePattern = /(?:마감|접수\s*기간|deadline|closing date).*?(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})(?!\d)/i;
 const tech = [
   'JavaScript|자바스크립트', 'TypeScript|타입스크립트', 'React Native', 'React|React\\.js|리액트',
@@ -12,6 +12,7 @@ const tech = [
   'SQL', 'MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes',
   'Git', 'GitHub', 'Linux', 'REST API', 'GraphQL', 'Spring(?: Boot)?', 'Django', 'FastAPI', 'Figma',
   'Tailwind CSS', 'Zustand', 'React Query', 'TensorFlow', 'PyTorch', 'Pandas', 'NumPy', 'Excel',
+  'NestJS|Nest\\.js', 'CI/CD', 'Supabase', 'Vercel', 'Prisma', 'Cloudflare', 'Sentry', 'LLM', 'SEO',
 ].map((pattern) => [pattern.split('|')[0].replaceAll('\\', '').replaceAll(/\(\?:.*?\)\?/g, ''),
   new RegExp(`(?:^|[^A-Za-z0-9_])(?:${pattern})(?=$|[^A-Za-z0-9_])`, 'i')]);
 
@@ -37,7 +38,7 @@ function ruleFields(lines) {
   };
   let field;
   for (const quote of lines) {
-    let line = quote.replace(/^[#*\-•\s]+/, '');
+    let line = quote.replace(/^[#*\-•\s]+/, '').replace(/^[\[【]\s*(.*?)\s*[\]】]/, '$1: ');
     if (otherHeader.test(line)) field = undefined;
     for (const [section, header] of [['required', requiredHeader], ['preferred', preferredHeader]]) {
       if (!header.test(line)) continue;
@@ -58,7 +59,8 @@ function ruleFields(lines) {
 
 function groundedList(items, text) {
   if (!Array.isArray(items)) return [];
-  return items.flatMap(({ name, quote } = {}) => {
+  return items.flatMap((item) => {
+    const { name, quote } = item ?? {};
     if (typeof name !== 'string' || typeof quote !== 'string' || !name.trim() || !quote.trim() || !text.includes(quote.trim())) return [];
     const known = tech.find(([skill]) => canonicalKey(skill) === canonicalKey(name));
     if (known ? !known[1].test(quote) : !quote.toLowerCase().includes(name.trim().toLowerCase())) return [];
