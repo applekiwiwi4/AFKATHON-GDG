@@ -1,0 +1,28 @@
+.jm-job { max-width: 760px; margin: 0 auto; padding: 16px; box-sizing: border-box; }
+.jm-job__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin: 8px 0 12px; }
+.jm-job__head h1 { margin: 0; font-size: 1.4rem; }
+.jm-job__title { margin: 2px 0; font-size: 1rem; color: #334; overflow-wrap: anywhere; }
+.jm-job__score { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 14px; border-radius: 12px; background: #eef2ff; color: #3949ab; }
+.jm-job__score strong { font-size: 1.8rem; line-height: 1; }
+.jm-job__score span { font-size: .8rem; }
+.jm-sec { margin-top: 20px; }
+.jm-sec h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.jm-sec h3 { font-size: .9rem; margin: 10px 0 4px; color: #445; }
+.jm-table { width: 100%; border-collapse: collapse; font-size: .9rem; table-layout: fixed; }
+.jm-table th, .jm-table td { border: 1px solid #e2e4ea; padding: 8px; text-align: left; vertical-align: top; }
+.jm-table thead th { background: #f6f7fa; }
+.jm-table tbody th { width: 28%; font-weight: 600; }
+.jm-skill { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px; border-radius: 10px; font-size: .8rem; }
+.jm-skill.is-ok { background: #e8f5e9; color: #2e7d32; }
+.jm-skill.is-miss { background: #ffebee; color: #c62828; }
+.jm-todos { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.jm-todos li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #e2e4ea; border-radius: 10px; }
+.jm-todos label { display: flex; gap: 8px; align-items: flex-start; flex: 1; cursor: pointer; min-height: 28px; }
+.jm-todos input { width: 20px; height: 20px; margin-top: 1px; flex: none; }
+.jm-todos li.is-done span { text-decoration: line-through; color: #889; }
+.jm-draft { white-space: pre-wrap; font-family: inherit; font-size: .9rem; line-height: 1.6; background: #fafbfc; border: 1px solid #e2e4ea; border-radius: 10px; padding: 12px; margin: 0; overflow-wrap: anywhere; }
+.jm-job blockquote { margin: 4px 0; padding: 6px 10px; border-left: 3px solid #c5cae9; background: #f8f9fc; font-size: .85rem; color: #334; }
+@media (max-width: 420px) {
+  .jm-job { padding: 12px; }
+  .jm-table tbody th { width: 30%; }
+}
