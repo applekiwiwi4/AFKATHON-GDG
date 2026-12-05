@@ -27,7 +27,9 @@ function validDate(y: number, m: number, d: number): string | undefined {
   return `${y}-${pad(m)}-${pad(d)}`;
 }
 
-/** 줄 안의 마지막 날짜(기간이면 끝 날짜). 연도가 없으면 오늘 이후로 가장 가까운 해로 본다 */
+const PAST_DAYS_NEXT_YEAR = 60;
+
+/** 줄 안의 마지막 날짜(기간이면 끝 날짜). 연도가 없으면 올해, 60일 넘게 과거면 다음 해로 본다 */
 export function lastDateIn(line: string, today: Date = new Date()): string | undefined {
   const found: { at: number; date: string }[] = [];
   const full = /(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/g;
@@ -38,15 +40,30 @@ export function lastDateIn(line: string, today: Date = new Date()): string | und
     if (d) found.push({ at: m.index, date: d });
     taken.push([m.index, m.index + m[0].length]);
   }
+  // "26.12.24"처럼 점으로 쓴 두 자리 연도
+  const yy = /(\d{2})\.\s*(\d{1,2})\.\s*(\d{1,2})/g;
+  while ((m = yy.exec(line))) {
+    const at = m.index;
+    if (taken.some(([a, b]) => at >= a && at < b)) continue;
+    if (/[\d.]/.test(line[at - 1] ?? '') || /\d/.test(line[at + m[0].length] ?? '')) continue;
+    const d = validDate(2000 + +m[1], +m[2], +m[3]);
+    if (!d) continue;
+    found.push({ at, date: d });
+    taken.push([at, at + m[0].length]);
+  }
   const short = /(\d{1,2})\s*(?:월\s*|[./]\s*)(\d{1,2})\s*일?/g;
   while ((m = short.exec(line))) {
     const at = m.index;
     if (taken.some(([a, b]) => at >= a && at < b)) continue;
     if (/\d/.test(line[at - 1] ?? '') || /[\d:]/.test(line[at + m[0].length] ?? '')) continue;
+    // 연도가 없으면 올해로 읽되, 오늘보다 60일 넘게 과거면 다음 해로 본다(12월에 본 "1월 5일 마감").
+    // 며칠 전에 지난 날짜는 그대로 둬서 '마감'으로 보이게 한다(1년 뒤로 밀면 열린 공고처럼 보인다).
     const y = today.getFullYear();
     let d = validDate(y, +m[1], +m[2]);
-    const todayKey = `${y}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
-    if (d && d < todayKey) d = validDate(y + 1, +m[1], +m[2]);
+    if (d) {
+      const daysAgo = (Date.UTC(y, today.getMonth(), today.getDate()) - Date.UTC(y, +m[1] - 1, +m[2])) / 86_400_000;
+      if (daysAgo > PAST_DAYS_NEXT_YEAR) d = validDate(y + 1, +m[1], +m[2]);
+    }
     if (d) found.push({ at, date: d });
   }
   found.sort((a, b) => a.at - b.at);
