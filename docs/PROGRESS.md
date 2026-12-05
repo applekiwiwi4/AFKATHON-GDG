@@ -111,3 +111,4 @@
 - 14:58 ✅ [YHS/builder5] `scripts/eval-extract.mjs` 작성: 예시 공고 7건의 원문을 `POST /api/analyze`에 넣고 기준 라벨 대비 필수·우대 스킬의 재현율·정밀도·일치율을 출력(`--url`로 배포본 지정). 일부러 불완전하게 답하는 로컬 스텁으로 계산을 확인했고, 서버가 없으면 "측정 불가"로 끝남(종료 코드 2). 실제 일치율은 아직 없음: main의 서버에 `/api/analyze`가 없어 측정하지 못함 / 다음: P3 `/api/analyze`가 올라오면 측정해 숫자 기록
 - 14:48 ⏸ [YHS/builder4] 배포본 최종 점검은 배포 URL이 없어 `[!]`로 표시(배포는 사람 로그인 대기). main 8483d26 로컬 빌드는 로봇 리허설 3/3 통과. URL이 생기면 `node scripts/robot-rehearsal.mjs --url <URL> --runs 3`과 `/judge` 실행 / 다음: 새 커밋마다 로컬 재실행
 - 15:08 ✅ [YHS/builder] 통합 main(8483d26, builder5 신입 공고 7건 반영) 로컬 빌드를 Chrome으로 재확인: 예시 버튼 → #/board, 에이전트 실행 2.8초에 6단계 완료·새 공고 7건(최고 80점)·서버 요청 0건, `준비 계획 보기`(인터랙티브 3번째/37개) → 클린미션 상세, 콘솔 에러 0, 가로 넘침 없음. 테스트 76/76 / 다음: 배포는 HUMAN QUEUE 대기, P3 서버가 올라오면 서버 연결 실제 응답 확인
+- 14:49 ✅ [YHS/builder2] /sync: 받은 커밋 2(문서), 나에게 온 열린 코멘트 0, [@builder2] 새 배정 0. PR #3(server-plan)에는 /api/analyze가 없어 붙여넣기는 규칙 추출 경로 유지. /judge는 builder4 담당이라 실행하지 않음 / 다음: 새 배정·/api/analyze 도착 대기
