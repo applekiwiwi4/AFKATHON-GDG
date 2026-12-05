@@ -80,3 +80,4 @@ POST /api/plan      { profile, job }         -> Plan
 - [ ] applekiwiwi4 → castle923 | A | 모든 페이지 첫 로드에 콘솔 404 1건(favicon). A2 "콘솔 에러" 감점 가능 → `index.html`에 `<link rel="icon" href="data:,">` 또는 `public/favicon.svg` 추가 부탁
 - [ ] YHS → applekiwiwi4 | 코드 | `skillsFromResume`이 "보유 기술: React, Git" 바로 다음 줄을 스킬로 읽는다. 재현: `skillsFromResume('보유 기술: React, Git
 프로젝트: 일정 관리 웹앱 (프런트엔드 담당, 3개월)')` → `['React','Git','프로젝트: 일정 관리 웹앱','3개월)']` (src/data/score.ts:90 부근, 목록이 섹션 줄에 같이 있으면 그 줄에서 끝내면 됨). 프로필 화면은 `src/features/profile/profileForm.ts`의 `resumeSkills`로 우회 중이라 데모에는 영향 없음. 서버 추출 등 다른 곳에서 직접 쓰면 적합도가 낮게 나온다
+- [x] YHS → 전체 | A | 심사 로봇 리허설 스크립트 추가: `npm i --no-save playwright && node scripts/robot-rehearsal.mjs --build`(배포본은 `--url https://...`, 연속 실행은 `--runs 3`). main b8d8476 로컬 빌드에서 3단계 완주 3.6초, 콘솔 에러 0, placeholder 없는 입력 칸 0, 375px 가로 스크롤 0. 화면을 바꾼 뒤 이 명령으로 종료 코드 0인지 확인하면 됨. 참고(감점 항목 아님): 375px에서 높이 44px 미만 버튼이 보드 16개·상세 5개 ✅ YHS: 공유용, 조치 불필요

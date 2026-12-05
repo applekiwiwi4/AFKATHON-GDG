@@ -18,7 +18,7 @@
 - [ ] [P3] `server/index.mjs`: `GET /healthz`, `POST /api/plan`(규칙 기반 계획: 부족 스킬별 할 일 + 마감 역산, `source: 'rule'`). 검증: 키 없이 curl 200
 - [x] [P2] `src/features/job/JobDetailPage.tsx`: 적합도 대조표(충족·부족, 필수·우대), 근거 문장과 출처 링크, 할 일 체크리스트, 지원동기 초안 영역. 검증: 예시 공고에서 대조표와 할 일이 표시됨
 - [ ] [P4] 각 파트 화면을 라우터에 연결하고 3단계 플로우(예시 체험 → 에이전트 실행 → 준비 계획 보기)가 끝까지 도는지 확인. 검증: `demo-qa`로 콘솔 에러 0
-- [ ] [P1] [@builder4] 심사 로봇 조건 리허설 스크립트(`scripts/robot-rehearsal.mjs`, Playwright): `button`/`a`만 누르고 placeholder로만 입력 칸을 찾아 3단계를 3분 안에 완주, 인터랙티브 요소 60개 안에 핵심 버튼이 있는지와 placeholder 없는 입력 칸을 보고. 소스는 고치지 않고 결과를 `docs/PROGRESS.md` Log와 TEAM.md 코멘트로 남긴다. 검증: 로컬 빌드에서 스크립트가 통과 또는 실패 사유를 출력
+- [x] [P1] [@builder4] 심사 로봇 조건 리허설 스크립트(`scripts/robot-rehearsal.mjs`, Playwright): `button`/`a`만 누르고 placeholder로만 입력 칸을 찾아 3단계를 3분 안에 완주, 인터랙티브 요소 60개 안에 핵심 버튼이 있는지와 placeholder 없는 입력 칸을 보고. 소스는 고치지 않고 결과를 `docs/PROGRESS.md` Log와 TEAM.md 코멘트로 남긴다. 검증: 로컬 빌드에서 스크립트가 통과 또는 실패 사유를 출력
 
 - [x] [P2] (데모 차단 대응) 14:55까지 main에 P1 `src/features/run/AgentRunPanel.tsx`·`src/sample/`·HomePage가 없으면 `team/applekiwiwi4/sample-run` 브랜치에 최소 대체본(예시 프로필 버튼·예시 실행기 6단계 로그·스냅샷 공고)을 만들어 PR, TEAM.md에 YHS 대상 코멘트. P1 커밋이 들어오면 대신 통합 3단계 E2E(Edge+playwright-core) 검증만. 검증: 로컬 빌드에서 버튼 3번으로 상세까지 도달
 
