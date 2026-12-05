@@ -21,7 +21,7 @@
 - [ ] 소개 영상 외부 공개 링크 — 16:46 익명 접근 확인: 저장소·blob·raw 링크 모두 404(저장소 PRIVATE). 대안으로 `public/demo.webm`을 앱에 포함(main 반영) → 재배포되면 https://test-1a91c.web.app/demo.webm 로 접근 가능
 - [x] 로컬 Git 이력의 `.env` 계열은 `.env.example`만 확인. Google/Gemini 키 패턴과 일치한 커밋 없음(값 출력 없이 검색).
 - [x] 최종 통합본 검증 (16:35, main fe6a23c): `npm run build`, `npm test` 100/100, `node --test server/*.test.mjs` 11/11, 로컬 미리보기 3단계 완주·콘솔 0, 보드 요소 46개·첫 `준비 계획 보기` 7번째·placeholder 누락 0·가로 넘침 0. 키 패턴 커밋 0
-- [ ] 최종 통합본 재배포 (firebase 로그인된 PC에서 `npm run deploy:web:static`, TEAM.md 요청) → 배포본 재확인
+- [ ] 최종 통합본 재배포 — **사용자 승인 대기**(17:00 정정: 에이전트는 실행하지 않음). 준비물은 아래 '배포 직전 준비 상태'
 - [x] 최종 커밋·push
 - [ ] 제출 폼 입력 (사람)
 
@@ -47,3 +47,15 @@
 | 비밀정보 | `git log -p --all`에서 키 패턴 검색 | 0건 |
 
 주의: 공개 배포본(16:26 빌드)에는 정렬 전환·"또는" 요건·캘린더 내보내기·대시보드 타일(9198a08)이 아직 없다. 재배포 후 배포본 3단계를 다시 검증한다.
+
+## 배포 직전 준비 상태 (17:00, main d1d822d, 실행하지 않음)
+
+| 항목 | 상태 |
+|---|---|
+| 산출물 | `npm run build` → `dist/` 1.4MB: `index.html`, `assets/index-BuqAmYGH.js`, `assets/index-BKaG-gLT.css`, `demo.webm`(소개 영상 55.6초) |
+| 테스트 | `npm test` 100/100, `node --test server/*.test.mjs` 11/11 |
+| 로컬 3단계 (예시 데이터, 새 localStorage, 로그인 없음) | `예시 프로필로 체험하기` → `에이전트 실행`(카드 8건) → `준비 계획 보기`(#/job/wanted-401555: 대조표·할 일·초안·캘린더 내보내기) 완주, 콘솔 오류 0, 요소 46개 중 실행 1번째·첫 준비 계획 보기 7번째, 가로 넘침 0, `/demo.webm` 200 video/webm |
+| 배포 명령(승인 후, firebase 로그인 PC) | `npm run deploy:web:static` (사이트 test-1a91c, `firebase.static.json`) |
+| 배포 후 확인 | 로그인 없이 새 창에서 위 3단계, `https://test-1a91c.web.app/demo.webm` 재생 |
+| 남은 승인 | ① 재배포 실행 ② 저장소 공개 여부(현재 PRIVATE, 익명 404) ③ (선택, 보류) 서버 API 배포 |
+| 현재 공개본 | 16:26 빌드: 3단계는 통과 상태(15:29·15:31 검증). 정렬·"또는"·캘린더·대시보드 타일·영상 링크는 미포함 |

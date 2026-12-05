@@ -58,20 +58,21 @@
   - 제안 해결책(1분): applekiwiwi4 Claude 세션 프롬프트에 `! npx -y firebase-tools login` → test-1a91c 권한 있는 Google 계정으로 로그인. 이후 에이전트가 사이트 생성·배포·E2E·README 기입
   - 대안: YHS PC에서 위 'Firebase 사이트 생성 1회' 절차
 
-- [ ] [긴급] 최종 통합본 재배포 (castle923, 16:47)
+- [ ] [긴급·승인 대기] 최종 통합본 재배포 (castle923, 16:47 / 17:00 사용자 정정으로 에이전트 실행 보류, 사용자 승인 필요)
   - 명령: `git pull` → `npm ci` → `npm run deploy:web:static` (firebase 로그인된 PC, 기본 사이트 test-1a91c)
   - 승인·사람이 필요한 이유: 이 PC는 `firebase login:list` 결과 "No authorized accounts". 로그인은 브라우저 인증이라 에이전트가 할 수 없음. 재시도·우회하지 않음
   - 효과: 정렬 전환·"또는" 요건·캘린더 내보내기·대시보드 타일·`/demo.webm` 영상 공개
-- [ ] [긴급] 저장소 공개 여부 결정 (castle923, 16:47)
+- [ ] [긴급·승인 대기] 저장소 공개 여부 결정 (castle923, 16:47 / 공개 전환은 에이전트 실행 안 함)
   - 현황: https://github.com/applekiwiwi4/AFKATHON-GDG 익명 접근 404(PRIVATE). 심사관이 저장소 URL로 README를 읽는다면 못 읽음
   - 명령(소유자 applekiwiwi4만): `gh repo edit applekiwiwi4/AFKATHON-GDG --visibility public --accept-visibility-change-consequences` 또는 GitHub Settings → Danger Zone → Change visibility
   - 승인 필요 이유: 외부 공개(되돌려도 캐시될 수 있음), 프로젝트 설정에서 `gh repo edit`은 deny. 에이전트는 실행하지 않음
   - 대안: 공개 안 하면 제출 폼에 README 내용을 직접 붙이고, 영상은 재배포 후 https://test-1a91c.web.app/demo.webm 사용
-- [ ] [보통] 서버 API 배포(선택) (castle923, 16:47)
+- [ ] [보통·보류] 서버 API 배포(선택) (castle923, 16:47 / 모델·API 설정 변경 보류 지시로 이번 작업 범위 밖)
   - 명령: gcloud 설치·`gcloud auth login` → `gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com` → `npm run deploy:api` → `npm run deploy:web`
   - 승인 필요 이유: GCP 과금($5 크레딧)·API 활성화, 설정상 `gcloud run deploy`·`gcloud services enable`은 ask. 이 PC에 gcloud 없음. 데모 3단계에는 불필요
 
 ## Decisions (AFK 중 Claude가 내린 결정)
+- 17:00 castle923: 사용자 정정(16:49)에 따라 배포·업로드·공개 전환은 실행하지 않고 배포 직전 산출물만 준비. 모델·API·설정 변경 보류(15:20 모델명 변경분은 되돌리지 않고 현 상태 유지). QA 서버 잔여 프로세스는 강제 종료 금지 지시로 남겨 둠
 - 14:55 jds: Google Grounding 검색은 제공 조건의 검색 제안 동반 표시와 저장 제한을 적용한 뒤 공개 사용. 현 제출 데모는 기존 정적 스냅샷 경로로 검증. 공식 조건은 https://aistudio.google.com/docs/terms#grounding-with-google-search.
 - 14:53 jds: Gemini 준비 계획에서 이력 관련 내용은 원문과 정확히 일치하는 문장만 초안에 채택. 확인 못 한 경험은 기존 [보완 필요]를 유지. 모델은 404·429·503에만 다른 모델로 넘어가고 동일 시간 제한을 공유.
 - 14:51 jds: 검색에는 희망 직무·조건만 보내고 이력 원문은 제외. 키 없는 Cloud Run에서도 실행되게 팀의 확인된 신입 공고 7건에서 원문 전체를 제외한 배포 스냅샷을 생성. 검색 근거가 반환된 공고만 라이브 검색 결과로 허용.
@@ -234,3 +235,4 @@
 - 16:28 ✅ applekiwiwi4: README에 하네스 링크 복원(사용자 지시, LLM 대회 맥락) — '개발 방식' 한 줄로 설명 추가
 - 16:33 ✅ castle923(P4): 마무리 — 통합본(main fe6a23c) build·test 100/100·server 11/11·로컬 3단계·로봇 조건 확인, README '실행 방법'(웹·로컬·배포) 최종본, SUBMISSION 갱신, 키 패턴 0. 재배포는 이 PC firebase 미로그인 → YHS PC 요청 / 다음: 재배포 후 배포본 확인
 - 16:48 ✅ castle923(P4): 영상 링크 익명 접근 확인(저장소 PRIVATE, 404) → public/demo.webm로 앱 포함, SUBMISSION에 테스트 근거 표(100/100·11/11·3/3·로컬/배포 3단계·리허설·일치율·키 0), HUMAN QUEUE에 재배포·저장소 공개·서버 배포 명령과 승인 이유 / 다음: 재배포 감시 후 배포본 3단계 재검증
+- 16:59 ✅ castle923(P4): 배포 직전 준비 완료(실행 안 함) — main d1d822d dist/ 1.4MB, test 100/100·server 11/11, 로컬 3단계 재검증(로그인 없음, 콘솔 0), 재배포 요청 보류 표기, SUBMISSION '배포 직전 준비 상태' / 다음: 사용자 승인 대기. 잔여: QA vite preview(4176, PID 33072·cmd 42940) 강제 종료 금지로 남김
