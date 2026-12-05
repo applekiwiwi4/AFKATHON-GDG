@@ -1,0 +1,9 @@
+.jm-run { max-width: 760px; margin: 0 auto; padding: 16px 16px 0; box-sizing: border-box; }
+.jm-run__btn { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: #1b5e20; color: #fff; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.jm-run__btn:disabled { opacity: .7; cursor: default; }
+.jm-run__steps { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: .9rem; }
+.jm-run__steps li { color: #889; }
+.jm-run__steps li.is-running { color: #e65100; font-weight: 600; }
+.jm-run__steps li.is-done { color: #1b5e20; }
+.jm-run__steps small { color: #667; }
+.jm-run__msg { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: #e8f5e9; color: #1b5e20; font-weight: 600; }
