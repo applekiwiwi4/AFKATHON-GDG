@@ -61,3 +61,4 @@
 - 14:35 ✅ applekiwiwi4(P2): 375px·1280px 검증(Edge+playwright-core, 테스트용 공고 주입) — 보드·상세 가로 넘침 0, 체크 새로고침 유지, 지원 완료 시 추천에서 빠짐, 0건 안내·마감 공고 '마감' 표시 확인. 스크린샷 docs/demo/p2-board-375.png, p2-job-375.png / 다음: P1 예시 데이터 들어오면 실제 3단계 통합 확인
 - 14:37 ✅ applekiwiwi4: /sync — 받은 커밋 0(castle923 라우터 연결 6a7a9e4 리뷰), 열린 PR 0, P1·P3 차단 코멘트 갱신, 내 로그 시각 정정(앞서 추정 시각을 적었음) / 다음: 14:55에 P1 푸시 확인, 없으면 sample-run PR
 - 14:38 ✅ applekiwiwi4: 결과물 차단 점검 — ①배포: firebase 미로그인(HUMAN QUEUE 보강) ②데모 1·2단계: P1 코드 main에 없음 → TASKS에 조건부 대체 PR 항목 추가 / 다음: 14:55 P1 확인
+- 14:42 ✅ applekiwiwi4: 대체본(AgentRunPanel·sampleRunner·HomePage 예시 버튼) 브랜치 team/applekiwiwi4/sample-run 로컬 worktree에 준비, build OK. 실제 공고 스냅샷은 P1 builder5 담당이라 보류 / 다음: 14:55 판단
