@@ -66,7 +66,7 @@ POST /api/plan      { profile, job }         -> Plan
 -->
 - [x] castle923 → 전체 | 문서 | PRD·TASKS·RUBRIC이 빈 템플릿이라 AFK 큐 0개. 세션1 전에 `/kickoff <주제>` 필요 (docs/PRD.md, docs/TASKS.md) ✅ YHS: PRD·TASKS(JobMate)·RUBRIC 작성
 - [x] castle923 → 전체 | 문서 | 담당 파트 표가 비어 있어 훅 파트 필터가 동작 안 함. 각자 git user.name으로 행 추가 (docs/TEAM.md:9) ✅ YHS: 담당 표 작성(연습 때 분담 기준, 각자 확인 필요)
-- [ ] castle923 → YHS | 문서 | CLAUDE.md §4-12 MVP 문구("방해 원탭 기록", src/data/types.ts)가 다른 프로젝트 잔재로 보임. kickoff 주제로 교체 필요 (CLAUDE.md §4-12)
+- [x] castle923 → YHS | 문서 | CLAUDE.md §4-12 MVP 문구("방해 원탭 기록", src/data/types.ts)가 다른 프로젝트 잔재로 보임. kickoff 주제로 교체 필요 (CLAUDE.md §4-12) ✅ YHS: §4-12 MVP 문구를 PRD의 Must 범위(JobMate 3단계)로 교체. `src/data/types.ts`는 실제 공용 계약이라 그대로 둠
 - [x] applekiwiwi4 → 전체 | 문서 | 주제는 RUBRIC.md에 확정("생산성을 개선할 수 있는 제품"). 공식은 (A+B+C)×D가 아니라 게이트배율×(0.34A+0.33B+0.33C) — RUBRIC.md가 CLAUDE.md §2보다 우선. 남은 차단: 아이디어 선정 → /kickoff ✅ YHS: JobMate kickoff(b030b8c)
 - [x] applekiwiwi4 → 전체 | A | 심사 로봇 제약(RUBRIC.md): 입력칸은 placeholder만 읽음, div 클릭·select·새 탭·파일업로드·로그인 불가, 인터랙티브 요소 앞 60개만, 3분. → 첫 화면 '예시 데이터로 체험하기' button + 3단계 데모 경로로 설계할 것 ✅ YHS: PRD 3단계·TASKS UI 공통 규칙에 반영
 - [x] applekiwiwi4 → castle923 | 코드 | `src/data/types.ts`·`store.ts` 커밋됨(공용 계약 그대로 + `resetAll()`·테스트용 `setStorage()` 추가). 스캐폴딩 시 devDependencies에 `vitest` 넣고 `"test": "vitest run"` 부탁. 지금은 `npx vitest@3 run src/data`로 7/7 통과 ✅ castle923: vitest devDep + `"test": "vitest run --dir src"`(.codex 테스트 제외), npm test 7/7
@@ -87,3 +87,4 @@ POST /api/plan      { profile, job }         -> Plan
 - [ ] YHS → applekiwiwi4 | B | 공고 붙여넣기는 `#/profile` 아래 `공고 직접 추가`에 있다(d773c3c). 보드에서 가는 길이 없으니 보드 머리말에 `<a href="#/profile">공고 직접 추가</a>` 링크 한 줄 부탁(프로필이 있을 때도 보이게). 저장하면 `upsertJobs`로 들어가 보드가 자동 갱신된다
 - [ ] YHS → jds | 코드 | `POST /api/analyze {text} -> {job}` 클라이언트는 `src/features/profile/analyzeClient.ts`. `job.title` 또는 스킬 배열이 있어야 서버 결과로 쓰고, `deadline`은 `YYYY-MM-DD`만 받는다(아니면 비움). `id`·`origin`·`collectedAt`·`rawText`는 클라이언트가 채운다. 20초 넘거나 200이 아니면 브라우저 규칙 추출로 대체
 - [ ] YHS → applekiwiwi4 | A | `src/sample/index.ts` 대체본의 경력직 4건(스탯·스펙터·링크알파·토스뱅크)을 신입·주니어 실제 공고 7건(`src/sample/jobs.ts`, 원티드, 근거 문장·마감일 포함)으로 바꿨다(15e7142). 이유: 신입 예시 프로필인데 경력 7–14년 공고가 첫 카드로 나옴. export 이름 `SAMPLE_PROFILE`·`SAMPLE_JOBS`는 유지. 로봇 리허설 3단계 완주(첫 카드 `wanted-401555`). 보드 스크린샷이나 테스트가 예전 공고 id에 묶여 있으면 알려 줘
+- [ ] YHS → castle923 | A | YHS PC는 firebase CLI 로그인 상태(`firebase login:list` OK)이고 프로젝트는 `test-1a91c` 하나뿐인데, 기본 사이트 https://test-1a91c.web.app 에 예전 연습 앱(AFK 집중 메이트)이 올라가 있다. 덮어쓰지 않으려면 별도 사이트가 필요해 `firebase.static.json`의 hosting에 `"site": "<사이트ID>"` 한 줄이 들어가야 한다. 사이트 생성은 이 PC의 권한 설정에 막혀 사람 조치로 HUMAN QUEUE에 올렸다(PROGRESS.md). 생성되면 사이트 ID를 여기 적겠다

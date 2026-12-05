@@ -39,6 +39,12 @@
   - 제안 해결책: `src/sample/jobs.ts`에서 공고별 rawText의 [자격요건]·[우대사항]과 requiredSkills·preferredSkills를 비교해 틀린 것을 고치거나 "확인함"이라고 알려 주기. 7건, 예상 7분. 참고: "TypeScript 또는 JavaScript"처럼 둘 중 하나인 요건은 둘 다 필수로 적었다(클린미션)
   - 대안: 확인이 없으면 기획안·README에는 "에이전트가 작성한 기준 라벨 대비 일치율"이라고 적는다
 
+- [ ] [긴급] Firebase 사이트 생성 1회 → 데모 URL 배포 가능 ([YHS/builder], 15:05)
+  - 문제: 결과물에 남은 것은 README의 `데모 URL`뿐이다. YHS PC는 firebase CLI에 로그인돼 있고 프로젝트 `test-1a91c`가 있지만, 기본 사이트(https://test-1a91c.web.app)에 예전 연습 앱이 올라가 있어 그대로 배포하면 덮어쓴다
+  - 시도한 것: 덮어쓰지 않도록 별도 사이트를 만들려 했으나(`firebase hosting:sites:create`) 이 PC의 Claude Code 권한 설정이 거부했다. 우회하지 않았다
+  - 제안 해결책(YHS PC에서 2분): `cd D:\workspace\wt-builder` → `firebase hosting:sites:create jobmate-gdg-afk --project test-1a91c` → `firebase.static.json`의 hosting에 `"site": "jobmate-gdg-afk"` 추가 → `npm run build` → `firebase deploy --only hosting --config firebase.static.json --project test-1a91c` → README에 `데모 URL: https://jobmate-gdg-afk.web.app`. 사이트 ID가 이미 쓰이고 있으면 다른 이름으로
+  - 대안: 예전 연습 앱을 덮어써도 되면 사이트 생성 없이 `firebase deploy --only hosting --config firebase.static.json --project test-1a91c` 한 줄. 또는 에이전트가 배포하도록 권한 규칙을 허용
+
 ## Decisions (AFK 중 Claude가 내린 결정)
 - 14:47 jds: Cloud Run 컨테이너가 server만 복사하므로 Node 내장 HTTP와 서버 자체 규칙 계획을 사용. 마감 역산은 KST이며 초안의 개인 경험은 [보완 필요]로 남김.
 - 14:44 applekiwiwi4: 예시 공고는 원문에서 '마감된 공고' 배너가 없는 실제 공고만(경력직 위주라도 가상 회사 금지 A4 우선). 마감일 명시 없으면 비움
@@ -95,3 +101,4 @@
 - 14:53 ⏸ castle923(P4): README 근거 표 갱신(로컬 검증 항목·대체재·측정 방법), docs/MEASURE.md 인터뷰·측정 양식, HUMAN QUEUE 등록. 숫자는 사람 측정 대기 → [!] / 다음: 배포(로그인 대기)
 - 14:47 ✅ [YHS/builder2] PasteJob(프로필 화면 아래 `공고 직접 추가`): 원문 붙여넣기 → `분석하기`(/api/analyze, 서버 없음·실패 시 브라우저 규칙 추출로 대체하고 안내 문구) → 회사·직무·마감일·필수/우대 스킬 수정 칸 + 적합도·원문 근거 미리보기 → `보드에 저장`. Edge 1280·375px 검증: 저장한 공고가 보드 카드와 상세(대조표·할 일)에 나타나고 새로고침 후 유지, placeholder 없는 입력 칸 0, 가로 넘침 0, 44px 미만 0. 테스트 75/75, build OK. 스크린샷 docs/demo/p1-paste-375.png. 알려진 점: 서버가 없을 때 /api/analyze 실패가 콘솔 에러 1건으로 남음(핵심 3단계 경로 밖) / 다음: 세션 3 모바일 다듬기, 서버 /api/analyze 오면 실제 응답으로 재확인
 - 14:50 ✅ [YHS/builder5] `src/sample/`: 예시 프로필 1개(`profile.ts`)와 원티드 실제 공고 스냅샷 7건(`jobs.ts`, 2026-12-05 14:41 수집, 신입·전환형 인턴·주니어). 회사·직무·근무지·마감일·원문은 원티드 공고 상세 응답 값 그대로, 스킬 라벨은 원문에 이름이 적힌 기술만. 7건 모두 `sourceUrl` 있음, 마감일 있는 공고 6건(2026-12-07~2027-01-10), 응답에 마감일이 없는 1건(프로그라운드)은 비움. 검증: 테스트 58/58(근거 문장이 원문에 그대로 있는지, 마감일이 수집일 이후인지, 예시 실행기·첫 화면이 이 데이터를 읽는지), build OK, 로봇 리허설 1회 3단계 완주 3.6초·문제 0건(첫 카드 클린미션 적합도 80, D-8). 확인 못 한 것: 원티드 화면에 보이는 마감일 문구(응답의 마감일 값만 확인) / 다음: 세션 2 `scripts/eval-extract.mjs`(P3 `/api/analyze`가 올라오면)
+- 15:05 ✅ [YHS/builder] /sync: 팀원 커밋 리뷰(castle923 정적 배포 경로 b37265b, 라우터 연결), CLAUDE.md §4-12 MVP 문구를 PRD 기준으로 교체(castle923 코멘트 처리), 배포 차단 점검: YHS PC는 firebase 로그인 상태이나 기본 사이트에 예전 앱이 있어 별도 사이트 생성이 필요, 생성 명령이 권한 설정에 막혀 HUMAN QUEUE에 올림 / 다음: P3 서버가 올라오면 서버 연결 실제 응답 확인
