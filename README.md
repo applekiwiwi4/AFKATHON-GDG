@@ -84,3 +84,4 @@ flowchart LR
 
 - 배포: Firebase Hosting(`dist/`) + `/api/**` → Cloud Run (`npm run deploy`). 서버 배포 전에는 `npm run deploy:web:static`(정적만)
 - 기획: [docs/PRD.md](docs/PRD.md)
+- 개발 방식(AFK 해커톤): 사람이 키보드를 못 쓰는 세션 동안 Claude Code·Codex 에이전트 4개가 작업 큐(TASKS)를 나눠 처리하고, 커밋·리뷰·충돌 해결까지 에이전트끼리 했다. 하네스: [docs/HARNESS.md](docs/HARNESS.md)
