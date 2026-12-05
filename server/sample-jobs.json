@@ -9,9 +9,13 @@
     "deadline": "2026-12-13",
     "requiredSkills": [
       "React",
-      "TypeScript",
-      "JavaScript",
       "Git"
+    ],
+    "requiredAnyOf": [
+      [
+        "TypeScript",
+        "JavaScript"
+      ]
     ],
     "preferredSkills": [
       "Next.js",
@@ -269,9 +273,13 @@
     "employmentType": "정규직",
     "experience": "1~4년",
     "requiredSkills": [
-      "Vue",
-      "React",
       "TypeScript"
+    ],
+    "requiredAnyOf": [
+      [
+        "Vue",
+        "React"
+      ]
     ],
     "preferredSkills": [
       "Vue",

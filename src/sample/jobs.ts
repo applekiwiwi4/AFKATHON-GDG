@@ -18,9 +18,13 @@ export const sampleJobs: Job[] = [
     "deadline": "2026-12-13",
     "requiredSkills": [
       "React",
-      "TypeScript",
-      "JavaScript",
       "Git"
+    ],
+    "requiredAnyOf": [
+      [
+        "TypeScript",
+        "JavaScript"
+      ]
     ],
     "preferredSkills": [
       "Next.js",

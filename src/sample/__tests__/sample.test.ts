@@ -1,6 +1,7 @@
 // 예시 데이터 검증: 출처·근거·마감일 규칙(TASKS)과 공용 계약을 지키는지 확인한다.
 import { describe, expect, it } from 'vitest';
 import { matchScore, rankJobs, skillsFromResume } from '../../data/score';
+import type { Job } from '../../data/types';
 import { sampleJobs } from '../jobs';
 import { sampleProfile } from '../profile';
 
@@ -61,5 +62,30 @@ describe('app wiring', () => {
     const { exampleProfile } = await import('../../features/home/exampleProfile');
     expect(loadSampleJobs().map((j) => j.id).sort()).toEqual(sampleJobs.map((j) => j.id).sort());
     expect(exampleProfile()).toEqual(sampleProfile);
+  });
+});
+
+describe('server copy', () => {
+  it('server/sample-jobs.json lists the same postings and skills as jobs.ts', () => {
+    const found = import.meta.glob<Job[]>('../../../server/sample-jobs.json', { eager: true, import: 'default' });
+    const serverJobs = Object.values(found)[0];
+    expect(serverJobs).toBeDefined();
+    const pick = (j: Job) => ({
+      id: j.id,
+      requiredSkills: j.requiredSkills,
+      requiredAnyOf: j.requiredAnyOf ?? [],
+      preferredSkills: j.preferredSkills,
+      deadline: j.deadline ?? null,
+    });
+    expect(serverJobs.map(pick)).toEqual(sampleJobs.map(pick));
+  });
+
+  it('either-or requirements count as one requirement the example profile meets', () => {
+    for (const id of ['wanted-401555', 'wanted-322989']) {
+      const job = sampleJobs.find((j) => j.id === id)!;
+      expect(job.requiredAnyOf?.length).toBe(1);
+      const m = matchScore(sampleProfile.skills, job);
+      expect(m.missingRequired).toEqual([]);
+    }
   });
 });

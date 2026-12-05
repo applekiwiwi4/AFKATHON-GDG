@@ -9,6 +9,7 @@
 // 숫자의 뜻
 //   재현율 = 기준 라벨 중 서버가 찾아낸 비율, 정밀도 = 서버가 낸 스킬 중 기준 라벨에 있는 비율
 //   일치율 = 교집합 / 합집합 (양쪽이 완전히 같으면 100%)
+//   "A 또는 B" 요건(requiredAnyOf)은 묶음 하나를 정답 1건으로 센다
 // 스킬 이름은 앱과 같은 별칭 사전(src/data/score.ts normalizeSkills)으로 맞춘 뒤 대소문자·공백을 무시하고 비교한다.
 // Node 23.6 이상 필요(.ts 파일을 그대로 읽는다).
 import { normalizeSkills } from '../src/data/score.ts';
@@ -27,10 +28,25 @@ const key = (s) => s.toLowerCase().replace(/\s+/g, '');
 const toSet = (list) => new Map(normalizeSkills(Array.isArray(list) ? list : []).map((s) => [key(s), s]));
 const pct = (n, d) => (d === 0 ? '-' : `${Math.round((n / d) * 100)}%`);
 
-/** 기준(expected)과 추출(got)을 비교해 맞음·놓침·더 나옴을 센다 */
-function compare(expected, got) {
-  const e = toSet(expected);
-  const g = toSet(got);
+/**
+ * 기준(expected)과 추출(got)을 비교해 맞음·놓침·더 나옴을 센다.
+ * anyOf("A 또는 B" 묶음)는 묶음 하나를 정답 1건으로 센다: 서버가 묶음의 스킬을 하나라도 내면 맞음이고,
+ * 묶음에 속한 스킬을 여러 개 내도 1건으로 친다(더 나옴으로 세지 않음).
+ */
+function compare(expected, got, anyOf = []) {
+  const groups = (Array.isArray(anyOf) ? anyOf : []).map((group) => normalizeSkills(group)).filter((group) => group.length > 0);
+  const unitOf = new Map();
+  for (const group of groups) for (const name of group) unitOf.set(key(name), group.join(' 또는 '));
+  const units = (list) => {
+    const out = new Map();
+    for (const [k, v] of toSet(list)) {
+      const label = unitOf.get(k);
+      out.set(label ? key(label) : k, label ?? v);
+    }
+    return out;
+  };
+  const e = units([...(Array.isArray(expected) ? expected : []), ...groups.flat()]);
+  const g = units(got);
   const hit = [...e.keys()].filter((k) => g.has(k));
   return {
     expected: e.size,
@@ -64,7 +80,12 @@ for (const sample of sampleJobs) {
       id: sample.id,
       company: sample.company,
       source,
-      required: compare(sample.requiredSkills, job.requiredSkills),
+      // 서버가 "또는" 묶음을 requiredAnyOf로 돌려주면 그 안의 스킬도 추출한 것으로 본다
+      required: compare(
+        sample.requiredSkills,
+        [...job.requiredSkills, ...(Array.isArray(job.requiredAnyOf) ? job.requiredAnyOf.flat() : [])],
+        sample.requiredAnyOf,
+      ),
       preferred: compare(sample.preferredSkills, job.preferredSkills),
       deadlineExpected: sample.deadline ?? null,
       deadlineGot: job.deadline ?? null,
