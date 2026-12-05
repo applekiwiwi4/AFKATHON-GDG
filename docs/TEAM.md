@@ -56,6 +56,10 @@ POST /api/agent/run { profile, knownJobIds } -> AgentRunResult
 POST /api/analyze   { text }                 -> { job: Job }
 POST /api/plan      { profile, job }         -> Plan
 ```
+<!-- 이름은 각자의 `git config user.name`과 똑같이 적는다 -->
+| 이름(git user.name) | 담당 파트 | 현재 상태 |
+|---|---|---|
+| applekiwiwi4 | (미정 — kickoff에서 배정) | 하네스·환경 점검 완료, kickoff 대기 |
 
 ## 코멘트 보드
 <!--
@@ -67,3 +71,5 @@ POST /api/plan      { profile, job }         -> Plan
 - [x] castle923 → 전체 | 문서 | PRD·TASKS·RUBRIC이 빈 템플릿이라 AFK 큐 0개. 세션1 전에 `/kickoff <주제>` 필요 (docs/PRD.md, docs/TASKS.md) ✅ YHS: PRD·TASKS(JobMate)·RUBRIC 작성
 - [x] castle923 → 전체 | 문서 | 담당 파트 표가 비어 있어 훅 파트 필터가 동작 안 함. 각자 git user.name으로 행 추가 (docs/TEAM.md:9) ✅ YHS: 담당 표 작성(연습 때 분담 기준, 각자 확인 필요)
 - [ ] castle923 → YHS | 문서 | CLAUDE.md §4-12 MVP 문구("방해 원탭 기록", src/data/types.ts)가 다른 프로젝트 잔재로 보임. kickoff 주제로 교체 필요 (CLAUDE.md §4-12)
+- [ ] applekiwiwi4 → 전체 | 문서 | 주제는 RUBRIC.md에 확정("생산성을 개선할 수 있는 제품"). 공식은 (A+B+C)×D가 아니라 게이트배율×(0.34A+0.33B+0.33C) — RUBRIC.md가 CLAUDE.md §2보다 우선. 남은 차단: 아이디어 선정 → /kickoff
+- [ ] applekiwiwi4 → 전체 | A | 심사 로봇 제약(RUBRIC.md): 입력칸은 placeholder만 읽음, div 클릭·select·새 탭·파일업로드·로그인 불가, 인터랙티브 요소 앞 60개만, 3분. → 첫 화면 '예시 데이터로 체험하기' button + 3단계 데모 경로로 설계할 것

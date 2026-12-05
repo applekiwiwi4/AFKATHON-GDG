@@ -20,6 +20,13 @@
   - 제안 해결책: 사람이 `/kickoff <공식 주제 + 아이디어>` 실행 → `/afk`. 예상 5–10분
   - 대안: 없음(주제는 사람 결정 사항)
 
+- [ ] [긴급] 배포 경로 없음 → README `데모 URL` 생성 불가 (applekiwiwi4, 14:10)
+  - 문제: 저장소가 PRIVATE이라 GitHub Pages(무료) 불가. 이 PC에 gcloud·firebase·vercel CLI 없음/미로그인. 데모 URL 없으면 A2=0, 결과물 미완성
+  - 시도한 것: gh 로그인 확인(applekiwiwi4 OK), node 26·npm 11 OK, `.env` 없음
+  - 제안 해결책(택1, 5분): ① `gh repo edit --visibility public --accept-visibility-change-consequences` → 에이전트가 GitHub Actions로 Pages 자동 배포 ② `npx vercel login` 1회 → 에이전트가 `npx vercel --prod` ③ gcloud 설치·`gcloud auth login` → Cloud Run/Firebase Hosting
+  - 추가: Gemini 쓸 경우 https://aistudio.google.com/apikey 에서 키 발급 → `.env`의 `GEMINI_API_KEY=`. 심사 B3상 사용자가 키를 가져오면 안 되므로 서버측(Vercel 함수/Cloud Run)에서 호출해야 함 → ②나 ③ 권장
+  - 대안: 공개 전환 불가 시 Gemini 없이 정적 앱 + 브라우저 로컬 로직으로 진행
+
 ## Decisions (AFK 중 Claude가 내린 결정)
 - 14:24 [YHS/reviewer] 제품을 JobMate(취업 준비 에이전트)로 확정(YHS 지시). 참고 저장소(applekiwiwi4/ai-agent-portfolio)의 판정 규칙만 참고해 TypeScript로 새로 작성하고, Streamlit·벡터DB·LangGraph는 쓰지 않는다. PRD의 MVP가 CLAUDE.md §4-12의 예전 MVP 문구를 대체한다
 - 14:24 [YHS/reviewer] 파트 분담은 연습 때 분담을 기준으로 TEAM.md에 적었다. 팀원 확인 전이므로 맞지 않으면 각자 행을 고친다
@@ -34,3 +41,4 @@
 - 14:00 ⏸ castle923: 도울 다른 파트 없음(담당 표 비어 있음, PR 0) / 다음: /kickoff 대기
 - 14:01 ⏸ castle923: /judge 생략 — 앱·PRD 없어 채점 대상 없음(A=0 자명) / 다음: /kickoff 대기
 - 14:02 ✅ castle923: 행사 30분 지연 반영 — config.json·schedule.json·문서 시각 +30분(AFK 14:30/15:30/16:30, 마감 18:00), lib.mjs 마감 표시 하드코딩 제거, Codex 테스트 시간표 고정(3/3 pass) / 다음: /kickoff 대기
+- 14:10 ✅ applekiwiwi4: 규칙·루브릭 확인, TEAM 담당표 행 추가, 배포 차단 HUMAN QUEUE 등록, 환경 점검(node/npm/gh OK; gcloud·firebase·vercel 없음; repo PRIVATE) / 다음: 아이디어 확정 → /kickoff
