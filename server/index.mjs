@@ -1,6 +1,8 @@
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { createRulePlan } from './plan.mjs';
+import { analyzePosting } from './analyze.mjs';
+import { createGemini } from './gemini.mjs';
 
 const maxBodyBytes = 128 * 1024;
 
@@ -34,17 +36,21 @@ function validPlanRequest(body) {
     && (profile === undefined || strings(profile?.skills));
 }
 
-export function createAppServer() {
+export function createAppServer({ gemini = createGemini() } = {}) {
   return createServer({ requestTimeout: 15_000 }, async (request, response) => {
     const path = request.url?.split('?', 1)[0];
     if (request.method === 'GET' && path === '/healthz') return send(response, 200, { ok: true });
-    if (request.method !== 'POST' || path !== '/api/plan') return send(response, 404, { error: 'Not found' });
+    if (request.method !== 'POST' || !['/api/plan', '/api/analyze'].includes(path)) return send(response, 404, { error: 'Not found' });
 
     let body;
     try {
       body = await readJson(request);
     } catch (error) {
       return send(response, error.status ?? 400, { error: error.status === 413 ? error.message : 'Invalid JSON' });
+    }
+    if (path === '/api/analyze') {
+      if (!nonempty(body?.text)) return send(response, 400, { error: 'Posting text is required' });
+      return send(response, 200, { job: await analyzePosting(body.text.trim(), gemini) });
     }
     if (!validPlanRequest(body)) return send(response, 400, { error: 'Invalid job or profile' });
     return send(response, 200, createRulePlan(body.profile, body.job));

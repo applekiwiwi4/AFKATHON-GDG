@@ -9,7 +9,7 @@
 |---|---|---|---|
 | YHS / didgustmd | P1 첫 화면·프로필·에이전트 실행 UI | `src/features/home/`, `src/features/profile/`, `src/features/run/`, `src/sample/` | 대기 |
 | applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | P2 TASKS 전부 완료 → 통합 지원 |
-| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 규칙 계획 완료 → 공고 원문 분석 |
+| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 규칙 계획·원문 분석 완료 → 검색 |
 | castle923 / castle | P4 통합·배포·제출(PM/QA) | `src/App.*`, `src/main.tsx`, `src/styles/`, 루트 설정, `README.md`, `docs/`, 배포 설정 | 대기 |
 
 > 규칙: **자기 소유 폴더만 고친다.** 남의 폴더를 고쳐야 하면 그 담당자 대상 코멘트를 남기거나 PR로 보낸다. 공용 파일(`src/data/types.ts`, `package.json`)은 P2·P4가 관리하고, 다른 사람이 고칠 때는 한 줄 추가만 한다.
