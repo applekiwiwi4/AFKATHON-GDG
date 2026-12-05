@@ -7,7 +7,7 @@
 > Stop 훅은 이 파일에 `- [ ]`가 남아 있으면 AFK 중 Claude를 멈추지 않게 한다.
 
 ## 🔴 Review (최우선)
-- [!] [P3] [review] 현재 Flash 모델의 실키 요청 확인. Google 공식 문서에 따라 서버 기본은 `gemini-3.5-flash-lite`, 대체는 `gemini-3.6-flash`로 변경. `/healthz`의 `gemini` 설정 여부와 404 전환은 로컬 통과. `.env.example`·`deploy:api` 조정은 P4에 전달. 막힘: 행사 API 키가 설정되지 않아 `generateContent` 200은 미검증 (PROGRESS HUMAN QUEUE).
+- [x] [P3] [review] 현재 Flash 모델의 실키 요청 확인. 서버 기본은 `gemini-3.5-flash-lite`, 대체는 `gemini-3.6-flash`. 로컬에서 기본 모델 `generateContent`와 `/api/analyze`·`/api/plan`의 행사 키 요청 HTTP 200 확인. `/healthz`의 `gemini` 설정 여부와 모의 404 전환 통과. `.env.example`·`deploy:api`의 모델 설정은 P4 반영 완료.
 - [x] [P1] [@builder3] P3 지원(브랜치 제안): main의 `server/index.mjs`(jds, healthz + 규칙 기반 `/api/plan`) 위에 `POST /api/analyze {text} -> {job}`를 `team/YHS/server-analyze` 브랜치로 만든다. 키가 없거나 실패하면 규칙 기반 추출(회사·직무 줄, 자격요건·우대사항 구역의 스킬을 `src/data/score.ts` 별칭 사전 표준 이름으로, 마감일 `YYYY-MM-DD`, 근거 문장 `evidence`), 키가 있으면 Gemini 구조화 출력. npm 패키지 없이 내장 `fetch`만 쓴다(Dockerfile이 의존성을 설치하지 않음). 클라이언트 계약은 `src/features/profile/analyzeClient.ts`와 TEAM.md의 YHS → jds 코멘트. main에 직접 커밋하지 말고 푸시 후 TEAM.md에 jds 대상 코멘트, 10분 응답이 없으면 CLAUDE.md §4-10대로 병합. jds가 같은 엔드포인트를 먼저 올리면 중단하고 차이만 코멘트 (검증: 키 없이 `src/sample/jobs.ts`의 공고 원문 1건으로 200과 필수 스킬 1개 이상, `node --test` 통과) (중단: jds가 `server/analyze.mjs`로 같은 엔드포인트를 main에 먼저 올림. 브랜치 만들지 않음. 키 없이 예시 공고 7건 모두 200, 필수 재현율 95% 확인. 차이는 TEAM.md의 YHS → jds 측정 코멘트에 이미 있음)
 
 ## Session 1 (14:30–15:10): walking skeleton (예시 스냅샷으로 3단계가 끝까지)
@@ -63,6 +63,7 @@
 - [!] [P4] `/submit`: `docs/SUBMISSION.md`(핵심 플로우 3단계 문구 포함), `docs/VIDEO_SCRIPT.md`, 제출 체크리스트. 검증: 체크리스트 항목이 모두 확인됨 (14:58 castle923: SUBMISSION·VIDEO_SCRIPT 초안 작성. 배포·측정·영상은 사람 대기 → 17:30 최종 확정)
 
 ## Backlog (스코프 동결: MVP 밖 아이디어, 체크박스 없이 `- 💡`로만. 결과물 완성 후 사람이 골라 올림)
+- 💡 서버 연동에서 `requiredAnyOf`를 실행 응답 변환과 준비 계획에 유지한다. `Vue 또는 React`가 필수이고 두 스킬이 모두 없을 때 보드와 서버 계획 양쪽에 부족 요건이 표시되는지 검증한다.
 - 💡 검색 결과를 "추천 제안"으로 먼저 보여 주고 저장은 사용자가 선택(Google 검색 그라운딩 사용 조건 대응, 서버 배포가 전제)
 - 💡 서버 스케줄 일일 실행(Cloud Scheduler + 익명 보드 ID)
 - 💡 면접 예상 질문과 모의 답변 피드백

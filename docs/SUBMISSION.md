@@ -30,7 +30,7 @@
 - A: 공개본 검증 시점의 `npm run build`, `npm test`(78/78), `node --test server/*.test.mjs`(11/11), `node --test .codex/afk/afk.test.mjs`(3/3), `node scripts/robot-rehearsal.mjs --url https://test-1a91c.web.app/ --runs 3 --step-timeout 12`(3/3). 당시 공개 HTML과 로컬 빌드의 JS·CSS 파일명이 일치했다. 이후 보드 개선 소스의 `npm test` 80/80, 공개 반영은 대기 중이다.
 - B/D: 가입·설치 없이 공개 URL에서 취업 준비 예시 경로를 시작할 수 있다. 당일 인터뷰와 첫 사용자 집단의 규모·실행 시점은 [측정 기록](MEASURE.md)에 입력 대기 중이다.
 - C: 상세의 원문 근거·계산식과 초안 수정 기능은 [P2 검증 근거](P2_EVIDENCE.md)에 정리했다. 같은 공고를 사용한 전후 실측이 들어오면 절감 시간을 계산한다.
-- 공개 데모는 스냅샷과 규칙 기반으로 동작한다. `/api/healthz`는 정적 HTML을 반환한다. 공개 서버 API와 Gemini 실키는 검증 대기 중이다.
+- 공개 데모는 스냅샷과 규칙 기반으로 동작한다. `/api/healthz`는 정적 HTML을 반환한다. 행사 키를 사용한 Gemini 공고 분석과 준비 계획 생성은 로컬에서 HTTP 200으로 확인했다. 공개 서버 API와 실시간 공고 검색은 검증 대기 중이다.
 
 ## 제출 근거: 통과한 테스트 (2026-12-05 16:47, main 2d08db2 기준)
 
@@ -43,7 +43,7 @@
 | 통합본 로컬 3단계 | Playwright, `vite preview`, 새 localStorage | 완주, 콘솔 오류 0, 보드 인터랙티브 46개·`에이전트 실행` 1번째·첫 `준비 계획 보기` 7번째, placeholder 누락 0, 가로 넘침 0 (16:33) |
 | 공개 배포본 3단계 | Playwright (castle923) | 완주, 콘솔 오류 0 (15:29, 16:26 배포본은 15:26 빌드 기준) |
 | 공개 배포본 로봇 리허설 | `node scripts/robot-rehearsal.mjs --url https://test-1a91c.web.app/ --runs 3` | 3/3 (3.5·3.6·3.4초), 실패 요청 0 (15:31) |
-| 요건 추출 일치율 | `node scripts/eval-extract.mjs` | 예시 8건 전체 45/47(96%), 정답 라벨은 에이전트 작성·사람 검수 전 |
+| 요건 추출 일치율 | `node scripts/eval-extract.mjs` | 로컬 규칙 추출 예시 8건 전체 43/45(96%), 필수 20/20·우대 23/25. ‘또는’ 묶음은 1건으로 집계. 사전 보완에 사용한 표본 포함, 정답 라벨은 에이전트 작성·사람 검수 전 |
 | 비밀정보 | `git log -p --all`에서 키 패턴 검색 | 0건 |
 
 주의: 공개 배포본(16:26 빌드)에는 정렬 전환·"또는" 요건·캘린더 내보내기·대시보드 타일(9198a08)이 아직 없다. 재배포 후 배포본 3단계를 다시 검증한다.
