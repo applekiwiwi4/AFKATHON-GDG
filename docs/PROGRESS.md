@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## 사람이 볼 것 (자유시간마다 갱신)
-- 완료:
+- 완료: (applekiwiwi4/P2) data·score·보드·상세(규칙 계획·/api/plan 대체·초안 수정)·375px 전부 완료, 테스트 31/31
 - 막힘:
 - 다음 세션:
 
@@ -57,3 +57,4 @@
 - 14:37 ✅ castle923(P4): BoardPage(P2) 라우터 연결, topSlot에 P1 AgentRunPanel 자동 연결 준비. build·test 24/24 / 다음: P1 Home·Run·sample, P2 JobDetail 오면 3단계 확인
 - 14:55 ✅ applekiwiwi4(P2): JobDetailPage(적합도 대조표·할 일 체크리스트(저장 유지)·지원동기 초안 [보완 필요]·원문 근거·출처) + rulePlan.ts(부족 스킬·마감 역산, 서버 없이 즉시). SSR 테스트 27/27, build OK / 다음: 보드·상세 375px
 - 15:00 ✅ applekiwiwi4(P2): 상세 `AI로 계획 다시 만들기`(POST /api/plan, 15초 타임아웃, 실패·형식오류면 규칙 계획+안내 문구, 체크 상태 승계), 지원동기 초안 textarea+`초안 저장`. 테스트 31/31, build OK / 다음: 보드·상세 375px(P1 예시 데이터 들어오면 실제 화면)
+- 15:08 ✅ applekiwiwi4(P2): 375px·1280px 검증(Edge+playwright-core, 테스트용 공고 주입) — 보드·상세 가로 넘침 0, 체크 새로고침 유지, 지원 완료 시 추천에서 빠짐, 0건 안내·마감 공고 '마감' 표시 확인. 스크린샷 docs/demo/p2-board-375.png, p2-job-375.png / 다음: P1 예시 데이터 들어오면 실제 3단계 통합 확인
