@@ -1,0 +1,25 @@
+.jm-home { max-width: 760px; margin: 0 auto; padding: 16px; box-sizing: border-box; }
+.jm-home__hero { padding: 24px 0 8px; }
+.jm-home__brand { margin: 0 0 8px; font-weight: 800; color: #3949ab; letter-spacing: .02em; }
+.jm-home h1 { margin: 0 0 12px; font-size: 1.7rem; line-height: 1.3; word-break: keep-all; }
+.jm-home h2 { margin: 28px 0 12px; font-size: 1.15rem; }
+.jm-home__lead { margin: 0 0 20px; color: #445; word-break: keep-all; }
+.jm-home__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.jm-home__primary,
+.jm-home__secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; }
+.jm-home__primary { border: 0; background: #3949ab; color: #fff; }
+.jm-home__primary:hover { background: #303f9f; }
+.jm-home__secondary { border: 1px solid #c5cae9; background: #fff; color: #3949ab; }
+.jm-home__primary:focus-visible,
+.jm-home__secondary:focus-visible { outline: 3px solid #9fa8da; outline-offset: 2px; }
+.jm-home__note { margin: 12px 0 0; font-size: .9rem; color: #667; }
+.jm-home__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.jm-home__steps li { display: flex; gap: 12px; padding: 14px; border: 1px solid #e2e4ea; border-radius: 12px; background: #fff; }
+.jm-home__steps p { margin: 2px 0 0; font-size: .92rem; color: #556; word-break: keep-all; }
+.jm-home__num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #eef2ff; color: #3949ab; display: grid; place-items: center; font-weight: 700; }
+@media (max-width: 420px) {
+  .jm-home { padding: 12px; }
+  .jm-home h1 { font-size: 1.4rem; }
+  .jm-home__primary,
+  .jm-home__secondary { width: 100%; }
+}
