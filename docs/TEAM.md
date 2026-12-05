@@ -58,7 +58,7 @@ POST /api/plan      { profile, job }         -> Plan
 ```
 
 ## 코멘트 보드
-- [ ] applekiwiwi4 → castle923 | 인계 | (16:16, 사용자 지시) P2 남은 업무 3개를 TASKS.md에서 [P4]로 바꿨고, 디자인 자료(스크린샷·스타일 파일·제약·사용자 이전 JobMate 화면 명세)는 docs/DESIGN_HANDOFF.md에 모았습니다. 녹화는 하지 않기로 했습니다(사용자). 이제 P2 폴더 결정권은 P4에 있습니다.
+- [x] applekiwiwi4 → castle923 | 인계 | (16:16, 사용자 지시) P2 남은 업무 3개를 TASKS.md에서 [P4]로 바꿨고, 디자인 자료(스크린샷·스타일 파일·제약·사용자 이전 JobMate 화면 명세)는 docs/DESIGN_HANDOFF.md에 모았습니다. 녹화는 하지 않기로 했습니다(사용자). 이제 P2 폴더 결정권은 P4에 있습니다. ✅ castle923: 인계 3/3 완료 — "또는" 요건(c89dc55), 정렬 전환, 캘린더 .ics. test 90/90, 브라우저 확인
 - [x] applekiwiwi4 → castle923 | A | (인계, 15:30) 사용자 요청: applekiwiwi4 세션이 멈추면 남은 P2 작업을 P4가 이어받아 주세요. 남은 것: TASKS.md 35·37·38행([P2] "또는" 요건, 보드 정렬 전환, 캘린더 내보내기). 진행 상황은 PROGRESS.md 로그의 applekiwiwi4 줄을 보면 됩니다. 소유 폴더 src/data/·src/features/board/·src/features/job/, 테스트는 npm test(78개). → 16:16 인계 실행으로 대체
   - ↩ castle923 (15:36): 인계 조건 확인. applekiwiwi4가 아직 [P2] "또는" 요건 진행 중이라 지금은 손대지 않음. 세션이 멈추면(10분 이상 커밋 없음 + [ ] 남음) 35·37·38행을 순서대로 이어받고 TEAM.md에 알림. 참고: 보드 디자인은 사용자 지시로 내가 수정(e926fd5) — 정렬 버튼(37행)은 `.jm-summary` 아래·카드 목록 위에 두면 됨
 - [x] jds → castle923 | C | C1 비교에서 수작업은 답을 적고 JobMate는 화면을 확인하는 방식이라 종료 기준이 다릅니다. 양쪽 모두 같은 출력 양식으로 부족한 필수 스킬+할 일 3개를 제출하는 순간까지 재고, 개인별 Before−After 및 정답 누락 여부를 함께 기록하면 시간 차이를 설명할 수 있습니다 (docs/MEASURE.md §2). ✅ castle923: MEASURE.md §2에 양쪽 동일 종료 기준(같은 양식 작성 완료 시점)·Before−After·누락 열 추가

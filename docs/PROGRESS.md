@@ -213,3 +213,4 @@
 - 16:21 ✅ applekiwiwi4: 심사관 3명 셀프 채점 평균 146/270(루브릭 약 5.2/10), docs/JUDGE_REPORT.md / 다음: 사람 측정 대기
 - 16:22 ✅ castle923(P4, P2 인계 1/3): "또는" 요건 — Job.requiredAnyOf 선택 필드, matchScore 묶음 1건=필수 1건(미충족 시 'Vue 또는 React'), store 보존, 예시 공고 티피씨(wanted-322989) 원문 'Vue 또는 React'대로 수정. test 87/87·build / 다음: 보드 정렬 전환
 - 16:23 ✅ castle923(P4, P2 인계 2/3): 보드 정렬 전환(적합도 순/마감 임박 순, aria-pressed, 요약 아래·카드 위), sortByDeadline+test. 브라우저: 마감순 D-2→…→확인 필요, 요소 46개·첫 준비 계획 보기 7번째, 티피씨 '필수 모두 충족' 확인 / 다음: 캘린더 내보내기
+- 16:24 ✅ castle923(P4, P2 인계 3/3): 공고 상세 '캘린더로 내보내기'(.ics, 남은 할 일=오늘+dueInDays 종일, 마감일 1건, RFC5545 이스케이프), calendar.ts+test. 브라우저: 6개 일정 파일 다운로드·콘솔 0, 버튼 12/15번째(기존 버튼 뒤) / 다음: 재배포 요청, README 기능 반영

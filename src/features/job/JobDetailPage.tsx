@@ -6,6 +6,7 @@ import { StatusButtons } from '../board/StatusButtons';
 import { useStoreValue } from '../board/useStore';
 import { rulePlan } from './rulePlan';
 import { requestPlan } from './planClient';
+import { downloadIcs } from './calendar';
 import './job.css';
 
 interface Snap {
@@ -137,6 +138,9 @@ export default function JobDetailPage({ id }: { id: string }) {
           <span className="jm-muted">{plan.source === 'gemini' ? 'Gemini가 만든 계획' : '부족 스킬과 마감일로 역산한 규칙 기반 계획'}</span>
           <button type="button" className="jm-secondary" onClick={regenerate} disabled={busy}>
             {busy ? '만드는 중…' : 'AI로 계획 다시 만들기'}
+          </button>
+          <button type="button" className="jm-secondary" onClick={() => downloadIcs(job, plan)}>
+            캘린더로 내보내기
           </button>
         </div>
         {note && <p className="jm-note" role="status">{note}</p>}
