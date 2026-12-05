@@ -117,3 +117,4 @@
 - 14:52 ✅ castle923: /sync — 팀원 커밋 리뷰(P1 sample·PasteJob·eval, P3 server, P2 fix), favicon 코멘트 처리, 배포 사이트 코멘트에 답(YHS PC에서 deploy:web:static 제안), 로봇 60개 요소 코멘트 확인 / 다음: 사이트 ID·배포 URL 대기
 - 14:49 ⏸ [YHS/builder2] 결과물 차단 점검: 남은 차단은 배포 로그인(HUMAN QUEUE 긴급, Firebase login + use --add)과 당일 인터뷰 수치뿐으로 사람 조치 대기. 내 담당(프로필·붙여넣기·375px)에는 열린 항목·버그 없음, TASKS 추가 없음 / 다음: 새 배정·/api/analyze 도착 시 붙여넣기 재확인
 - 15:12 ✅ [YHS/builder] /sync: jds 서버(bacc62c 이후 `/api/plan`·`/api/analyze`) 리뷰. `/api/agent/run`은 아직 없어 404 → 클라이언트는 대체 경로로 동작. jds 대상으로 클라이언트가 기대하는 응답 모양을 TEAM.md에 남김 / 다음: `/api/agent/run`이 올라오면 실제 응답으로 확인
+- 14:49 ✅ [YHS/builder4] 결과물 차단 점검: 남은 것은 배포 URL뿐(사람 로그인, HUMAN QUEUE에 이미 있음). 그동안 서버 없는 main 05b77af에서 3단계 밖 흐름 2개를 placeholder·버튼만으로 확인: ①내 프로필 입력 → 저장 → 에이전트 실행 → 준비 계획 → `AI로 계획 다시 만들기`(규칙 계획으로 대체, 안내 문구 표시) ②공고 붙여넣기 → 분석하기 → 보드에 저장(`직접 추가` 카드 표시). 둘 다 완주. 서버가 없으면 이 흐름에서만 콘솔에 502가 남음(심사 3단계는 0건) → TEAM.md castle923 대상 코멘트 / 다음: 배포 URL 대기, 새 커밋마다 재실행
