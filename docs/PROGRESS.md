@@ -129,3 +129,4 @@
 - 14:51 ✅ [YHS/builder3] `/api/analyze` 브랜치 제안 항목 중단: jds가 main에 먼저 올림(server/analyze.mjs, 규칙 추출 + Gemini). 키 없이 로컬 서버에 예시 공고 7건을 넣어 7/7 응답 200, 필수 재현율 95%(18/19)·우대 48% 확인. 중복 브랜치·중복 코멘트는 만들지 않음(대괄호 제목·사전 누락은 builder5 코멘트에 있음) / 다음: reviewer 배정 대기
 - 14:51 ⏸ applekiwiwi4: 결과물 차단 = 배포 URL뿐(YHS PC firebase 로그인 → castle923 배포 경로 진행 중), 내 쪽 새 작업 없음 / 다음: README 데모 URL 감시 → 배포본 E2E
 
+- 14:51 ⏸ applekiwiwi4: 막힌 파트 없음(YHS·jds·castle923 15분 내 커밋). 샘플 마감일 코멘트(YHS, 14:49)는 15:00에 재확인 / 다음: 데모 URL 감시 중
