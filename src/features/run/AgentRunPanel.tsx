@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getProfile, listJobs, setLastRun, upsertJobs } from '../../data/store';
 import type { AgentRunResult, AgentStep } from '../../data/types';
 import { AutoRunControl } from './AutoRunControl';
+import { ProgressSummaryLine } from './ProgressSummaryLine';
 import { isExampleProfile } from '../home/exampleProfile';
 import { initialSteps, type RunAgent } from './sampleRunner';
 import { createDefaultRunner } from './serverRunner';
@@ -142,6 +143,7 @@ export default function AgentRunPanel({ runAgent = defaultRunAgent, autoStart = 
       </div>
 
       <AutoRunControl onRun={start} running={running} />
+      <ProgressSummaryLine />
     </section>
   );
 }

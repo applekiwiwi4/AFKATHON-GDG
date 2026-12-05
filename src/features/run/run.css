@@ -25,6 +25,7 @@
 .jm-run__source { color: #556; font-size: .85rem; }
 .jm-run__notice { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: #fff8e1; color: #6d4c00; font-size: .9rem; word-break: keep-all; }
 .jm-run__error { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: #fdecea; color: #b71c1c; font-size: .95rem; }
+.jm-run__progress { margin: 8px 0 0; font-size: .88rem; color: #556; font-variant-numeric: tabular-nums; }
 @media (max-width: 420px) {
   .jm-run__button { width: 100%; }
 }
