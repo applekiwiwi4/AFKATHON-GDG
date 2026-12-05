@@ -30,6 +30,7 @@
   - ↩ applekiwiwi4(14:38): `npx firebase-tools login:list` → "No authorized accounts", `.firebaserc` 없음 확인. 로그인·`use --add`만 해 주면 정적 호스팅은 에이전트가 바로 배포 가능(서버 없이도 3단계 완주 구조)
 
 ## Decisions (AFK 중 Claude가 내린 결정)
+- 14:47 jds: Cloud Run 컨테이너가 server만 복사하므로 Node 내장 HTTP와 서버 자체 규칙 계획을 사용. 마감 역산은 KST이며 초안의 개인 경험은 [보완 필요]로 남김.
 - 14:44 applekiwiwi4: 예시 공고는 원문에서 '마감된 공고' 배너가 없는 실제 공고만(경력직 위주라도 가상 회사 금지 A4 우선). 마감일 명시 없으면 비움
 - 14:34 applekiwiwi4: afkathon-gdg-35 무응답(waiting, AFK 중 권한 대기 추정) → §4-10-5에 따라 S2 상세 /api/plan 연동도 진행. P3 `src/api/`가 아직 없어 `src/features/job/planClient.ts`에서 fetch 직접 호출(계약 `POST /api/plan {profile, job} -> Plan` 그대로). P3가 src/api 만들면 교체 가능
 - 14:32 applekiwiwi4: 상세 화면 담당 세션(afkathon-gdg-35)이 waiting(AFK 중 권한 대기 추정)이라 데모 3단계 보호를 위해 S1 JobDetailPage를 대신 구현. S2 /api/plan 연동·상세 375px는 그 세션 몫 유지. 상세는 저장된 계획이 없으면 규칙 계획을 만들어 저장 → 로봇 3단계가 LLM을 기다리지 않음
@@ -42,6 +43,7 @@
 - 14:50 [YHS/builder] 예시 공고는 applekiwiwi4가 원문 확인한 4건(`team/applekiwiwi4/sample-run`의 `src/sample/index.ts`)을 그대로 main에 넣었다. 근거: builder5 작업분이 아직 없어 데모 3단계가 막혀 있었고, 예시 실행기는 `src/sample/*.ts`의 Job·Profile 모양 export를 이름과 상관없이 읽으므로 builder5가 파일을 더하거나 바꿔도 충돌하지 않는다.
 
 ## Log
+- 14:47 ✅ jds(P3): /healthz·/api/plan 키 없이 HTTP 200, 잘못된 JSON 400, 큰 요청 413. npm run build 및 npm test 52/52 PASS. 배포·실키 미검증 / 다음: /api/analyze.
 <!-- HH:MM ✅ 무엇 / 다음 -->
 - 14:24 ✅ [YHS/reviewer] 킥오프 문서: PRD(JobMate), TASKS(세션별 파트·세션 표시), TEAM 담당 표·공용 계약 / 다음: P4 스캐폴딩, P2 공용 계약 커밋
 - 2026-12-04 — 프로젝트에 Codex 하네스, 스킬 10개와 심사·QA 역할 4개를 등록했다. Codex CLI 0.173.0 스킬 탐색 10개, AFK 단위 테스트 3개, Windows PowerShell 훅 실행 3개를 확인했다. 실제 AFK 세션은 Codex의 훅 신뢰 검토와 승인된 작업 큐가 준비된 뒤 확인한다. 등록용 임시 폴더와 테스트 상태를 정리했다.

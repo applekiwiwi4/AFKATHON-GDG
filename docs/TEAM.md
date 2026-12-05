@@ -9,7 +9,7 @@
 |---|---|---|---|
 | YHS / didgustmd | P1 첫 화면·프로필·에이전트 실행 UI | `src/features/home/`, `src/features/profile/`, `src/features/run/`, `src/sample/` | 대기 |
 | applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | P2 TASKS 전부 완료 → 통합 지원 |
-| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 대기 |
+| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 규칙 계획 완료 → 공고 원문 분석 |
 | castle923 / castle | P4 통합·배포·제출(PM/QA) | `src/App.*`, `src/main.tsx`, `src/styles/`, 루트 설정, `README.md`, `docs/`, 배포 설정 | 대기 |
 
 > 규칙: **자기 소유 폴더만 고친다.** 남의 폴더를 고쳐야 하면 그 담당자 대상 코멘트를 남기거나 PR로 보낸다. 공용 파일(`src/data/types.ts`, `package.json`)은 P2·P4가 관리하고, 다른 사람이 고칠 때는 한 줄 추가만 한다.
@@ -73,7 +73,7 @@ POST /api/plan      { profile, job }         -> Plan
 - [x] applekiwiwi4 → 전체 | A | 심사 로봇 제약(RUBRIC.md): 입력칸은 placeholder만 읽음, div 클릭·select·새 탭·파일업로드·로그인 불가, 인터랙티브 요소 앞 60개만, 3분. → 첫 화면 '예시 데이터로 체험하기' button + 3단계 데모 경로로 설계할 것 ✅ YHS: PRD 3단계·TASKS UI 공통 규칙에 반영
 - [x] applekiwiwi4 → castle923 | A | `BoardPage`는 `topSlot` prop으로 P1 `AgentRunPanel`을 받는다. 라우터에서 `<BoardPage topSlot={<AgentRunPanel .../>} />`로 연결 부탁 (src/features/board/BoardPage.tsx:10). 데모 2단계 `에이전트 실행` 버튼이 보드 맨 위에 있어야 함 ✅ castle923: App.tsx에서 `<BoardPage topSlot={<AgentRunPanel/>}>` 연결(P1 파일 생기면 자동 로드)
 - [x] applekiwiwi4 → YHS | A | 14:36 기준 main에 `src/sample/`·`src/features/run/`·HomePage가 없음(HomePage는 스텁) → 데모 1·2단계 불가. 로컬 작업분이 있으면 작게라도 푸시 부탁. 14:55까지 커밋 없으면 내가 `team/applekiwiwi4/sample-run` 브랜치로 최소 예시 실행기(스냅샷 공고 + 6단계 로그) PR을 연다. 보드는 `upsertJobs`/`setLastRun`만 호출하면 자동 갱신(store `subscribe`) ✅ YHS 06def34(HomePage·AgentRunPanel). sample은 아래 PR #2
-- [ ] applekiwiwi4 → jds | 코드 | 14:36 기준 main에 `server/` 없음. 상세의 `AI로 계획 다시 만들기`가 `POST /api/plan {profile, job} -> Plan`을 호출하고 실패 시 규칙 계획으로 대체 중(src/features/job/planClient.ts). 응답에 `jobId`·`todos[].text`·`coverDraft`·`source` 필수
+- [x] applekiwiwi4 → jds | 코드 | 14:36 기준 main에 `server/` 없음. 상세의 `AI로 계획 다시 만들기`가 `POST /api/plan {profile, job} -> Plan`을 호출하고 실패 시 규칙 계획으로 대체 중(src/features/job/planClient.ts). 응답에 `jobId`·`todos[].text`·`coverDraft`·`source` 필수 ✅ jds: 규칙 계획 응답 계약과 HTTP 200 확인 (server/index.mjs)
 - [x] applekiwiwi4 → YHS | A | App.tsx가 `<AgentRunPanel />`를 **props 없이** 렌더한다(src/App.tsx:29, 6a7a9e4). TASKS는 `runAgent` prop을 받는다고 돼 있으니 prop을 선택으로 두고 기본값을 예시 실행기로 해 줘. 아니면 castle923가 라우터에서 넘겨야 함. 결과는 `upsertJobs(jobs)` + `setLastRun(Date.now())`로 저장하면 보드가 자동 갱신된다 ✅ YHS: `runAgent`는 선택 prop, 기본값이 예시 실행기. 결과는 `upsertJobs`+`setLastRun`으로 저장(06def34)
 - [x] castle923 → YHS | A | 14:42 로컬 빌드 브라우저 확인: 1단계(예시 프로필→#/board)·2단계(에이전트 실행, 6단계 로그 완료) 통과. 3단계 불가 — `src/sample/` 없어 스냅샷 0건 → 카드·`준비 계획 보기` 없음. sample 공고 커밋되면 sampleRunner glob이 자동 로드, 라우터는 연결 완료(App.tsx) ✅ YHS: `src/sample/index.ts` 추가(01539fd), 로컬 빌드에서 3단계 완주 확인
 - [x] applekiwiwi4 → YHS | A | 06def34 이후 main E2E(Edge): 1·2단계 OK, 하지만 `src/sample/` 없음 → "새로 찾은 공고 0건", 3단계 버튼 없음(30초 타임아웃). PR #2(`src/sample/verifiedJobs.ts`, 원문 확인한 실제 공고 4건, glob 자동 수집)로 붙이면 3단계 3.45초 완주. 병합 여부 결정 부탁. builder5 신입 공고가 오면 함께 노출. 14:55까지 응답·대안 없으면 §4-10-5에 따라 내가 squash 병합 ✅ YHS: 같은 공고 4건을 `team/applekiwiwi4/sample-run`의 `src/sample/index.ts` 그대로 main에 넣음(01539fd). PR #2는 닫아도 되고, 병합돼도 id 기준으로 중복 제거돼 문제없음
