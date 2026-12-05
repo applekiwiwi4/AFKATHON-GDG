@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { getProfile, getStatus, listJobs } from '../../data/store';
-import { dDayLabel, deadlineState, matchScore, normalizeSkills, rankJobs } from '../../data/score';
+import { dDayLabel, deadlineState, hasSkillRequirements, matchScore, normalizeSkills, rankJobs } from '../../data/score';
 import type { AppStatus, Job, Profile } from '../../data/types';
 import { StatusButtons, STATUS_LABEL } from './StatusButtons';
 import { useStoreValue } from './useStore';
@@ -106,6 +106,7 @@ function JobCard({
   job, rank, skills, status, onOpen,
 }: { job: Job; rank: number; skills: string[]; status: AppStatus; onOpen: (id: string) => void }) {
   const m = matchScore(skills, job);
+  const hasReq = hasSkillRequirements(job);
   const dState = deadlineState(job.deadline);
   return (
     <li className="jm-card">
@@ -121,13 +122,19 @@ function JobCard({
       </div>
 
       <div className="jm-card__meta">
-        <span className="jm-score" aria-label={`적합도 ${m.score}점`}>
-          <span className="jm-score__bar" style={{ width: `${m.score}%` }} />
-          <span className="jm-score__num">적합도 {m.score}</span>
-        </span>
-        <span className={m.missingRequired.length ? 'jm-warn' : 'jm-ok'}>
-          {m.missingRequired.length ? `부족한 필수 스킬 ${m.missingRequired.length}개` : '필수 스킬 모두 충족'}
-        </span>
+        {hasReq ? (
+          <>
+            <span className="jm-score" aria-label={`적합도 ${m.score}점`}>
+              <span className="jm-score__bar" style={{ width: `${m.score}%` }} />
+              <span className="jm-score__num">적합도 {m.score}</span>
+            </span>
+            <span className={m.missingRequired.length ? 'jm-warn' : 'jm-ok'}>
+              {m.missingRequired.length ? `부족한 필수 스킬 ${m.missingRequired.length}개` : '필수 스킬 모두 충족'}
+            </span>
+          </>
+        ) : (
+          <span className="jm-muted" style={{ margin: 0 }}>적합도 판단 불가 · 원문에 기술 요건 없음</span>
+        )}
         {job.origin === 'paste' && <span className="jm-tag">직접 추가</span>}
       </div>
 

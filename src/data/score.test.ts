@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dDay, dDayLabel, deadlineState, matchScore, normalizeSkills, rankJobs, skillsFromResume } from './score';
+import { dDay, dDayLabel, deadlineState, hasSkillRequirements, matchScore, normalizeSkills, rankJobs, skillsFromResume } from './score';
 import type { AppStatus, Job } from './types';
 
 const job = (id: string, req: string[], pref: string[] = [], deadline?: string): Job => ({
@@ -100,3 +100,14 @@ describe('rankJobs', () => {
     expect(r).toHaveLength(1);
   });
 });
+
+describe('jobs without skill requirements', () => {
+  it('are detected and ranked after scored jobs, even 0-score ones', () => {
+    const none = job('none', [], [], '2026-12-06');
+    const zero = job('zero', ['Vue'], [], '2026-12-30');
+    expect(hasSkillRequirements(none)).toBe(false);
+    expect(hasSkillRequirements(zero)).toBe(true);
+    expect(rankJobs([none, zero], ['React'], () => 'none', TODAY).map((j) => j.id)).toEqual(['zero', 'none']);
+  });
+});
+

@@ -142,6 +142,11 @@ export function matchScore(skills: string[], job: Job): Match {
   };
 }
 
+/** 공고에 대조할 기술 요건(필수·우대)이 하나라도 있는가. 없으면 적합도는 '판단 불가' */
+export function hasSkillRequirements(job: Job): boolean {
+  return normalizeSkills(job.requiredSkills ?? []).length + normalizeSkills(job.preferredSkills ?? []).length > 0;
+}
+
 /** 마감까지 남은 일수(오늘=0, 지남=음수). 마감일 없거나 형식 오류면 undefined */
 export function dDay(deadline?: string, today: Date = new Date()): number | undefined {
   if (!deadline) return undefined;
@@ -173,7 +178,7 @@ export function dDayLabel(deadline?: string, today: Date = new Date()): string {
   return `D-${d}`;
 }
 
-/** 추천 목록: 지원 완료·제외·마감 지난 공고 제외 → 적합도 높은 순 → 마감 가까운 순(마감 미상은 뒤) */
+/** 추천 목록: 지원 완료·제외·마감 지난 공고 제외 → 적합도 높은 순(기술 요건 없는 공고는 맨 뒤) → 마감 가까운 순(마감 미상은 뒤) */
 export function rankJobs(
   jobs: Job[],
   skills: string[],
@@ -187,7 +192,7 @@ export function rankJobs(
       const d = dDay(j.deadline, today);
       return d === undefined || d >= 0;
     })
-    .map((j) => ({ j, score: matchScore(skills, j).score, d: dDay(j.deadline, today) ?? Number.POSITIVE_INFINITY }))
+    .map((j) => ({ j, score: hasSkillRequirements(j) ? matchScore(skills, j).score : -1, d: dDay(j.deadline, today) ?? Number.POSITIVE_INFINITY }))
     .sort((a, b) => b.score - a.score || a.d - b.d)
     .map((x) => x.j);
 }

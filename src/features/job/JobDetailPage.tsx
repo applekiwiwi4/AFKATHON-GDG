@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getJob, getPlan, getProfile, getStatus, savePlan } from '../../data/store';
-import { dDayLabel, deadlineState, matchScore, normalizeSkills } from '../../data/score';
+import { dDayLabel, deadlineState, hasSkillRequirements, matchScore, normalizeSkills } from '../../data/score';
 import type { AppStatus, Job, Plan, Profile } from '../../data/types';
 import { StatusButtons } from '../board/StatusButtons';
 import { useStoreValue } from '../board/useStore';
@@ -74,6 +74,7 @@ export default function JobDetailPage({ id }: { id: string }) {
   const doneCount = plan.todos.filter((t) => t.done).length;
   const ev = (f: 'required' | 'preferred' | 'deadline') => (job.evidence ?? []).filter((e) => e.field === f);
   const dState = deadlineState(job.deadline);
+  const hasReq = hasSkillRequirements(job);
 
   return (
     <main className="jm-job">
@@ -88,8 +89,8 @@ export default function JobDetailPage({ id }: { id: string }) {
           </p>
         </div>
         <div className="jm-job__score">
-          <strong>{match.score}</strong>
-          <span>적합도</span>
+          <strong>{hasReq ? match.score : '—'}</strong>
+          <span>{hasReq ? '적합도' : '판단 불가'}</span>
           <span className={`jm-dday is-${dState}`}>{dDayLabel(job.deadline)}</span>
         </div>
       </header>
@@ -115,6 +116,7 @@ export default function JobDetailPage({ id }: { id: string }) {
             </tr>
           </tbody>
         </table>
+        {!hasReq && <p className="jm-warn">원문에 필수·우대 기술 요건이 적혀 있지 않아 적합도를 계산하지 않았어요. 아래 원문 근거를 직접 확인하세요.</p>}
         <p className="jm-muted">적합도 = 필수 충족률×80 + 우대 충족률×20. 내 스킬: {skills.join(', ') || '없음'}</p>
       </section>
 
