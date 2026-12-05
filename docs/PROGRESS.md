@@ -49,3 +49,4 @@
 - 14:33 ✅ applekiwiwi4(P2): score.ts(별칭 사전 정규화, 보유 기술 섹션 우선 추출, 필수80+우대20, dDay/deadlineState/dDayLabel, rankJobs) vitest 24/24 / 다음: BoardPage
 - 14:30 ✅ castle923(P4): Vite+React+TS 스캐폴딩, 해시 라우터 4경로·빈 화면 스텁, build·test(7/7) 통과 / 다음: 각 파트 화면 라우터 연결·Firebase 배포 설정
 - 14:36 ✅ castle923(P4): firebase.json(/api→Cloud Run jobmate-api)·Dockerfile·deploy 스크립트, HUMAN QUEUE 배포 항목에 사람 조치 구체화 / 다음: P1·P2 화면 오면 라우터 연결·3단계 확인
+- 14:40 ✅ castle923(P4): README를 제품 README 초안으로 교체(첫 3줄·3단계·근거 표·실행법), 하네스 문서는 docs/HARNESS.md로 이동 / 다음: 화면 라우터 연결

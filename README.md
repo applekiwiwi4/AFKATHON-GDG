@@ -1,44 +1,41 @@
-# Hackathon-AFK-GDG
+# JobMate: 취업 준비 에이전트
 
-2026 DevFest **AFK (Away From Keyboard)** 해커톤용 Codex·Claude Code 하네스.
-세션 시간(40분×3)에는 사람이 키보드를 쓸 수 없으므로, 에이전트가 승인된 작업 큐를 처리하도록 구성했다.
+희망 조건과 내 경험을 한 번 적어 두면, 에이전트가 공고를 찾아 내 경험과 대조하고 공고별 준비 계획까지 만들어 주는 웹앱.
+대상은 신입·주니어 취업 준비생. 공고마다 요구 역량을 읽고 내 경험과 하나씩 비교하는 반복 작업을 줄인다.
+설치·가입·본인 API 키 없이 URL만 열면 쓴다.
 
-## Codex에서 시작하기
+데모 URL: (배포 후 기입)
 
-1. 저장소 루트에서 Codex를 연다. Windows PowerShell에서 npm의 `codex.ps1` 실행이 차단되면 `codex.cmd`를 사용한다. Node.js 18 이상이 필요하다.
-2. 프로젝트를 신뢰한 뒤 CLI의 `/hooks` 또는 Codex 앱 설정의 Hooks에서 이 저장소 훅을 검토하고 활성화한다. 새 세션에서 `/skills` 또는 `$` 선택기로 프로젝트 스킬을 확인한다.
-3. `$kickoff 주제 | 아이디어`로 PRD와 작업 큐를 준비한다. 행사일과 KST 구간은 [Codex 시간표](.codex/afk/schedule.json)에서 확인한다.
-4. 시작 2분 전부터 같은 세션에서 `$afk`를 독립 메시지로 보내고 활성화 메시지를 확인한다. 상태는 `$afk status`와 `node .codex/afk/afk.mjs status`로 볼 수 있다. 수동 종료는 시작한 세션에서 `$afk off`를 보낸다. 행사일 외 연습은 `$afk practice`로 시작하며 최대 40분이다.
-5. 자유시간에는 [PROGRESS](docs/PROGRESS.md)의 사람 조치와 `$judge` 결과를 검토한다. 17:00부터 `$submit`으로 제출물을 정리한다.
+## 핵심 플로우 3단계 (심사 로봇용)
+1. 첫 화면의 `예시 프로필로 체험하기` 버튼을 누른다 → 프로필이 채워진 보드가 열린다
+2. `에이전트 실행` 버튼을 누른다 → 단계 로그가 흐른 뒤 공고 카드가 우선순위순으로 나온다
+3. 첫 번째 공고 카드의 `준비 계획 보기` 버튼을 누른다 → 적합도, 부족한 필수 스킬, 할 일 체크리스트, 지원동기 초안이 나온다
 
-- [AGENTS.md](AGENTS.md)는 프로젝트 운영 규칙이고, `.agents/skills/`에는 스킬 10개가 있다. `.codex/agents/`에는 심사 역할 3개와 `demo-qa`가 있다.
-- [Codex 훅](.codex/hooks.json)은 KST 시간과 큐를 알려주고, 활성 세션에서만 다음 턴을 요청한다. 실행 중인 명령은 시간 경계에서 자동 종료되지 않는다. 사용 중인 Codex 권한 및 승인 설정을 따른다.
-- 훅 자체 테스트는 `node --test .codex/afk/afk.test.mjs`로 실행한다. 테스트 데이터와 실제 작업 큐는 서로 분리된다.
+## 심사 기준별 근거
+> 구현·검증된 기능만 적는다. 숫자는 측정 방법을 함께 적고, 측정 전에는 "추정"으로 표시한다. 기준: [docs/RUBRIC.md](docs/RUBRIC.md)
 
-## Claude Code 당일 흐름
-| 시간 | 할 일 |
-|---|---|
-| 행사 전 | `.claude/afk/config.json`의 `eventDate`를 행사일(`YYYY-MM-DD`)로 설정. `gcloud auth login`, GCP 크레딧·프로젝트 연결, Gemini API 키를 `.env`에 |
-| 13:00–14:30 | `/kickoff <주제> \| <아이디어>` → PRD·TASKS 확정, 스캐폴딩, 의존성 설치 |
-| 13:58 | `/afk` 실행 후 손 떼기 |
-| xx:40–xx:00 (자유 20분) | `docs/PROGRESS.md`의 "사람이 볼 것"과 HUMAN QUEUE 처리, `/judge`, 다음 세션 직전에 `/afk` |
-| 17:30 | `/afk off` → `/submit` |
-| 18:00 | **제출 마감** (결과물과 소개 영상) |
+| 기준 | 근거 | 상태 |
+|---|---|---|
+| 주제 적합성 | 취업 준비(공고 탐색·요건 대조·준비 계획)의 수고를 줄이는 것이 제품의 핵심 목적 | — |
+| A 작동 | 위 3단계를 심사 로봇 조건(버튼만, 3분)으로 리허설 | 세션 1 진행 중 |
+| B1 보편성 | 당일 인터뷰: 누구에게·몇 명·주 몇 회 공고를 확인하는지 | 측정 전 |
+| B2·B3 진입 장벽 | 버튼 3번으로 준비 계획 도달, 가입·키·설치 없음(키는 서버에만) | 구현 중 |
+| C1 측정 | 같은 공고로 "요건 대조 + 준비 목록 만들기"를 손으로 할 때와 JobMate로 할 때 시간, 3명 이상 | 측정 전 |
+| C2 대체재 | 채용 사이트 알림(키워드만, 내 경험 대조 없음) / 범용 챗봇(매번 붙여넣기, 새 공고 추적·지원 상태 기억 못 함) | — |
+| C3 1인당 임팩트 | 주 N회 × 1회 M분 절감 | 측정 전 |
+| C4 신뢰성 | 대조 결과마다 공고 원문 근거 문장·출처 링크, 이력에 없는 경험은 `[보완 필요]` | 구현 중 |
 
-## 구성
-- `CLAUDE.md`: 행사 규칙, 심사 공식 `(A+B+C)×D`, AFK 운영 규칙
-- `.claude/settings.json`: AFK 중 프롬프트가 뜨지 않게 하는 allow 목록, 위험 명령 deny, 훅 연결
-- `.claude/hooks/`
-  - `afk-clock.mjs`: 매 프롬프트마다 현재 단계(KICKOFF/AFK/FREE/SUBMIT)와 마감까지 남은 시간을 주입
-  - `afk-continue.mjs`: Stop 훅. AFK ON이고 `docs/TASKS.md`에 `- [ ]`가 남아 있으면 멈추지 않고 다음 작업을 넘긴다. 같은 작업이 4회 반복되면 `[!]`로 건너뛰게 하고, 자동 계속은 60회까지, 행사일 18:00 이후에는 멈춘다
-  - `afk-toggle.mjs`: `on|off|status`
-- `.claude/agents/`: `judge-founder`·`judge-engineer`·`judge-investor`(AI 심사관 모의), `demo-qa`(데모 경로 검증)
-- `.claude/skills/`: `/kickoff`, `/afk`, `/judge`, `/submit`
-  - ECC(Everything Claude Code, MIT)에서 가져온 스킬: `product-lens`, `market-research`, `search-first`, `verification-loop`, `browser-qa`, `ui-demo`. 출처는 `_ecc/SOURCE.md`, 해커톤용 조정은 `CLAUDE.md` §7
-- `docs/`: PRD, TASKS(작업 큐), PROGRESS(로그·HUMAN QUEUE), RUBRIC(공식 루브릭 붙여넣기)
-
-## 테스트
+## 실행
 ```bash
-AFK_NOW=14:40 node .claude/hooks/afk-clock.mjs < /dev/null   # 시각을 가정해 단계 확인
-node .claude/hooks/afk-toggle.mjs status
+npm install
+npm run dev        # http://localhost:5173
+npm test           # 적합도·저장소 단위 테스트
+npm run build      # dist/
+npm run server     # API 서버(:8080), GEMINI_API_KEY 없으면 예시 스냅샷·규칙 기반으로 동작
 ```
+
+## 구조
+- 프런트: React + Vite + TypeScript, 해시 라우터, 저장은 브라우저 localStorage
+- 서버: Node(Cloud Run) + Gemini Flash. 키는 서버 환경변수에만 둔다
+- 배포: Firebase Hosting(`dist/`) + `/api/**` → Cloud Run (`npm run deploy`)
+- 기획: [docs/PRD.md](docs/PRD.md), 팀 분담: [docs/TEAM.md](docs/TEAM.md), 해커톤 하네스: [docs/HARNESS.md](docs/HARNESS.md)
