@@ -1,0 +1,157 @@
+/* 첫 화면·공고 상세·프로필 테마와 화면 전환. 보드(dashboard.css)와 같은 Cherry Noir(light) 색, 테두리 없는 둥근 흰 카드, 등장 모션.
+   각 화면의 CSS(home.css, job.css, profile.css)는 고치지 않고 여기서 덮어쓴다. keyframes는 dashboard.css의 jm-* 를 같이 쓴다 */
+main.jm-home, main.jm-job, main.pf {
+  --jm-bg: #ffffff; --jm-surface: #F8EEF0; --jm-line: #EBD5DA; --jm-text: #1D1015; --jm-muted: #6E4A54;
+  --jm-accent: #702B40; --jm-accent-soft: #F1DDE0; --jm-on-accent: #fff; --jm-mid: #A64C61; --jm-pale: #D28896;
+  --jm-warn: #b3261e; --jm-ok: #1e7b34; --jm-ease: cubic-bezier(.16, 1, .3, 1); --jm-dur: 480ms;
+  --jm-shadow: 0 1px 2px rgba(29, 16, 21, .04), 0 10px 30px rgba(66, 27, 41, .07);
+  position: relative; color: var(--jm-text);
+}
+main.jm-home::before, main.jm-job::before, main.pf::before { content: ''; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background: radial-gradient(42vmax 42vmax at 22% 28%, rgba(210, 136, 150, .30), transparent 62%), radial-gradient(38vmax 38vmax at 82% 72%, rgba(166, 76, 97, .16), transparent 62%), #FBF4F5;
+  animation: jm-drift 26s ease-in-out infinite alternate; }
+
+/* ── 첫 화면 ── */
+main.jm-home { max-width: 980px; padding: 24px 16px 48px; }
+main.jm-home .jm-home__hero { padding: 40px 32px; border-radius: 24px; background: var(--jm-bg); box-shadow: var(--jm-shadow); animation: jm-dolly 700ms var(--jm-ease) both; }
+main.jm-home .jm-home__brand { display: inline-flex; align-items: center; gap: 8px; color: var(--jm-accent); font-size: 1rem; animation: jm-rise 520ms var(--jm-ease) 120ms both; }
+main.jm-home .jm-home__brand::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--jm-pale), var(--jm-accent) 70%); animation: jm-home-pulse 2.4s ease-out infinite; }
+main.jm-home h1 { max-width: 20em; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.25; letter-spacing: -.02em; animation: jm-rise 620ms var(--jm-ease) 200ms both; }
+main.jm-home .jm-home__lead { max-width: 38em; color: var(--jm-muted); font-size: 1.05rem; animation: jm-rise 620ms var(--jm-ease) 300ms both; }
+main.jm-home .jm-home__actions { animation: jm-rise 620ms var(--jm-ease) 400ms both; }
+main.jm-home .jm-home__note { color: var(--jm-muted); animation: jm-rise 620ms var(--jm-ease) 480ms both; }
+main.jm-home .jm-home__note a { color: var(--jm-accent); font-weight: 600; }
+main.jm-home .jm-home__primary, main.jm-home .jm-home__secondary { min-height: 52px; padding: 0 24px; border-radius: 14px; transition: transform 160ms var(--jm-ease), box-shadow 160ms, background 200ms, border-color 200ms; }
+main.jm-home .jm-home__primary { position: relative; overflow: hidden; background: var(--jm-text); }
+main.jm-home .jm-home__primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .28) 50%, transparent 60%); transform: translateX(-100%); animation: jm-sheen 2.8s ease-out 1.2s infinite; }
+main.jm-home .jm-home__primary:hover { background: var(--jm-accent); box-shadow: 0 10px 24px rgba(112, 43, 64, .35); transform: translateY(-2px); }
+main.jm-home .jm-home__secondary { border-color: var(--jm-line); color: var(--jm-accent); }
+main.jm-home .jm-home__secondary:hover { border-color: var(--jm-mid); transform: translateY(-2px); }
+main.jm-home .jm-home__primary:active, main.jm-home .jm-home__secondary:active { transform: scale(.97); }
+main.jm-home .jm-home__primary:focus-visible, main.jm-home .jm-home__secondary:focus-visible { outline-color: var(--jm-accent); }
+main.jm-home h2 { margin: 32px 4px 14px; animation: jm-rise 520ms var(--jm-ease) 520ms both; }
+main.jm-home .jm-home__steps { position: relative; gap: 16px; }
+main.jm-home .jm-home__steps li { flex-direction: column; gap: 10px; padding: 20px; border: 0; border-radius: 18px; box-shadow: var(--jm-shadow); animation: jm-rise 620ms var(--jm-ease) both; transition: transform 200ms var(--jm-ease), box-shadow 200ms; }
+main.jm-home .jm-home__steps li:nth-child(1) { animation-delay: 600ms; }
+main.jm-home .jm-home__steps li:nth-child(2) { animation-delay: 720ms; }
+main.jm-home .jm-home__steps li:nth-child(3) { animation-delay: 840ms; }
+main.jm-home .jm-home__steps li:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(29, 16, 21, .05), 0 18px 40px rgba(66, 27, 41, .13); }
+main.jm-home .jm-home__steps p { color: var(--jm-muted); }
+main.jm-home .jm-home__num { width: 36px; height: 36px; background: var(--jm-accent-soft); color: var(--jm-accent); transition: background 200ms, color 200ms; }
+main.jm-home .jm-home__steps li:hover .jm-home__num { background: var(--jm-accent); color: #fff; }
+@media (min-width: 760px) {
+  main.jm-home .jm-home__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 단계 사이를 잇는 선이 왼쪽에서 오른쪽으로 그려진다 */
+  main.jm-home .jm-home__steps::before { content: ''; position: absolute; left: 38px; right: 38px; top: 38px; height: 2px; background: var(--jm-accent-soft); transform-origin: left; animation: jm-growX 1100ms var(--jm-ease) 700ms both; }
+  main.jm-home .jm-home__steps li { position: relative; }
+}
+@media (max-width: 560px) { main.jm-home .jm-home__hero { padding: 24px 18px; } }
+
+/* ── 공고 상세 ── */
+main.jm-job { max-width: 1120px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+main.jm-job > * { min-width: 0; margin: 0; }
+main.jm-job > .jm-link { justify-self: start; color: var(--jm-accent); text-decoration: none; font-weight: 600; transition: transform 160ms var(--jm-ease); }
+main.jm-job > .jm-link:hover { transform: translateX(-3px); }
+main.jm-job .jm-job__head, main.jm-job .jm-sec { padding: 20px; border-radius: 18px; background: var(--jm-bg); box-shadow: var(--jm-shadow); animation: jm-dolly 640ms var(--jm-ease) both; }
+main.jm-job .jm-sec:nth-of-type(1) { animation-delay: 100ms; } main.jm-job .jm-sec:nth-of-type(2) { animation-delay: 180ms; }
+main.jm-job .jm-sec:nth-of-type(3) { animation-delay: 260ms; } main.jm-job .jm-sec:nth-of-type(4) { animation-delay: 340ms; }
+main.jm-job .jm-job__head { align-items: center; }
+main.jm-job .jm-job__head h1 { font-size: 1.6rem; letter-spacing: -.01em; }
+main.jm-job .jm-job__title, main.jm-job .jm-sec h3 { color: var(--jm-muted); }
+main.jm-job .jm-muted { color: var(--jm-muted); font-size: .9rem; }
+main.jm-job .jm-warn { color: var(--jm-warn); } main.jm-job .jm-ok { color: var(--jm-ok); }
+main.jm-job .jm-job__score { padding: 14px 18px; border-radius: 16px; background: var(--jm-accent); color: #fff; animation: jm-pop 520ms var(--jm-ease) 400ms both; }
+main.jm-job .jm-job__score strong { font-size: 2.2rem; font-variant-numeric: tabular-nums; }
+main.jm-job .jm-dday { font-weight: 700; font-size: .8rem; padding: 3px 8px; border-radius: 8px; background: rgba(255, 255, 255, .92); color: var(--jm-text); }
+main.jm-job .jm-dday.is-soon { color: var(--jm-warn); }
+main.jm-job .jm-table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--jm-line); border-radius: 12px; overflow: hidden; }
+main.jm-job .jm-table th, main.jm-job .jm-table td { border: 0; border-bottom: 1px solid var(--jm-line); padding: 10px 12px; }
+main.jm-job .jm-table tbody tr:last-child > * { border-bottom: 0; }
+main.jm-job .jm-table thead th { background: var(--jm-surface); color: var(--jm-muted); font-size: .85rem; }
+main.jm-job .jm-table tbody tr { transition: background 200ms; }
+main.jm-job .jm-table tbody tr:hover { background: #FDF8F9; }
+main.jm-job .jm-skill { padding: 3px 10px; border-radius: 999px; font-weight: 600; animation: jm-pop 420ms var(--jm-ease) 500ms both; }
+main.jm-job .jm-skill.is-ok { background: #e6f3e8; color: var(--jm-ok); }
+main.jm-job .jm-skill.is-miss { background: #fbe9e7; color: var(--jm-warn); }
+main.jm-job .jm-todos { gap: 8px; }
+main.jm-job .jm-todos li { border: 0; border-radius: 12px; background: var(--jm-surface); animation: jm-rise 480ms var(--jm-ease) both; transition: background 250ms, transform 200ms var(--jm-ease); }
+main.jm-job .jm-todos li:nth-child(1) { animation-delay: 300ms; } main.jm-job .jm-todos li:nth-child(2) { animation-delay: 360ms; }
+main.jm-job .jm-todos li:nth-child(3) { animation-delay: 420ms; } main.jm-job .jm-todos li:nth-child(4) { animation-delay: 480ms; }
+main.jm-job .jm-todos li:nth-child(n + 5) { animation-delay: 540ms; }
+main.jm-job .jm-todos li:hover { transform: translateX(3px); }
+main.jm-job .jm-todos li.is-done { background: #eef6ef; }
+main.jm-job .jm-todos li.is-done span { color: var(--jm-muted); }
+main.jm-job .jm-todos input { accent-color: var(--jm-accent); transition: transform 160ms var(--jm-ease); }
+main.jm-job .jm-todos input:checked { animation: jm-pop 320ms var(--jm-ease); }
+main.jm-job .jm-tag { display: inline-block; flex: none; font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #fff; color: var(--jm-muted); }
+main.jm-job .jm-secondary { border-color: var(--jm-line); border-radius: 12px; color: var(--jm-accent); transition: transform 160ms var(--jm-ease), border-color 200ms, background 200ms, color 200ms; }
+main.jm-job .jm-secondary:not(:disabled):hover { border-color: var(--jm-accent); background: var(--jm-accent); color: #fff; transform: translateY(-1px); }
+main.jm-job .jm-secondary:not(:disabled):active { transform: scale(.97); }
+main.jm-job .jm-secondary:focus-visible, main.jm-job .jm-link:focus-visible { outline: 2px solid var(--jm-accent); outline-offset: 2px; }
+main.jm-job .jm-draft { border-color: var(--jm-line); border-radius: 12px; background: #FDF8F9; transition: border-color 200ms, box-shadow 200ms; }
+main.jm-job textarea.jm-draft:focus { outline: 0; border-color: var(--jm-mid); box-shadow: 0 0 0 3px var(--jm-accent-soft); }
+main.jm-job blockquote { border-left-color: var(--jm-pale); border-radius: 0 8px 8px 0; background: var(--jm-surface); color: var(--jm-text); }
+main.jm-job .jm-sec a { color: var(--jm-accent); font-weight: 600; }
+main.jm-job .jm-note { border-radius: 10px; animation: jm-rise 420ms var(--jm-ease) both; }
+main.jm-job .jm-empty { padding: 24px; border-radius: 18px; background: var(--jm-bg); box-shadow: var(--jm-shadow); text-align: center; color: var(--jm-muted); }
+@media (min-width: 1024px) {
+  main.jm-job { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  main.jm-job > .jm-link, main.jm-job > .jm-job__head, main.jm-job > .jm-status, main.jm-job > .jm-empty { grid-column: 1 / -1; }
+}
+
+/* ── 프로필 ── */
+main.pf { max-width: 1120px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+main.pf > * { min-width: 0; margin: 0; }
+main.pf > .pf__nav { animation: jm-rise 480ms var(--jm-ease) both; }
+main.pf .pf__nav a, main.pf .pf__saved a { color: var(--jm-accent); font-weight: 600; text-decoration: none; transition: transform 160ms var(--jm-ease); }
+main.pf .pf__nav a:hover { transform: translateX(-3px); }
+main.pf > h1 { font-size: 1.7rem; letter-spacing: -.01em; animation: jm-rise 520ms var(--jm-ease) 80ms both; }
+main.pf > .pf__lead { color: var(--jm-muted); animation: jm-rise 520ms var(--jm-ease) 140ms both; }
+main.pf > .pf__form, main.pf > .pf__paste { padding: 22px; border: 0; border-radius: 18px; background: var(--jm-bg); box-shadow: var(--jm-shadow); animation: jm-dolly 640ms var(--jm-ease) 200ms both; }
+main.pf > .pf__paste { margin: 0; animation-delay: 300ms; }
+main.pf .pf__hint, main.pf .pf__empty { color: var(--jm-muted); }
+main.pf input, main.pf textarea { border-color: var(--jm-line); border-radius: 12px; background: #FDF8F9; transition: border-color 200ms, box-shadow 200ms, background 200ms; }
+main.pf input:hover, main.pf textarea:hover { border-color: var(--jm-pale); }
+main.pf input:focus-visible, main.pf textarea:focus-visible { outline: 0; border-color: var(--jm-mid); background: #fff; box-shadow: 0 0 0 3px var(--jm-accent-soft); }
+main.pf button:focus-visible, main.pf a:focus-visible { outline: 2px solid var(--jm-accent); outline-offset: 2px; }
+main.pf .pf__field { animation: jm-rise 480ms var(--jm-ease) both; }
+main.pf .pf__field:nth-child(1) { animation-delay: 260ms; } main.pf .pf__field:nth-child(2) { animation-delay: 320ms; }
+main.pf .pf__field:nth-child(3) { animation-delay: 380ms; } main.pf .pf__field:nth-child(4) { animation-delay: 440ms; }
+main.pf .pf__preview { border: 0; border-radius: 14px; background: var(--jm-surface); }
+main.pf .pf__chips li { border-radius: 999px; background: #fff; color: var(--jm-accent); animation: jm-pop 360ms var(--jm-ease) both; }
+main.pf .pf__chips li.is-extra { background: #e6f3e8; color: var(--jm-ok); }
+main.pf .pf__primary { position: relative; overflow: hidden; min-height: 50px; border-radius: 14px; background: var(--jm-text); transition: transform 160ms var(--jm-ease), box-shadow 160ms, background 200ms; }
+main.pf .pf__primary:not(:disabled):hover { background: var(--jm-accent); box-shadow: 0 10px 24px rgba(112, 43, 64, .35); transform: translateY(-2px); }
+main.pf .pf__primary:not(:disabled):active { transform: scale(.97); }
+main.pf .pf__primary:disabled { opacity: 1; color: #fff; background: linear-gradient(100deg, var(--jm-accent) 30%, var(--jm-pale) 50%, var(--jm-accent) 70%) 0 0 / 200% 100%; animation: jm-shimmer 1.2s linear infinite; }
+main.pf .pf__error { color: var(--jm-warn); animation: jm-rise 360ms var(--jm-ease) both; }
+main.pf .pf__saved { color: var(--jm-ok); animation: jm-rise 360ms var(--jm-ease) both; }
+main.pf .pf__result { animation: jm-rise 520ms var(--jm-ease) both; }
+main.pf .pf__match { border-radius: 14px; background: #fff; }
+main.pf .pf__score strong { color: var(--jm-accent); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+main.pf .pf__score span { color: var(--jm-muted); }
+main.pf .pf__ok { color: var(--jm-ok); } main.pf .pf__bad { color: var(--jm-warn); } main.pf .pf__muted { color: var(--jm-muted); }
+main.pf .pf__evidence ul { color: var(--jm-text); }
+main.pf .pf__tag { border-radius: 999px; padding: 2px 8px; background: var(--jm-accent-soft); color: var(--jm-accent); }
+@media (min-width: 1024px) {
+  main.pf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  main.pf > .pf__nav, main.pf > h1, main.pf > .pf__lead { grid-column: 1 / -1; }
+}
+
+/* ── 화면 전환(View Transitions): 이전 화면은 위로 빠지고 새 화면은 아래에서 올라온다. App.tsx의 해시 라우터가 시작한다 ── */
+::view-transition-old(root) { animation: jm-vt-out 220ms cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: jm-vt-in 460ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes jm-vt-out { to { opacity: 0; transform: translateY(-16px) scale(.985); } }
+@keyframes jm-vt-in { from { opacity: 0; transform: translateY(24px) scale(.985); } }
+@keyframes jm-vt-fade-out { to { opacity: 0; } }
+@keyframes jm-vt-fade-in { from { opacity: 0; } }
+
+@keyframes jm-home-pulse { 0% { box-shadow: 0 0 0 0 rgba(112, 43, 64, .45); } 100% { box-shadow: 0 0 0 10px rgba(112, 43, 64, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  main.jm-home, main.jm-home *, main.jm-home::before, main.jm-home *::before, main.jm-home *::after,
+  main.jm-job, main.jm-job *, main.jm-job::before, main.jm-job *::before, main.jm-job *::after,
+  main.pf, main.pf *, main.pf::before, main.pf *::before, main.pf *::after { animation: none !important; transition: none !important; }
+  /* 화면 전환은 움직임 없이 짧은 페이드만 */
+  ::view-transition-old(root) { animation: jm-vt-fade-out 160ms ease both; }
+  ::view-transition-new(root) { animation: jm-vt-fade-in 200ms ease both; }
+}
