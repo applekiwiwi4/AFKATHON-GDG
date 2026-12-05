@@ -34,7 +34,7 @@
 - [x] [P2] 공고 상세에서 `/api/plan` 호출·저장·다시 만들기 버튼, 할 일 체크 상태 저장, 초안 수정(textarea). 검증: 새로고침 후 체크와 수정 내용 유지
 - [x] [P4] Firebase Hosting 설정(`firebase.json`, `npm run deploy`)과 `/api/**` rewrite, Cloud Run 배포 스크립트, README 초안(실행 방법, 첫 3줄에 누가·무엇을·왜). 검증: `npm run build` 산출물이 `dist/`에 생기고 README 명령이 그대로 동작
 - [ ] [P1] [@builder5] 추출 정확도 측정: 예시 공고 6–8건의 사람이 확인한 정답(`src/sample/`) 대비 `/api/analyze` 추출의 필수·우대 스킬 일치율을 재는 스크립트(`scripts/eval-extract.mjs`). 검증: 일치율 숫자가 출력되고 `docs/PROGRESS.md` Log에 기록
-- [ ] [P1] [@builder4] 통합본에서 로봇 리허설 재실행(1280px)과 375px 스크린샷, 콘솔 에러 수집. 검증: 결과와 실패 지점을 TEAM.md에 담당 파트 대상 코멘트로
+- [x] [P1] [@builder4] 통합본에서 로봇 리허설 재실행(1280px)과 375px 스크린샷, 콘솔 에러 수집. 검증: 결과와 실패 지점을 TEAM.md에 담당 파트 대상 코멘트로
 
 ## Session 3 (16:30–17:10): 다듬기 + 근거
 - [ ] [P1] [@builder2] 첫 화면·프로필·실행 패널 모바일 375px(가로 스크롤 없음, 버튼 44px 이상)과 빈 상태·오류 문구 정리. 검증: 375px 스크린샷
