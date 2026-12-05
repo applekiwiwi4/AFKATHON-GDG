@@ -21,10 +21,13 @@
   - 대안: 없음(주제는 사람 결정 사항)
 
 ## Decisions (AFK 중 Claude가 내린 결정)
+- 14:24 [YHS/reviewer] 제품을 JobMate(취업 준비 에이전트)로 확정(YHS 지시). 참고 저장소(applekiwiwi4/ai-agent-portfolio)의 판정 규칙만 참고해 TypeScript로 새로 작성하고, Streamlit·벡터DB·LangGraph는 쓰지 않는다. PRD의 MVP가 CLAUDE.md §4-12의 예전 MVP 문구를 대체한다
+- 14:24 [YHS/reviewer] 파트 분담은 연습 때 분담을 기준으로 TEAM.md에 적었다. 팀원 확인 전이므로 맞지 않으면 각자 행을 고친다
 - 14:00 castle923: 주제 미확정 상태에서 앱 스캐폴딩 보류. 근거: D 점수가 곱셈이라 주제 불일치 코드는 손해
 
 ## Log
 <!-- HH:MM ✅ 무엇 / 다음 -->
+- 14:24 ✅ [YHS/reviewer] 킥오프 문서: PRD(JobMate), TASKS(세션별 파트·세션 표시), TEAM 담당 표·공용 계약 / 다음: P4 스캐폴딩, P2 공용 계약 커밋
 - 2026-12-04 — 프로젝트에 Codex 하네스, 스킬 10개와 심사·QA 역할 4개를 등록했다. Codex CLI 0.173.0 스킬 탐색 10개, AFK 단위 테스트 3개, Windows PowerShell 훅 실행 3개를 확인했다. 실제 AFK 세션은 Codex의 훅 신뢰 검토와 승인된 작업 큐가 준비된 뒤 확인한다. 등록용 임시 폴더와 테스트 상태를 정리했다.
 - 13:59 ✅ castle923: 하네스 점검 + /sync (받은 커밋 0, TEAM 코멘트 3) / 다음: /kickoff
 - 14:00 ⏸ castle923: 결과물 차단 원인 = 주제 미확정, HUMAN QUEUE 등록 / 다음: /kickoff 대기

@@ -4,10 +4,58 @@
 > 훅(`team-sync.mjs`)이 매 프롬프트마다 나 또는 `전체` 대상 열린 코멘트를 보여준다.
 
 ## 담당 파트
-<!-- 이름은 각자의 `git config user.name`과 똑같이 적는다 -->
-| 이름(git user.name) | 담당 파트 | 현재 상태 |
-|---|---|---|
-| | | |
+<!-- 첫 칸: `git config user.name` / 별칭. git 이름이 다르면 각자 첫 칸에 추가할 것. 분담이 맞지 않으면 본인 행을 고칠 것 -->
+| 이름(git user.name / 별칭) | 담당 파트 | 소유 폴더 | 현재 상태 |
+|---|---|---|---|
+| YHS / didgustmd | P1 첫 화면·프로필·에이전트 실행 UI | `src/features/home/`, `src/features/profile/`, `src/features/run/`, `src/sample/` | 대기 |
+| applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | 대기 |
+| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 대기 |
+| castle923 / castle | P4 통합·배포·제출(PM/QA) | `src/App.*`, `src/main.tsx`, `src/styles/`, 루트 설정, `README.md`, `docs/`, 배포 설정 | 대기 |
+
+> 규칙: **자기 소유 폴더만 고친다.** 남의 폴더를 고쳐야 하면 그 담당자 대상 코멘트를 남기거나 PR로 보낸다. 공용 파일(`src/data/types.ts`, `package.json`)은 P2·P4가 관리하고, 다른 사람이 고칠 때는 한 줄 추가만 한다.
+
+---
+
+## 제품: JobMate (취업 준비 에이전트)
+희망 조건과 내 경험을 한 번 적어 두면, 에이전트가 새 공고를 찾아 내 경험과 대조하고 공고별 준비 계획까지 만들어 주는 웹앱. 자세한 것은 `docs/PRD.md`.
+
+**심사 로봇용 핵심 플로우 (A1)**: `예시 프로필로 체험하기` → `에이전트 실행` → 첫 공고의 `준비 계획 보기`.
+**스택**: React + Vite + TypeScript, 저장은 localStorage `jobmate:v1`, 서버는 Node(Cloud Run) + Gemini Flash, 배포는 Firebase Hosting. 키가 없거나 실패하면 `src/sample/` 스냅샷과 규칙 기반 계획으로 대체한다.
+
+### 공용 계약 (세션 1 첫 작업으로 P2가 `src/data/types.ts`에 커밋. 나머지는 이걸 기준으로 병렬 작업)
+```ts
+type AppStatus = 'none' | 'interested' | 'planned' | 'applied' | 'excluded';
+interface Job {
+  id: string; company: string; title: string;
+  location?: string; employmentType?: string; experience?: string;
+  deadline?: string;            // 'YYYY-MM-DD', 못 찾으면 비움("확인 필요"로 표시)
+  requiredSkills: string[]; preferredSkills: string[];
+  sourceUrl?: string;           // 공고 출처
+  evidence?: { field: 'required' | 'preferred' | 'deadline'; quote: string }[]; // 원문 근거 문장
+  rawText?: string; collectedAt: number; // epoch ms
+  origin: 'sample' | 'agent' | 'paste';
+}
+interface Profile { role: string; conditions: string; resumeText: string; skills: string[] }
+interface Match { score: number; matchedRequired: string[]; missingRequired: string[]; matchedPreferred: string[]; missingPreferred: string[] }
+interface Plan { jobId: string; todos: { id: string; text: string; dueInDays?: number; done?: boolean }[]; coverDraft: string; source: 'gemini' | 'rule' }
+interface AgentStep { key: 'parse' | 'search' | 'dedupe' | 'extract' | 'match' | 'plan'; label: string; status: 'pending' | 'running' | 'done' | 'failed'; detail?: string }
+interface AgentRunResult { steps: AgentStep[]; jobs: Job[]; source: 'gemini' | 'sample' }
+
+// src/data/store.ts (P2)
+getProfile(): Profile | undefined; saveProfile(p: Profile): void;
+listJobs(): Job[]; getJob(id: string): Job | undefined; upsertJobs(jobs: Job[]): number; // 새로 추가된 개수
+getStatus(jobId: string): AppStatus; setStatus(jobId: string, s: AppStatus): void;
+getPlan(jobId: string): Plan | undefined; savePlan(p: Plan): void;
+getLastRun(): number | undefined; setLastRun(at: number): void;
+// src/data/score.ts (P2)
+normalizeSkills(names: string[]): string[]; skillsFromResume(text: string): string[];
+matchScore(skills: string[], job: Job): Match; dDay(deadline?: string, today?: Date): number | undefined;
+rankJobs(jobs: Job[], skills: string[], statusOf: (id: string) => AppStatus): Job[];
+// server (P3), 클라이언트는 src/api/
+POST /api/agent/run { profile, knownJobIds } -> AgentRunResult
+POST /api/analyze   { text }                 -> { job: Job }
+POST /api/plan      { profile, job }         -> Plan
+```
 
 ## 코멘트 보드
 <!--
@@ -16,6 +64,6 @@
 - 처리하면 [x]로 바꾸고 줄 끝에 ` ✅ 처리자: 어떻게(커밋 해시)` 를 붙인다.
 - 동의하지 않으면 [x] 대신 아래 줄에 `  - ↩ 답변자: 이유` 를 들여써서 단다.
 -->
-- [ ] castle923 → 전체 | 문서 | PRD·TASKS·RUBRIC이 빈 템플릿이라 AFK 큐 0개. 세션1 전에 `/kickoff <주제>` 필요 (docs/PRD.md, docs/TASKS.md)
-- [ ] castle923 → 전체 | 문서 | 담당 파트 표가 비어 있어 훅 파트 필터가 동작 안 함. 각자 git user.name으로 행 추가 (docs/TEAM.md:9)
+- [x] castle923 → 전체 | 문서 | PRD·TASKS·RUBRIC이 빈 템플릿이라 AFK 큐 0개. 세션1 전에 `/kickoff <주제>` 필요 (docs/PRD.md, docs/TASKS.md) ✅ YHS: PRD·TASKS(JobMate)·RUBRIC 작성
+- [x] castle923 → 전체 | 문서 | 담당 파트 표가 비어 있어 훅 파트 필터가 동작 안 함. 각자 git user.name으로 행 추가 (docs/TEAM.md:9) ✅ YHS: 담당 표 작성(연습 때 분담 기준, 각자 확인 필요)
 - [ ] castle923 → YHS | 문서 | CLAUDE.md §4-12 MVP 문구("방해 원탭 기록", src/data/types.ts)가 다른 프로젝트 잔재로 보임. kickoff 주제로 교체 필요 (CLAUDE.md §4-12)

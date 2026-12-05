@@ -1,13 +1,49 @@
 # TASKS: AFK 작업 큐
 
 > 표기: `- [ ]` 할 일 · `- [x]` 완료 · `- [!]` 막힘(사유 기재)
-> 한 항목은 15분 이내, 사람 없이 끝낼 수 있고, 완료를 검증할 수 있게 쓴다. `/kickoff`가 채운다.
+> 한 항목은 15분 이내, 사람 없이 끝낼 수 있고, 완료를 검증할 수 있게 쓴다. 기준 문서는 `docs/PRD.md`, 공용 계약과 폴더 소유는 `docs/TEAM.md`, 채점 기준은 `docs/RUBRIC.md`.
+> **파트 표시**: 항목 맨 앞에 `[P1]`–`[P4]`를 붙이면 그 파트 담당자(TEAM.md 담당 표의 git user.name)의 에이전트에게만 넘어간다. 표시가 없으면 전원 대상이다.
+> UI 공통 규칙(심사 로봇): 누르는 것은 `button`/`a`, 모든 입력 칸에 placeholder, 핵심 경로에 select·새 탭·파일 업로드 금지.
 > Stop 훅은 이 파일에 `- [ ]`가 남아 있으면 AFK 중 Claude를 멈추지 않게 한다.
 
-## Session 1 (14:30–15:10): walking skeleton
+## Session 1 (14:30–15:10): walking skeleton (예시 스냅샷으로 3단계가 끝까지)
+- [ ] [P4] Vite + React + TS 스캐폴딩(`package.json`의 dev·build·test, `index.html`, `src/main.tsx`, `src/App.tsx`, `vite.config.ts`, `tsconfig.json`, `.env.example`)과 해시 라우터(`#/`, `#/profile`, `#/board`, `#/job/:id`), 각 경로에 빈 화면. 검증: `npm install && npm run build` 성공
+- [ ] [P2] `src/data/types.ts` 공용 계약(TEAM.md 그대로)과 `src/data/store.ts`(localStorage `jobmate:v1`, 손상 데이터 방어). 검증: store 단위 테스트 통과
+- [ ] [P2] `src/data/score.ts`: `normalizeSkills`(별칭 사전), `matchScore`(필수 80 + 우대 20), `dDay`, `rankJobs`(지원 완료·제외·마감 제외). 검증: PRD 판정 규칙을 덮는 vitest 통과
+- [ ] [P1] [@builder] `src/features/home/HomePage.tsx`: 제품 한 줄 설명, 맨 위에 `예시 프로필로 체험하기` 버튼(누르면 예시 프로필 저장 후 `#/board`), `내 프로필로 시작하기` 버튼. P2 store가 아직 없으면 내 폴더의 임시 스텁으로 진행하고 TEAM.md에 P2 대상 코멘트. 검증: 버튼을 누르면 보드로 이동하고 localStorage에 프로필이 있음
+- [ ] [P1] [@builder] `src/features/profile/ProfilePage.tsx`: 희망 직무·조건·이력 텍스트 입력(모두 placeholder), 이력에서 스킬 추출 미리보기, `저장하고 보드로` 버튼. 검증: 저장 후 새로고침해도 값 유지
+- [ ] [P1] [@builder] `src/features/run/AgentRunPanel.tsx`: `에이전트 실행` 버튼과 6단계 로그(대기·진행·완료·실패), 끝나면 "새로 찾은 공고 N건". `runAgent(profile, knownJobIds)`를 prop으로 받아 서버 없이도 예시 실행기로 동작. 검증: 예시 프로필에서 실행하면 5초 안에 6단계가 완료되고 공고가 보드에 들어감
+- [ ] [P1] [@builder5] `src/sample/`: 예시 프로필 1개와 실제 채용 공고 스냅샷 6–8건(`Job` 타입, 출처 링크·수집 시각·근거 문장 포함, 마감일이 오늘 이후, 가상 회사 금지). 웹 검색으로 실제 공고를 확인해 작성하고, 확인하지 못한 값은 비운다. 검증: 모든 항목에 `sourceUrl`이 있고 `deadline`이 2026-12-05 이후이거나 비어 있음
+- [ ] [P2] `src/features/board/BoardPage.tsx`: 공고 카드(회사·직무·적합도·D-day·부족 필수 스킬 수·`준비 계획 보기` 버튼) 우선순위순, 지원 상태 버튼(관심·지원 예정·지원 완료·제외). 검증: 지원 완료로 바꾸면 추천 목록에서 빠짐
+- [ ] [P3] `server/index.mjs`: `GET /healthz`, `POST /api/plan`(규칙 기반 계획: 부족 스킬별 할 일 + 마감 역산, `source: 'rule'`). 검증: 키 없이 curl 200
+- [ ] [P2] `src/features/job/JobDetailPage.tsx`: 적합도 대조표(충족·부족, 필수·우대), 근거 문장과 출처 링크, 할 일 체크리스트, 지원동기 초안 영역. 검증: 예시 공고에서 대조표와 할 일이 표시됨
+- [ ] [P4] 각 파트 화면을 라우터에 연결하고 3단계 플로우(예시 체험 → 에이전트 실행 → 준비 계획 보기)가 끝까지 도는지 확인. 검증: `demo-qa`로 콘솔 에러 0
+- [ ] [P1] [@builder4] 심사 로봇 조건 리허설 스크립트(`scripts/robot-rehearsal.mjs`, Playwright): `button`/`a`만 누르고 placeholder로만 입력 칸을 찾아 3단계를 3분 안에 완주, 인터랙티브 요소 60개 안에 핵심 버튼이 있는지와 placeholder 없는 입력 칸을 보고. 소스는 고치지 않고 결과를 `docs/PROGRESS.md` Log와 TEAM.md 코멘트로 남긴다. 검증: 로컬 빌드에서 스크립트가 통과 또는 실패 사유를 출력
 
-## Session 2 (15:30–16:10): 핵심 기능 + Gemini 연동
+## Session 2 (15:30–16:10): 실제 에이전트 + 배포
+- [ ] [P3] `POST /api/analyze`: 공고 원문 → `Job` 구조화 추출(Gemini 구조화 출력, 스킬·마감일의 근거 문장 포함), 실패 시 규칙 기반 추출. 검증: 예시 공고 원문으로 200과 필수 스킬 1개 이상
+- [ ] [P3] `POST /api/agent/run`: 조건 해석 → Google 검색 그라운딩으로 공고 5–8건 → `knownJobIds` 제외 → 요건 추출 → 단계별 결과 반환. 전체 40초 타임아웃, 실패·키 없음이면 스냅샷으로 대체하고 `source` 표시. 검증: 키 없이 200과 스냅샷 공고, 키가 있으면 `sourceUrl`이 있는 공고
+- [ ] [P3] 모델 자동 전환(`GEMINI_FALLBACKS`, 429·503·404면 다음 모델, 재시도 없음)과 `POST /api/plan`의 Gemini 버전(할 일 + 지원동기 초안, 이력에 없는 경험은 `[보완 필요]`). 검증: 가짜 모델로 전환 단위 테스트 통과
+- [ ] [P1] [@builder] 에이전트 실행을 서버(`/api/agent/run`)에 연결: 진행 중 표시, 실패 시 예시 실행기로 대체하고 안내 문구. 검증: 서버가 꺼져 있어도 3단계가 완주됨
+- [ ] [P1] [@builder] 재방문 자동 실행: 마지막 실행 후 24시간이 지났으면 보드 진입 시 자동 실행하고 "새로 찾은 공고 N건" 배지, 자동 실행 켜기·끄기 버튼. 검증: 마지막 실행 시각을 과거로 바꾸면 자동 실행됨
+- [ ] [P1] [@builder] `src/features/profile/PasteJob.tsx`: 공고 원문 붙여넣기(placeholder) → `분석하기` 버튼 → 추출 결과와 적합도 미리보기 → `보드에 저장` 버튼. 검증: 저장한 공고가 보드와 상세에 나타남
+- [ ] [P2] 공고 상세에서 `/api/plan` 호출·저장·다시 만들기 버튼, 할 일 체크 상태 저장, 초안 수정(textarea). 검증: 새로고침 후 체크와 수정 내용 유지
+- [ ] [P4] Firebase Hosting 설정(`firebase.json`, `npm run deploy`)과 `/api/**` rewrite, Cloud Run 배포 스크립트, README 초안(실행 방법, 첫 3줄에 누가·무엇을·왜). 검증: `npm run build` 산출물이 `dist/`에 생기고 README 명령이 그대로 동작
+- [ ] [P1] [@builder5] 추출 정확도 측정: 예시 공고 6–8건의 사람이 확인한 정답(`src/sample/`) 대비 `/api/analyze` 추출의 필수·우대 스킬 일치율을 재는 스크립트(`scripts/eval-extract.mjs`). 검증: 일치율 숫자가 출력되고 `docs/PROGRESS.md` Log에 기록
+- [ ] [P1] [@builder4] 통합본에서 로봇 리허설 재실행(1280px)과 375px 스크린샷, 콘솔 에러 수집. 검증: 결과와 실패 지점을 TEAM.md에 담당 파트 대상 코멘트로
 
-## Session 3 (16:30–17:10): 다듬기 + README 근거
+## Session 3 (16:30–17:10): 다듬기 + 근거
+- [ ] [P1] [@builder] 첫 화면·프로필·실행 패널 모바일 375px(가로 스크롤 없음, 버튼 44px 이상)과 빈 상태·오류 문구 정리. 검증: 375px 스크린샷
+- [ ] [P2] 보드·상세 모바일 375px, 공고 0건 안내, 마감 지난 공고 표시. 검증: 375px 스크린샷
+- [ ] [P3] 검색 결과 품질: 마감일 근거 없으면 "확인 필요", 중복 공고 제거, 실행당 공고 수 상한. 검증: 같은 조건으로 두 번 실행하면 두 번째는 새 공고 0건
+- [ ] [P4] 기획안·README에 RUBRIC 항목별 근거: 3단계 플로우, 당일 인터뷰·측정 수치(사람이 HUMAN QUEUE에서 채운 값), 대체재 비교, 빈도 × 절감량 곱셈식, 추출 일치율. 구현·검증된 기능만 적는다. 검증: 모든 숫자에 측정 방법 또는 "추정"
+- [ ] [P4] 배포본에서 로봇 리허설 통과 후 README에 `데모 URL: https://...` 기입. 검증: 시크릿 창에서 URL이 열리고 3단계 완주
+- [ ] [P1] [@builder4] 배포본 최종 점검: 로봇 리허설 3회 연속 통과, 콘솔 에러 0, `/judge`로 RUBRIC 기준 셀프 채점. 검증: `docs/JUDGE_REPORT.md`
 
 ## Polish & Submit (17:30–18:00)
+- [ ] [P4] `/submit`: `docs/SUBMISSION.md`(핵심 플로우 3단계 문구 포함), `docs/VIDEO_SCRIPT.md`, 제출 체크리스트. 검증: 체크리스트 항목이 모두 확인됨
+
+## Backlog (스코프 동결: MVP 밖 아이디어, 체크박스 없이 `- 💡`로만. 결과물 완성 후 사람이 골라 올림)
+- 💡 서버 스케줄 일일 실행(Cloud Scheduler + 익명 보드 ID)
+- 💡 면접 예상 질문과 모의 답변 피드백
+- 💡 보드 공유 링크
