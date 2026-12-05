@@ -2,7 +2,7 @@
 
 ## 제출 폼에 넣을 값
 - 저장소: https://github.com/applekiwiwi4/AFKATHON-GDG
-- 서비스 URL: (배포 후 README `데모 URL`과 동일)
+- 서비스 URL: https://test-1a91c.web.app
 - 테스트 계정: 없음 (로그인 없이 사용)
 - 소개 영상: (녹화·업로드 후)
 
@@ -14,9 +14,9 @@
 ## 체크리스트
 - [x] 데모 경로 3단계 로컬 PASS, 콘솔 에러 0 (14:46, PROGRESS Log)
 - [x] 로봇 리허설 3/3 (P1 builder4, 071a19e)
-- [ ] 배포 URL 접속 + 시크릿 창 3단계 완주 (Firebase 로그인 대기)
+- [x] 배포 URL 접속 + 새 세션 3단계 완주, 콘솔 0 (15:29 castle923 Playwright, 15:26 YHS 로봇 리허설)
 - [ ] README A/B/C 근거 수치 (docs/MEASURE.md 인터뷰·측정 대기)
-- [ ] 375px 모바일 스크린샷 레이아웃 정상 (배포본)
+- [x] 375px 모바일 레이아웃 정상 (배포본 로봇 리허설 모바일 4화면 OK, 15:26 YHS)
 - [ ] 소개 영상 녹화(`docs/demo/demo.webm`)와 업로드 링크
 - [ ] `.env`·키 미커밋 확인 (`git log -p | grep -iE "AIza|api_key="`)
 - [ ] 최종 커밋·push
