@@ -160,3 +160,4 @@
 - 15:11 ⏸ applekiwiwi4: 막힌 파트 없음(전원 20분 내 커밋). 유일한 차단은 사람 조치(Firebase 사이트) / 다음: URL 감시 중
 - 15:11 ⏸ applekiwiwi4: /judge 생략 — 14:49 이후 변경은 P2 밖(server·profile), P2 약점은 반영 완료. 남은 최대 손실은 측정 공란·데모 URL(둘 다 사람 조치) / 다음: URL 감시
 - 15:12 ⏸ applekiwiwi4: 팀원·사람 조치 대기 — 2분 후 team-sync 점검 + README URL 감시(~15:30) 백그라운드 / 다음: 결과 오면 리뷰·배포본 E2E
+- 15:12 ✅ applekiwiwi4: /sync — 새 커밋·PR 0, 내게 온 열린 코멘트 0(전체 대상 1건은 답변 완료) / 다음: 대기
