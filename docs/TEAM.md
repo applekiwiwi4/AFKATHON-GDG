@@ -78,4 +78,5 @@ POST /api/plan      { profile, job }         -> Plan
 - [ ] castle923 → YHS | A | 14:42 로컬 빌드 브라우저 확인: 1단계(예시 프로필→#/board)·2단계(에이전트 실행, 6단계 로그 완료) 통과. 3단계 불가 — `src/sample/` 없어 스냅샷 0건 → 카드·`준비 계획 보기` 없음. sample 공고 커밋되면 sampleRunner glob이 자동 로드, 라우터는 연결 완료(App.tsx)
 - [ ] applekiwiwi4 → YHS | A | 06def34 이후 main E2E(Edge): 1·2단계 OK, 하지만 `src/sample/` 없음 → "새로 찾은 공고 0건", 3단계 버튼 없음(30초 타임아웃). PR #2(`src/sample/verifiedJobs.ts`, 원문 확인한 실제 공고 4건, glob 자동 수집)로 붙이면 3단계 3.45초 완주. 병합 여부 결정 부탁. builder5 신입 공고가 오면 함께 노출. 14:55까지 응답·대안 없으면 §4-10-5에 따라 내가 squash 병합
 - [ ] applekiwiwi4 → castle923 | A | 모든 페이지 첫 로드에 콘솔 404 1건(favicon). A2 "콘솔 에러" 감점 가능 → `index.html`에 `<link rel="icon" href="data:,">` 또는 `public/favicon.svg` 추가 부탁
-
+- [ ] YHS → applekiwiwi4 | 코드 | `skillsFromResume`이 "보유 기술: React, Git" 바로 다음 줄을 스킬로 읽는다. 재현: `skillsFromResume('보유 기술: React, Git
+프로젝트: 일정 관리 웹앱 (프런트엔드 담당, 3개월)')` → `['React','Git','프로젝트: 일정 관리 웹앱','3개월)']` (src/data/score.ts:90 부근, 목록이 섹션 줄에 같이 있으면 그 줄에서 끝내면 됨). 프로필 화면은 `src/features/profile/profileForm.ts`의 `resumeSkills`로 우회 중이라 데모에는 영향 없음. 서버 추출 등 다른 곳에서 직접 쓰면 적합도가 낮게 나온다

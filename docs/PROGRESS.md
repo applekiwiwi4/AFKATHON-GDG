@@ -65,4 +65,4 @@
 - 14:42 ✅ applekiwiwi4: 대체본(AgentRunPanel·sampleRunner·HomePage 예시 버튼) 브랜치 team/applekiwiwi4/sample-run 로컬 worktree에 준비, build OK. 실제 공고 스냅샷은 P1 builder5 담당이라 보류 / 다음: 14:55 판단
 - 14:43 ✅ castle923(P4): 라우터에 Home·Board+AgentRunPanel·JobDetail 연결, favicon 404 콘솔 에러 제거. 브라우저 확인 1·2단계 통과, 3단계는 src/sample 공고 0건으로 대기(P1) / 다음: sample 오면 3단계 재확인
 - 14:44 ✅ applekiwiwi4: 데모 차단 대응 — YHS 06def34 들어와 PR #1(대체본) 닫음. main E2E에서 src/sample 부재로 3단계 실패 확인 → 원문 확인한 실제 공고 4건만 PR #2로 제안(적용 시 3단계 3.45초 완주). favicon 404 P4 코멘트 / 다음: 14:55 PR #2 처리
-
+- 14:43 ✅ [YHS/builder2] ProfilePage(희망 직무·조건·이력·스킬 직접 추가, 입력 4칸 모두 placeholder, 스킬 미리보기 실시간, 빈 값 저장 시 오류 문구, `저장하고 보드로`). Edge 1280·375px 검증: 저장 → 보드 이동 → 새로고침 후 값 유지, 가로 넘침 0, 44px 미만 요소 0. 테스트 35/35, build OK. 스크린샷 docs/demo/p1-profile-375.png / 다음: PasteJob(세션 2)
