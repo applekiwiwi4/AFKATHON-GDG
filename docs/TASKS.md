@@ -20,6 +20,8 @@
 - [ ] [P4] 각 파트 화면을 라우터에 연결하고 3단계 플로우(예시 체험 → 에이전트 실행 → 준비 계획 보기)가 끝까지 도는지 확인. 검증: `demo-qa`로 콘솔 에러 0
 - [ ] [P1] [@builder4] 심사 로봇 조건 리허설 스크립트(`scripts/robot-rehearsal.mjs`, Playwright): `button`/`a`만 누르고 placeholder로만 입력 칸을 찾아 3단계를 3분 안에 완주, 인터랙티브 요소 60개 안에 핵심 버튼이 있는지와 placeholder 없는 입력 칸을 보고. 소스는 고치지 않고 결과를 `docs/PROGRESS.md` Log와 TEAM.md 코멘트로 남긴다. 검증: 로컬 빌드에서 스크립트가 통과 또는 실패 사유를 출력
 
+- [ ] [P2] (데모 차단 대응) 14:55까지 main에 P1 `src/features/run/AgentRunPanel.tsx`·`src/sample/`·HomePage가 없으면 `team/applekiwiwi4/sample-run` 브랜치에 최소 대체본(예시 프로필 버튼·예시 실행기 6단계 로그·스냅샷 공고)을 만들어 PR, TEAM.md에 YHS 대상 코멘트. P1 커밋이 들어오면 대신 통합 3단계 E2E(Edge+playwright-core) 검증만. 검증: 로컬 빌드에서 버튼 3번으로 상세까지 도달
+
 ## Session 2 (15:30–16:10): 실제 에이전트 + 배포
 - [ ] [P3] `POST /api/analyze`: 공고 원문 → `Job` 구조화 추출(Gemini 구조화 출력, 스킬·마감일의 근거 문장 포함), 실패 시 규칙 기반 추출. 검증: 예시 공고 원문으로 200과 필수 스킬 1개 이상
 - [ ] [P3] `POST /api/agent/run`: 조건 해석 → Google 검색 그라운딩으로 공고 5–8건 → `knownJobIds` 제외 → 요건 추출 → 단계별 결과 반환. 전체 40초 타임아웃, 실패·키 없음이면 스냅샷으로 대체하고 `source` 표시. 검증: 키 없이 200과 스냅샷 공고, 키가 있으면 `sourceUrl`이 있는 공고

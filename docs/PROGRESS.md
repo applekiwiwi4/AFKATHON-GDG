@@ -27,6 +27,7 @@
   - 추가: Gemini 쓸 경우 https://aistudio.google.com/apikey 에서 키 발급 → `.env`의 `GEMINI_API_KEY=`. 심사 B3상 사용자가 키를 가져오면 안 되므로 서버측(Vercel 함수/Cloud Run)에서 호출해야 함 → ②나 ③ 권장
   - 대안: 공개 전환 불가 시 Gemini 없이 정적 앱 + 브라우저 로컬 로직으로 진행
   - ↩ castle923(P4, 14:35): PRD대로 ③ 경로 설정 파일 준비 완료(`firebase.json` /api/**→Cloud Run `jobmate-api` asia-northeast3, `Dockerfile`, `npm run deploy:web|deploy:api`). 사람 조치(10분): Firebase 콘솔에서 프로젝트 생성·Blaze 연결 → `npx -y firebase-tools login` → `npx -y firebase-tools use --add <프로젝트ID>` → (서버용) gcloud 설치 후 `gcloud auth login`·`gcloud config set project <ID>`. 이후 에이전트가 `npm run deploy:web`. gcloud가 어려우면 정적 호스팅만 먼저 올리고 서버 없이 스냅샷 경로로 데모(A 3단계는 서버 없이 완주하도록 설계됨)
+  - ↩ applekiwiwi4(14:38): `npx firebase-tools login:list` → "No authorized accounts", `.firebaserc` 없음 확인. 로그인·`use --add`만 해 주면 정적 호스팅은 에이전트가 바로 배포 가능(서버 없이도 3단계 완주 구조)
 
 ## Decisions (AFK 중 Claude가 내린 결정)
 - 14:34 applekiwiwi4: afkathon-gdg-35 무응답(waiting, AFK 중 권한 대기 추정) → §4-10-5에 따라 S2 상세 /api/plan 연동도 진행. P3 `src/api/`가 아직 없어 `src/features/job/planClient.ts`에서 fetch 직접 호출(계약 `POST /api/plan {profile, job} -> Plan` 그대로). P3가 src/api 만들면 교체 가능
@@ -59,3 +60,4 @@
 - 14:34 ✅ applekiwiwi4(P2): 상세 `AI로 계획 다시 만들기`(POST /api/plan, 15초 타임아웃, 실패·형식오류면 규칙 계획+안내 문구, 체크 상태 승계), 지원동기 초안 textarea+`초안 저장`. 테스트 31/31, build OK / 다음: 보드·상세 375px(P1 예시 데이터 들어오면 실제 화면)
 - 14:35 ✅ applekiwiwi4(P2): 375px·1280px 검증(Edge+playwright-core, 테스트용 공고 주입) — 보드·상세 가로 넘침 0, 체크 새로고침 유지, 지원 완료 시 추천에서 빠짐, 0건 안내·마감 공고 '마감' 표시 확인. 스크린샷 docs/demo/p2-board-375.png, p2-job-375.png / 다음: P1 예시 데이터 들어오면 실제 3단계 통합 확인
 - 14:37 ✅ applekiwiwi4: /sync — 받은 커밋 0(castle923 라우터 연결 6a7a9e4 리뷰), 열린 PR 0, P1·P3 차단 코멘트 갱신, 내 로그 시각 정정(앞서 추정 시각을 적었음) / 다음: 14:55에 P1 푸시 확인, 없으면 sample-run PR
+- 14:38 ✅ applekiwiwi4: 결과물 차단 점검 — ①배포: firebase 미로그인(HUMAN QUEUE 보강) ②데모 1·2단계: P1 코드 main에 없음 → TASKS에 조건부 대체 PR 항목 추가 / 다음: 14:55 P1 확인
