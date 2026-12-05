@@ -5,7 +5,10 @@ import type { AppStatus, Job, Profile } from '../../data/types';
 import { StatusButtons, STATUS_LABEL } from './StatusButtons';
 import { useStoreValue } from './useStore';
 import { summarize } from './summary';
+import { Dashboard } from './Dashboard';
+import { Count } from './motion';
 import './board.css';
+import './dashboard.css';
 
 export interface BoardPageProps {
   /** 보드 맨 위에 둘 영역(P1 AgentRunPanel). P4가 라우터에서 넣는다 */
@@ -60,6 +63,7 @@ export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) 
       </header>
 
       {ranked.length > 0 && <BoardSummaryStrip ranked={ranked} skills={skills} />}
+      <Dashboard jobs={jobs} ranked={ranked} skills={skills} statusOf={statusOf} />
 
       {ranked.length > 1 && (
         <div className="jm-sort" role="group" aria-label="정렬">
@@ -121,7 +125,7 @@ function BoardSummaryStrip({ ranked, skills }: { ranked: Job[]; skills: string[]
     <section className="jm-summary" aria-label="추천 요약">
       <div className="jm-summary__hero">
         <span className="jm-summary__label">지금 먼저 준비할 공고</span>
-        <span className="jm-summary__value">{hasSkillRequirements(job) ? score : '–'}<small>/100</small></span>
+        <span className="jm-summary__value">{hasSkillRequirements(job) ? <Count value={score} /> : '–'}<small>/100</small></span>
         <span className="jm-summary__sub">{job.company} · {job.title}</span>
         {totalRequired > 0 && <span className="jm-summary__chip">필수 {metRequired}/{totalRequired} 충족</span>}
       </div>
@@ -141,7 +145,7 @@ function JobCard({
   const hasReq = hasSkillRequirements(job);
   const dState = deadlineState(job.deadline);
   return (
-    <li className="jm-card">
+    <li className="jm-card" style={{ ['--i' as string]: Math.min(rank - 1, 8) }}>
       <div className="jm-card__top">
         <span className="jm-rank">{rank}</span>
         <div className="jm-card__title">
@@ -158,7 +162,7 @@ function JobCard({
           <>
             <span className="jm-score" aria-label={`적합도 ${m.score}점`}>
               <span className="jm-score__bar" style={{ width: `${m.score}%` }} />
-              <span className="jm-score__num">적합도 {m.score}</span>
+              <span className="jm-score__num">적합도 <Count value={m.score} /></span>
             </span>
             {m.matchedRequired.length + m.missingRequired.length === 0 ? (
               <span className="jm-muted" style={{ margin: 0 }}>필수 스킬 정보 없음 · 우대 기준</span>
