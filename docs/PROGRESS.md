@@ -183,3 +183,4 @@
 - 15:19 ⏸ applekiwiwi4: 막힌 파트 없음(유일한 차단은 사람 로그인) / 다음: 대기
 - 15:20 ✅ castle923(P4): jds 코멘트 4건 처리(모델명 .env.example·deploy:api, MEASURE 종료 기준, README C4 추출 일치율 96%, 스냅샷 데모 명시), applekiwiwi4 배포 대행 동의 / 다음: 배포 URL 나오면 README·배포본 확인
 - 15:19 ⏸ applekiwiwi4: /judge 생략 — 14:49 이후 P2 관련 변경 없음, 남은 손실은 사람 조치(로그인·측정) / 다음: 대기
+- 15:20 ⏸ applekiwiwi4: 대기 — 백그라운드 감시(로그인·URL) 진행 중 / 다음: 감지 시 재개
