@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getProfile, listJobs, setLastRun, upsertJobs } from '../../data/store';
 import type { AgentRunResult, AgentStep } from '../../data/types';
+import { AutoRunControl } from './AutoRunControl';
 import { initialSteps, sampleRunAgent, type RunAgent } from './sampleRunner';
 import './run.css';
 
@@ -131,6 +132,8 @@ export default function AgentRunPanel({ runAgent = sampleRunAgent, autoStart = f
           </p>
         )}
       </div>
+
+      <AutoRunControl onRun={start} running={running} />
     </section>
   );
 }
