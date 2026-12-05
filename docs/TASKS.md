@@ -30,6 +30,14 @@
 
 - [!] [P2] (배포 대행, P4 동의 전제) 이 PC `firebase-tools login` 완료 후: `hosting:sites:create jobmate-gdg-afk --project test-1a91c` → `firebase.static.json`에 site 지정 → build → `deploy --only hosting --config firebase.static.json` → 배포본 3단계 E2E → README `데모 URL` 기입. 로그인 전이거나 YHS PC가 먼저 배포하면 E2E만. 검증: 배포 URL에서 3단계 완주·콘솔 0 (막힘: 이 PC firebase 미로그인 — 사람 조치 필요, HUMAN QUEUE. 로그인되면 [ ]로 되돌려 진행)
 
+## ➕ 추가 기능 (사람 YHS 선택 15:29, 17:10 이전까지만. 데모 3단계를 깨면 되돌린다)
+> 공통 검증: `npm run build`·`npm test` 통과, `node scripts/robot-rehearsal.mjs` 3단계 통과, 보드 인터랙티브 요소 60개 이하, 새 버튼은 `에이전트 실행`과 첫 카드의 `준비 계획 보기`보다 뒤. 공용 계약(`src/data/types.ts`)은 선택 필드 추가만.
+- [ ] [P2] "또는" 요건 처리: 공고가 "Vue 또는 React"처럼 둘 중 하나를 요구하면 하나만 있어도 그 필수 요건을 충족으로 계산한다. `Job`에 선택 필드(예: `requiredAnyOf?: string[][]`) 추가, `matchScore`·대조표에 반영, 필드가 없는 기존 공고는 결과가 그대로. 검증: 단위 테스트(둘 중 하나 보유 → 충족, 둘 다 없음 → 부족 1건), 기존 테스트 통과
+- [ ] [P1] [@builder5] 위 "또는" 필드가 main에 들어오면 예시 공고에 반영: `src/sample/jobs.ts`와 `server/sample-jobs.json`의 wanted-322989(Vue 또는 React), 클린미션(TypeScript 또는 JavaScript). 두 파일의 id·스킬이 같은지 보는 테스트 1개 추가. 검증: 예시 프로필의 해당 공고 적합도가 오르고 `node scripts/eval-extract.mjs` 수치를 PROGRESS에 다시 기록
+- [ ] [P2] 보드 정렬 전환: `적합도 순`/`마감 임박 순` 버튼 2개(카드 목록 위, `에이전트 실행` 뒤). 기본은 적합도 순. 검증: 마감 임박 순에서 D-day가 작은 카드가 먼저, 마감 미상은 맨 뒤
+- [ ] [P2] 준비 할 일 캘린더 내보내기: 공고 상세의 할 일 목록 아래 `캘린더로 내보내기` 버튼 → 할 일별 종일 일정(.ics, 오늘 + dueInDays)과 마감일 일정 1개를 내려받는다. 외부 라이브러리 없이 문자열로 생성. 검증: 생성 함수 단위 테스트(일정 수, 날짜), 상세 화면 첫 60개 요소 안에서 기존 버튼 순서 유지
+- [ ] [P1] [@builder] 주간 요약: 보드 상단 패널(`src/features/run/`)에 한 줄 요약 — 이번 주(7일 이내) 마감 공고 수, 끝낸 할 일 수/전체, 지원 완료 수. 버튼·링크를 추가하지 않는 텍스트로만. 검증: 저장소 값이 바뀌면 숫자가 갱신되는 테스트, 프로필이 없으면 표시하지 않음
+
 ## Session 2 (15:30–16:10): 실제 에이전트 + 배포
 - [x] [P3] `POST /api/analyze`: 공고 원문 → `Job` 구조화 추출(Gemini 구조화 출력, 스킬·마감일의 근거 문장 포함), 실패 시 규칙 기반 추출. 검증: 예시 공고 원문으로 200과 필수 스킬 1개 이상
 - [x] [P3] `POST /api/agent/run`: 조건 해석 → Google 검색 그라운딩으로 공고 5–8건 → `knownJobIds` 제외 → 요건 추출 → 단계별 결과 반환. 전체 40초 타임아웃, 실패·키 없음이면 스냅샷으로 대체하고 `source` 표시. 검증: 키 없이 200과 스냅샷 공고, 키가 있으면 `sourceUrl`이 있는 공고
@@ -54,6 +62,7 @@
 - [!] [P4] `/submit`: `docs/SUBMISSION.md`(핵심 플로우 3단계 문구 포함), `docs/VIDEO_SCRIPT.md`, 제출 체크리스트. 검증: 체크리스트 항목이 모두 확인됨 (14:58 castle923: SUBMISSION·VIDEO_SCRIPT 초안 작성. 배포·측정·영상은 사람 대기 → 17:30 최종 확정)
 
 ## Backlog (스코프 동결: MVP 밖 아이디어, 체크박스 없이 `- 💡`로만. 결과물 완성 후 사람이 골라 올림)
+- 💡 검색 결과를 "추천 제안"으로 먼저 보여 주고 저장은 사용자가 선택(Google 검색 그라운딩 사용 조건 대응, 서버 배포가 전제)
 - 💡 서버 스케줄 일일 실행(Cloud Scheduler + 익명 보드 ID)
 - 💡 면접 예상 질문과 모의 답변 피드백
 - 💡 보드 공유 링크
