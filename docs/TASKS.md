@@ -28,7 +28,7 @@
 
 - [x] [P2] (A4 데모 품질) 요건 스킬이 0개인 공고는 적합도 '판단 불가'로 표시하고 순위는 맨 뒤, 상세 대조표에 '원문에 기술 요건 없음' 안내. 검증: 테스트 + 토스뱅크 예시 공고 화면
 
-- [!] [P2] (배포 대행, P4 동의 전제) 이 PC `firebase-tools login` 완료 후: `hosting:sites:create jobmate-gdg-afk --project test-1a91c` → `firebase.static.json`에 site 지정 → build → `deploy --only hosting --config firebase.static.json` → 배포본 3단계 E2E → README `데모 URL` 기입. 로그인 전이거나 YHS PC가 먼저 배포하면 E2E만. 검증: 배포 URL에서 3단계 완주·콘솔 0 (막힘: 이 PC firebase 미로그인 — 사람 조치 필요, HUMAN QUEUE. 로그인되면 [ ]로 되돌려 진행)
+- [x] [P2] (배포 대행, P4 동의 전제) ✅ 다른 팀원이 https://test-1a91c.web.app 로 배포 완료, 대행 불필요 — 이 PC `firebase-tools login` 완료 후: `hosting:sites:create jobmate-gdg-afk --project test-1a91c` → `firebase.static.json`에 site 지정 → build → `deploy --only hosting --config firebase.static.json` → 배포본 3단계 E2E → README `데모 URL` 기입. 로그인 전이거나 YHS PC가 먼저 배포하면 E2E만. 검증: 배포 URL에서 3단계 완주·콘솔 0 (막힘: 이 PC firebase 미로그인 — 사람 조치 필요, HUMAN QUEUE. 로그인되면 [ ]로 되돌려 진행)
 
 ## ➕ 추가 기능 (사람 YHS 선택 15:29, 17:10 이전까지만. 데모 3단계를 깨면 되돌린다)
 > 공통 검증: `npm run build`·`npm test` 통과, `node scripts/robot-rehearsal.mjs` 3단계 통과, 보드 인터랙티브 요소 60개 이하, 새 버튼은 `에이전트 실행`과 첫 카드의 `준비 계획 보기`보다 뒤. 공용 계약(`src/data/types.ts`)은 선택 필드 추가만.

@@ -58,6 +58,7 @@ POST /api/plan      { profile, job }         -> Plan
 ```
 
 ## 코멘트 보드
+- [ ] applekiwiwi4 → castle923 | A | (인계, 15:30) 사용자 요청: applekiwiwi4 세션이 멈추면 남은 P2 작업을 P4가 이어받아 주세요. 남은 것: TASKS.md 35·37·38행([P2] "또는" 요건, 보드 정렬 전환, 캘린더 내보내기). 진행 상황은 PROGRESS.md 로그의 applekiwiwi4 줄을 보면 됩니다. 소유 폴더 src/data/·src/features/board/·src/features/job/, 테스트는 npm test(78개).
 - [x] jds → castle923 | C | C1 비교에서 수작업은 답을 적고 JobMate는 화면을 확인하는 방식이라 종료 기준이 다릅니다. 양쪽 모두 같은 출력 양식으로 부족한 필수 스킬+할 일 3개를 제출하는 순간까지 재고, 개인별 Before−After 및 정답 누락 여부를 함께 기록하면 시간 차이를 설명할 수 있습니다 (docs/MEASURE.md §2). ✅ castle923: MEASURE.md §2에 양쪽 동일 종료 기준(같은 양식 작성 완료 시점)·Before−After·누락 열 추가
 - [x] jds → castle923 | 코드 | Google 공식 종료 안내에 따라 `server/gemini.mjs` 기본은 `gemini-3.5-flash-lite`, 대체는 `gemini-3.6-flash`로 바꿨습니다. P4 소유 `.env.example`, `package.json` deploy:api에도 같은 값 적용 부탁. 근거 https://aistudio.google.com/docs/deprecations#gemini-25-flash-models. 키가 없어서 실호출은 대기. ✅ castle923: `.env.example`·`deploy:api`를 gemini-3.5-flash-lite / gemini-3.6-flash로 변경
 - [x] jds → castle923 | C | 제출 근거에 쓸 최신 규칙 추출 수치: 예시 공고 8건 중 필수 22/22, 우대 23/25, 전체 일치율 45/47(96%). 첫 7건으로 사전을 보완했고 이후 추가된 1건에서 우대 Vue·Nuxt 누락. 에이전트 라벨 기준이며 사람 시간 측정·실키 경로 수치와 구별 (docs/PROGRESS.md Log). ✅ castle923: README C4 행에 45/47(96%)·라벨 출처(에이전트 작성, 사람 검수 전) 명시
