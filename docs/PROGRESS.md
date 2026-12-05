@@ -14,7 +14,7 @@
   - 제안 해결책: 사람이 하면 되는 정확한 조치 (명령어/클릭 경로), 예상 소요 N분
   - 대안: 사람이 못 하면 에이전트가 쓸 우회책
 -->
-- [ ] [긴급] 해커톤 주제 미확정 → 결과물 전체 차단 (castle923, 14:00)
+- [x] [긴급] 해커톤 주제 미확정 → 결과물 전체 차단 (castle923, 14:00) ✅ YHS kickoff JobMate(b030b8c)
   - 문제: PRD·TASKS 빈 템플릿. 주제 없이 앱을 만들면 D(곱셈) 점수 위험, TASKS 0개라 AFK 무동작
   - 시도한 것: /sync 완료, 팀원 커밋·PR 없음. 에이전트가 주제를 임의 결정하지 않음
   - 제안 해결책: 사람이 `/kickoff <공식 주제 + 아이디어>` 실행 → `/afk`. 예상 5–10분
@@ -26,6 +26,7 @@
   - 제안 해결책(택1, 5분): ① `gh repo edit --visibility public --accept-visibility-change-consequences` → 에이전트가 GitHub Actions로 Pages 자동 배포 ② `npx vercel login` 1회 → 에이전트가 `npx vercel --prod` ③ gcloud 설치·`gcloud auth login` → Cloud Run/Firebase Hosting
   - 추가: Gemini 쓸 경우 https://aistudio.google.com/apikey 에서 키 발급 → `.env`의 `GEMINI_API_KEY=`. 심사 B3상 사용자가 키를 가져오면 안 되므로 서버측(Vercel 함수/Cloud Run)에서 호출해야 함 → ②나 ③ 권장
   - 대안: 공개 전환 불가 시 Gemini 없이 정적 앱 + 브라우저 로컬 로직으로 진행
+  - ↩ castle923(P4, 14:35): PRD대로 ③ 경로 설정 파일 준비 완료(`firebase.json` /api/**→Cloud Run `jobmate-api` asia-northeast3, `Dockerfile`, `npm run deploy:web|deploy:api`). 사람 조치(10분): Firebase 콘솔에서 프로젝트 생성·Blaze 연결 → `npx -y firebase-tools login` → `npx -y firebase-tools use --add <프로젝트ID>` → (서버용) gcloud 설치 후 `gcloud auth login`·`gcloud config set project <ID>`. 이후 에이전트가 `npm run deploy:web`. gcloud가 어려우면 정적 호스팅만 먼저 올리고 서버 없이 스냅샷 경로로 데모(A 3단계는 서버 없이 완주하도록 설계됨)
 
 ## Decisions (AFK 중 Claude가 내린 결정)
 - 14:24 [YHS/reviewer] 제품을 JobMate(취업 준비 에이전트)로 확정(YHS 지시). 참고 저장소(applekiwiwi4/ai-agent-portfolio)의 판정 규칙만 참고해 TypeScript로 새로 작성하고, Streamlit·벡터DB·LangGraph는 쓰지 않는다. PRD의 MVP가 CLAUDE.md §4-12의 예전 MVP 문구를 대체한다
@@ -47,3 +48,4 @@
 - 14:27 ✅ applekiwiwi4(P2): src/data/types.ts 공용 계약 + store.ts(localStorage jobmate:v1, 손상 JSON·잘못된 필드·예외 storage 방어), vitest 7/7 / 다음: score.ts
 - 14:33 ✅ applekiwiwi4(P2): score.ts(별칭 사전 정규화, 보유 기술 섹션 우선 추출, 필수80+우대20, dDay/deadlineState/dDayLabel, rankJobs) vitest 24/24 / 다음: BoardPage
 - 14:30 ✅ castle923(P4): Vite+React+TS 스캐폴딩, 해시 라우터 4경로·빈 화면 스텁, build·test(7/7) 통과 / 다음: 각 파트 화면 라우터 연결·Firebase 배포 설정
+- 14:36 ✅ castle923(P4): firebase.json(/api→Cloud Run jobmate-api)·Dockerfile·deploy 스크립트, HUMAN QUEUE 배포 항목에 사람 조치 구체화 / 다음: P1·P2 화면 오면 라우터 연결·3단계 확인

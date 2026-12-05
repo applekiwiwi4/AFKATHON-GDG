@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "vitest run --dir src"
+    "test": "vitest run --dir src",
+    "server": "node server/index.mjs",
+    "deploy:web": "npm run build && npx -y firebase-tools deploy --only hosting",
+    "deploy:api": "gcloud run deploy jobmate-api --source . --region asia-northeast3 --allow-unauthenticated --max-instances 2 --set-env-vars GEMINI_MODEL=gemini-2.5-flash",
+    "deploy": "npm run deploy:api && npm run deploy:web"
   },
   "dependencies": {
     "react": "^19.3.1",
