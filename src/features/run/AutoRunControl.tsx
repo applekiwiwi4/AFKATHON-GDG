@@ -53,9 +53,12 @@ export function AutoRunControl({ onRun, running = false, now = Date.now }: AutoR
       lastRun: getLastRun(),
       now: now(),
       listJobIds: () => listJobs().map((j) => j.id),
-      run: () => {
+      run: async () => {
         if (alive) setAuto({ phase: 'running' });
-        return onRunRef.current();
+        const before = getLastRun();
+        await onRunRef.current();
+        // 실행 함수가 오류를 스스로 처리해도, 마지막 실행 시각이 안 바뀌었으면 실패로 본다
+        if (getLastRun() === before) throw new Error('auto run did not finish');
       },
     }).then((r) => {
       if (alive && r.ran) setAuto({ phase: 'done', newCount: r.newCount, failed: r.failed });
