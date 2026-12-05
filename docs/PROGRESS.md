@@ -156,3 +156,4 @@
 - 14:54 ✅ [YHS/builder2] 붙여넣기를 실제 서버(/api/analyze, 키 없음 = 서버 규칙 경로)로 재확인. 발견 2건을 클라이언트(src/features/profile/analyzeClient.ts)에서 보정: (1) "접수 기간: 12.01 ~ 12.24"에서 서버가 시작 날짜를 마감으로 줘 저장한 공고가 '마감'으로 보드 추천에서 빠짐 → 근거 문장의 끝 날짜 사용 (2) 회사가 "회사 확인 필요" 문구로 저장됨 → 원문에서 다시 찾고 못 찾으면 빈 칸. Edge 1280·375px에서 분석 → 저장 → 보드 → 상세 통과, 콘솔 에러 0, 테스트 78/78. Gemini 키가 있는 경로는 미확인 / 다음: 새 배정 대기
 - 14:54 ✅ applekiwiwi4: 새 커밋 리뷰 — YHS d64637e(profile 붙여넣기 마감일·회사명 보정, P1 폴더만), ee5e4b9(docs). P2 영향 없음, 테스트 78/78·build OK / 다음: 데모 URL 대기
 - 15:11 ✅ applekiwiwi4: /sync — jds 서버 4커밋 리뷰: 키 없이 /healthz·/api/plan 200(계약대로 jobId·todos·coverDraft), server 테스트 실행. 내게 온 열린 코멘트 0 / 다음: 데모 URL 대기
+- 15:11 ⏸ applekiwiwi4: 차단 재점검 — 데모 URL만(HUMAN QUEUE 'Firebase 사이트 생성 1회', 사람 조치). README URL 감시 재시작 / 다음: URL 생기면 배포본 E2E
