@@ -13,7 +13,7 @@
 - [x] [P1] [@builder] `src/features/home/HomePage.tsx`: 제품 한 줄 설명, 맨 위에 `예시 프로필로 체험하기` 버튼(누르면 예시 프로필 저장 후 `#/board`), `내 프로필로 시작하기` 버튼. P2 store가 아직 없으면 내 폴더의 임시 스텁으로 진행하고 TEAM.md에 P2 대상 코멘트. 검증: 버튼을 누르면 보드로 이동하고 localStorage에 프로필이 있음
 - [x] [P1] [@builder2] `src/features/profile/ProfilePage.tsx`: 희망 직무·조건·이력 텍스트 입력(모두 placeholder), 이력에서 스킬 추출 미리보기, `저장하고 보드로` 버튼. 검증: 저장 후 새로고침해도 값 유지
 - [x] [P1] [@builder] `src/features/run/AgentRunPanel.tsx`: `에이전트 실행` 버튼과 6단계 로그(대기·진행·완료·실패), 끝나면 "새로 찾은 공고 N건". `runAgent(profile, knownJobIds)`를 prop으로 받아 서버 없이도 예시 실행기로 동작. 검증: 예시 프로필에서 실행하면 5초 안에 6단계가 완료되고 공고가 보드에 들어감
-- [ ] [P1] [@builder5] `src/sample/`: 예시 프로필 1개와 실제 채용 공고 스냅샷 6–8건(`Job` 타입, 출처 링크·수집 시각·근거 문장 포함, 마감일이 오늘 이후, 가상 회사 금지). 웹 검색으로 실제 공고를 확인해 작성하고, 확인하지 못한 값은 비운다. 검증: 모든 항목에 `sourceUrl`이 있고 `deadline`이 2026-12-05 이후이거나 비어 있음
+- [x] [P1] [@builder5] `src/sample/`: 예시 프로필 1개와 실제 채용 공고 스냅샷 6–8건(`Job` 타입, 출처 링크·수집 시각·근거 문장 포함, 마감일이 오늘 이후, 가상 회사 금지). 웹 검색으로 실제 공고를 확인해 작성하고, 확인하지 못한 값은 비운다. 검증: 모든 항목에 `sourceUrl`이 있고 `deadline`이 2026-12-05 이후이거나 비어 있음
 - [x] [P2] `src/features/board/BoardPage.tsx`: 공고 카드(회사·직무·적합도·D-day·부족 필수 스킬 수·`준비 계획 보기` 버튼) 우선순위순, 지원 상태 버튼(관심·지원 예정·지원 완료·제외). 검증: 지원 완료로 바꾸면 추천 목록에서 빠짐
 - [x] [P3] `server/index.mjs`: `GET /healthz`, `POST /api/plan`(규칙 기반 계획: 부족 스킬별 할 일 + 마감 역산, `source: 'rule'`). 검증: 키 없이 curl 200
 - [x] [P2] `src/features/job/JobDetailPage.tsx`: 적합도 대조표(충족·부족, 필수·우대), 근거 문장과 출처 링크, 할 일 체크리스트, 지원동기 초안 영역. 검증: 예시 공고에서 대조표와 할 일이 표시됨

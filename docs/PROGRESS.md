@@ -33,6 +33,11 @@
   - 문제: RUBRIC상 실제 숫자(누구·몇 명·어떻게) 없으면 B1 6점, C1·C3 5점 상한. 사람만 할 수 있음
   - 제안 해결책: 자유시간에 다른 참가자 3명에게 `docs/MEASURE.md` 인터뷰(2분) + before/after 측정(5분) 후 표 채우고 커밋. 15–20분
   - 대안: 못 하면 README에 "추정"으로 남김(상한 유지)
+- [ ] [보통] 예시 공고 7건의 스킬 라벨을 사람이 한 번 확인 (YHS/builder5, 14:50)
+  - 문제: PRD C4의 "사람이 검토한 정답 대비 추출 일치율"에 쓸 기준 라벨(`src/sample/jobs.ts`의 requiredSkills·preferredSkills)을 에이전트가 원문을 읽고 적었다. 사람이 보기 전에는 문서에 "사람이 검토한 정답"이라고 쓸 수 없다. 데모(A)에는 영향 없음
+  - 시도한 것: 원문에 이름이 적힌 기술만 넣었고, 근거 문장이 원문에 글자 그대로 있는지 테스트로 확인(`src/sample/__tests__/sample.test.ts`)
+  - 제안 해결책: `src/sample/jobs.ts`에서 공고별 rawText의 [자격요건]·[우대사항]과 requiredSkills·preferredSkills를 비교해 틀린 것을 고치거나 "확인함"이라고 알려 주기. 7건, 예상 7분. 참고: "TypeScript 또는 JavaScript"처럼 둘 중 하나인 요건은 둘 다 필수로 적었다(클린미션)
+  - 대안: 확인이 없으면 기획안·README에는 "에이전트가 작성한 기준 라벨 대비 일치율"이라고 적는다
 
 ## Decisions (AFK 중 Claude가 내린 결정)
 - 14:47 jds: Cloud Run 컨테이너가 server만 복사하므로 Node 내장 HTTP와 서버 자체 규칙 계획을 사용. 마감 역산은 KST이며 초안의 개인 경험은 [보완 필요]로 남김.
@@ -46,6 +51,7 @@
 - 14:27 applekiwiwi4: store에 계약 외 `resetAll()`(예시 재시작)과 `setStorage()`(테스트 주입)만 추가. 근거: 계약 변경 없이 추가만 허용
 - 14:00 castle923: 주제 미확정 상태에서 앱 스캐폴딩 보류. 근거: D 점수가 곱셈이라 주제 불일치 코드는 손해
 - 14:50 [YHS/builder] 예시 공고는 applekiwiwi4가 원문 확인한 4건(`team/applekiwiwi4/sample-run`의 `src/sample/index.ts`)을 그대로 main에 넣었다. 근거: builder5 작업분이 아직 없어 데모 3단계가 막혀 있었고, 예시 실행기는 `src/sample/*.ts`의 Job·Profile 모양 export를 이름과 상관없이 읽으므로 builder5가 파일을 더하거나 바꿔도 충돌하지 않는다.
+- 14:50 [YHS/builder5] 예시 공고는 원티드 신입·주니어 공고 7건(`src/sample/jobs.ts`)으로 정하고, 대체본 `src/sample/index.ts`의 경력직 4건(경력 2–14년)은 뺐다(index.ts는 같은 export 이름으로 jobs.ts·profile.ts를 다시 내보냄). 근거: 신입 예시 프로필에서 경력 7–14년 공고가 적합도 100으로 맨 위에 오면 3단계 첫 카드가 어색하고(A4), TASKS 범위가 6–8건이다. 마감일 없는 얇은 공고 1건(토기)도 뺐다: 첫 카드에 D-day와 할 일이 보이게 하려는 선별이며 값은 바꾸지 않았다
 
 ## Log
 - 14:47 ✅ jds(P3): /healthz·/api/plan 키 없이 HTTP 200, 잘못된 JSON 400, 큰 요청 413. npm run build 및 npm test 52/52 PASS. 배포·실키 미검증 / 다음: /api/analyze.
@@ -88,3 +94,4 @@
 
 - 14:53 ⏸ castle923(P4): README 근거 표 갱신(로컬 검증 항목·대체재·측정 방법), docs/MEASURE.md 인터뷰·측정 양식, HUMAN QUEUE 등록. 숫자는 사람 측정 대기 → [!] / 다음: 배포(로그인 대기)
 - 14:47 ✅ [YHS/builder2] PasteJob(프로필 화면 아래 `공고 직접 추가`): 원문 붙여넣기 → `분석하기`(/api/analyze, 서버 없음·실패 시 브라우저 규칙 추출로 대체하고 안내 문구) → 회사·직무·마감일·필수/우대 스킬 수정 칸 + 적합도·원문 근거 미리보기 → `보드에 저장`. Edge 1280·375px 검증: 저장한 공고가 보드 카드와 상세(대조표·할 일)에 나타나고 새로고침 후 유지, placeholder 없는 입력 칸 0, 가로 넘침 0, 44px 미만 0. 테스트 75/75, build OK. 스크린샷 docs/demo/p1-paste-375.png. 알려진 점: 서버가 없을 때 /api/analyze 실패가 콘솔 에러 1건으로 남음(핵심 3단계 경로 밖) / 다음: 세션 3 모바일 다듬기, 서버 /api/analyze 오면 실제 응답으로 재확인
+- 14:50 ✅ [YHS/builder5] `src/sample/`: 예시 프로필 1개(`profile.ts`)와 원티드 실제 공고 스냅샷 7건(`jobs.ts`, 2026-12-05 14:41 수집, 신입·전환형 인턴·주니어). 회사·직무·근무지·마감일·원문은 원티드 공고 상세 응답 값 그대로, 스킬 라벨은 원문에 이름이 적힌 기술만. 7건 모두 `sourceUrl` 있음, 마감일 있는 공고 6건(2026-12-07~2027-01-10), 응답에 마감일이 없는 1건(프로그라운드)은 비움. 검증: 테스트 58/58(근거 문장이 원문에 그대로 있는지, 마감일이 수집일 이후인지, 예시 실행기·첫 화면이 이 데이터를 읽는지), build OK, 로봇 리허설 1회 3단계 완주 3.6초·문제 0건(첫 카드 클린미션 적합도 80, D-8). 확인 못 한 것: 원티드 화면에 보이는 마감일 문구(응답의 마감일 값만 확인) / 다음: 세션 2 `scripts/eval-extract.mjs`(P3 `/api/analyze`가 올라오면)
