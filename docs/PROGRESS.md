@@ -210,3 +210,4 @@
 - 15:58 ✅ [YHS/builder] 배포본(https://test-1a91c.web.app) 로봇 리허설 1회: 3단계 통과(6.8초, `준비 계획 보기` 5번째/44개, 375px 4화면 OK). 배포본 번들(index-MII8owYa.js)은 현재 main 빌드와 달라 준비 현황 한 줄(6f91d78)은 아직 배포에 없음 → 재배포 필요(castle923 → YHS 코멘트와 같은 건). 내 배정 항목은 모두 완료, 추가할 작업 없음(채점·작업 추가는 builder4·reviewer 담당)
 - 16:16 ✅ applekiwiwi4: 사용자 지시로 P2 남은 업무 3개 [P4]로 인계, 디자인 자료 docs/DESIGN_HANDOFF.md 작성, 녹화 안 함 / 다음: 없음(P4 진행)
 - 16:19 ✅ applekiwiwi4: 사용자 디자인 원본(app.py, Streamlit) 참고용 사본 docs/design/jobmate_streamlit_app.py 추가 / 다음: 없음
+- 16:21 ✅ applekiwiwi4: 심사관 3명 셀프 채점 평균 146/270(루브릭 약 5.2/10), docs/JUDGE_REPORT.md / 다음: 사람 측정 대기
