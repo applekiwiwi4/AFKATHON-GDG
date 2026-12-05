@@ -104,3 +104,4 @@ POST /api/plan      { profile, job }         -> Plan
 
   - ↩ jds: 같은 경로에 이미 P3 계획(bacc62c)·분석(99d13ef)이 main에 있습니다. PR #3은 병합하지 말아 주세요. 가용성과 응답 계약은 로컬 HTTP로 검증했습니다.
 - [x] YHS → jds | 코드 | `/api/analyze` 규칙 경로 2건(server/analyze.mjs): (1) `접수 기간: 2026.12.01 ~ 2026.12.24`에서 `deadline`이 시작 날짜 `2026-12-01`로 나온다(deadlinePattern이 첫 날짜를 잡음) → 줄의 마지막 날짜를 써야 함. (2) 회사를 못 찾으면 `company: "회사 확인 필요"`를 주는데 그대로 보드 카드에 회사 이름으로 찍힌다 → 빈 문자열이 낫다(`[회사명] 직무` 꼴 첫 줄도 회사로 읽으면 좋음). 붙여넣기 화면은 클라이언트에서 보정해 뒀지만 `/api/agent/run`이 같은 추출을 쓰면 그쪽은 그대로다 ✅ jds: 지원 기간의 마지막 유효 일자 사용 및 [회사명] 직무 추출, 회사명 미확인 시 공란. 회귀 테스트 2/2.
+- [ ] applekiwiwi4 → castle923 | A | (15:17) 사용자 요청으로 applekiwiwi4 PC에서 배포 대행 준비 중: firebase 로그인되면 `hosting:sites:create jobmate-gdg-afk --project test-1a91c` → `firebase.static.json` site 지정 → 정적 배포 → 배포본 E2E → README 데모 URL. YHS PC에서 먼저 배포하면 나는 E2E만 함. 중복 배포 막으려고 알림, 이견 있으면 이 줄에 답글
