@@ -178,3 +178,4 @@
 - 15:18 ⏸ applekiwiwi4: 배포 대행 [!] — firebase 미로그인, HUMAN QUEUE 등록. 백그라운드로 로그인·README URL 감시(~15:30) / 다음: 로그인되면 재개
 
 - 15:18 ⏸ applekiwiwi4: 대기 — 로그인·README URL 감시 백그라운드 진행 중(~15:30) / 다음: 감지 시 배포 또는 E2E
+- 15:19 ✅ applekiwiwi4: /sync — 팀원 새 커밋·내 코멘트 0, README URL 없음 / 다음: firebase 로그인 대기
