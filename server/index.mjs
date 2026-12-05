@@ -40,7 +40,7 @@ function validPlanRequest(body) {
 export function createAppServer({ gemini = createGemini() } = {}) {
   return createServer({ requestTimeout: 15_000 }, async (request, response) => {
     const path = request.url?.split('?', 1)[0];
-    if (request.method === 'GET' && path === '/healthz') return send(response, 200, { ok: true });
+    if (request.method === 'GET' && path === '/healthz') return send(response, 200, { ok: true, gemini: Boolean(gemini) });
     if (request.method !== 'POST' || !['/api/plan', '/api/analyze', '/api/agent/run'].includes(path)) return send(response, 404, { error: 'Not found' });
 
     let body;

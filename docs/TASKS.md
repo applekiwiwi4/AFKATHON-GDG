@@ -7,7 +7,7 @@
 > Stop 훅은 이 파일에 `- [ ]`가 남아 있으면 AFK 중 Claude를 멈추지 않게 한다.
 
 ## 🔴 Review (최우선)
-- [ ] [P3] [review] package.json:13, .env.example:3-4 — 기본 모델 `gemini-2.5-flash`·대체 `gemini-2.0-flash`가 새 키에서 404일 수 있음(참고 저장소 applekiwiwi4/ai-agent-portfolio jobmate/README 문제 해결 기록, 오늘 키로는 미검증). 키를 받으면 모델 목록으로 쓸 수 있는 Flash 모델을 확인해 `GEMINI_MODEL`·`GEMINI_FALLBACKS`·`deploy:api`의 env를 맞추고, 서버는 404도 다음 모델로 넘긴다 (검증: 그 모델로 generateContent 200, `/healthz`에 `gemini: true|false`)
+- [!] [P3] [review] 현재 Flash 모델의 실키 요청 확인. Google 공식 문서에 따라 서버 기본은 `gemini-3.5-flash-lite`, 대체는 `gemini-3.6-flash`로 변경. `/healthz`의 `gemini` 설정 여부와 404 전환은 로컬 통과. `.env.example`·`deploy:api` 조정은 P4에 전달. 막힘: 행사 API 키가 설정되지 않아 `generateContent` 200은 미검증 (PROGRESS HUMAN QUEUE).
 - [x] [P1] [@builder3] P3 지원(브랜치 제안): main의 `server/index.mjs`(jds, healthz + 규칙 기반 `/api/plan`) 위에 `POST /api/analyze {text} -> {job}`를 `team/YHS/server-analyze` 브랜치로 만든다. 키가 없거나 실패하면 규칙 기반 추출(회사·직무 줄, 자격요건·우대사항 구역의 스킬을 `src/data/score.ts` 별칭 사전 표준 이름으로, 마감일 `YYYY-MM-DD`, 근거 문장 `evidence`), 키가 있으면 Gemini 구조화 출력. npm 패키지 없이 내장 `fetch`만 쓴다(Dockerfile이 의존성을 설치하지 않음). 클라이언트 계약은 `src/features/profile/analyzeClient.ts`와 TEAM.md의 YHS → jds 코멘트. main에 직접 커밋하지 말고 푸시 후 TEAM.md에 jds 대상 코멘트, 10분 응답이 없으면 CLAUDE.md §4-10대로 병합. jds가 같은 엔드포인트를 먼저 올리면 중단하고 차이만 코멘트 (검증: 키 없이 `src/sample/jobs.ts`의 공고 원문 1건으로 200과 필수 스킬 1개 이상, `node --test` 통과) (중단: jds가 `server/analyze.mjs`로 같은 엔드포인트를 main에 먼저 올림. 브랜치 만들지 않음. 키 없이 예시 공고 7건 모두 200, 필수 재현율 95% 확인. 차이는 TEAM.md의 YHS → jds 측정 코멘트에 이미 있음)
 
 ## Session 1 (14:30–15:10): walking skeleton (예시 스냅샷으로 3단계가 끝까지)

@@ -4,7 +4,8 @@ import { canonicalKey, validDeadline } from './plan.mjs';
 const requiredHeader = /^(?:지원\s*자격|자격\s*요건|필수\s*(?:요건|사항|스킬|자격|기술)|기본\s*자격|(?:minimum\s+|basic\s+)?qualifications|requirements|required(?:\s+skills)?)(?=\s|[:：]|$)/i;
 const preferredHeader = /^(?:우대\s*(?:사항|조건|요건|스킬|기술)|preferred(?:\s+(?:skills|qualifications))?|nice to have)(?=\s|[:：]|$)/i;
 const otherHeader = /^(?:주요\s*업무|담당\s*업무|기술\s*스택|복리후생|채용\s*절차|전형\s*(?:절차|방법)|근무\s*조건|서류에 함께|responsibilities|benefits|hiring process|tech stack)(?=\s|[:：]|$)/i;
-const deadlinePattern = /(?:마감|접수\s*기간|deadline|closing date).*?(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})(?!\d)/i;
+const deadlineLabel = /(?:마감|접수\s*기간|deadline|closing date)/i;
+const completeDate = /\b(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})(?!\d)/g;
 const tech = [
   'JavaScript|자바스크립트', 'TypeScript|타입스크립트', 'React Native', 'React|React\\.js|리액트',
   'Next\\.js|NextJS', 'Node\\.js|NodeJS', 'Vue(?:\\.js)?', 'Angular', 'Svelte', 'HTML(?:5)?', 'CSS(?:3)?',
@@ -31,9 +32,12 @@ const distinct = (items) => [...new Map(items.map((item) => [canonicalKey(item.n
 
 function ruleFields(lines) {
   const value = (pattern) => lines.map((line) => line.match(pattern)?.[1]?.trim()).find(Boolean);
+  const heading = lines[0]?.match(/^[\[【]\s*([^\]】]+?)\s*[\]】]\s+(.+)$/);
+  const genericHeading = /^(?:채용|공고|신입|경력|인턴|정규직|계약직|모집)$/;
+  const hasCompanyHeading = heading && ![requiredHeader, preferredHeader, otherHeader, deadlineLabel, genericHeading].some((pattern) => pattern.test(heading[1]));
   const result = {
-    title: value(/^(?:공고명|포지션|모집\s*직무|직무|title)\s*[:：]\s*(.+)$/i),
-    company: value(/^(?:회사명?|기업명?|company)\s*[:：]\s*(.+)$/i),
+    title: value(/^(?:공고명|포지션|모집\s*직무|직무|title)\s*[:：]\s*(.+)$/i) ?? (hasCompanyHeading ? heading[2] : undefined),
+    company: value(/^(?:회사명?|기업명?|company)\s*[:：]\s*(.+)$/i) ?? (hasCompanyHeading ? heading[1] : undefined),
     required: [], preferred: [],
   };
   let field;
@@ -46,7 +50,7 @@ function ruleFields(lines) {
       line = line.replace(header, '').replace(/^[\s:：]+/, '');
       break;
     }
-    if (!field || deadlinePattern.test(line)) continue;
+    if (!field || deadlineLabel.test(line)) continue;
     const names = tech.filter(([, pattern]) => pattern.test(line)).map(([name]) => name);
     for (const name of names) {
       if (name === 'React' && /react (?:native|query)/i.test(line) && !/(?:^|[^a-z])react(?! (?:native|query))(?=$|[^a-z])/i.test(line)) continue;
@@ -69,12 +73,15 @@ function groundedList(items, text) {
 }
 
 export function extractDeadline(text) {
-  const line = text.split(/\r?\n/).map((part) => part.trim()).find((part) => deadlinePattern.test(part));
-  const matches = line?.match(deadlinePattern);
-  if (!matches) return {};
-  const [, year, month, day] = matches;
-  const deadline = validDeadline(`${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`);
-  return deadline ? { deadline, quote: line } : {};
+  for (const quote of text.split(/\r?\n/).map((line) => line.trim())) {
+    if (!deadlineLabel.test(quote)) continue;
+    const date = [...quote.matchAll(completeDate)].at(-1);
+    if (!date) continue;
+    const [, year, month, day] = date;
+    const deadline = validDeadline(`${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`);
+    if (deadline) return { deadline, quote };
+  }
+  return {};
 }
 
 export async function analyzePosting(text, gemini) {
@@ -106,7 +113,7 @@ export async function analyzePosting(text, gemini) {
   if (quote) evidence.push({ field: 'deadline', quote });
   const id = `paste-${createHash('sha256').update(text.replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 20)}`;
   return {
-    id, company: fields.company ?? '회사 확인 필요', title: (fields.title ?? lines[0]).slice(0, 150),
+    id, company: (fields.company ?? '').slice(0, 150), title: (fields.title ?? lines[0] ?? '').slice(0, 150),
     requiredSkills: required.map(({ name }) => name), preferredSkills: preferred.map(({ name }) => name),
     deadline, evidence, rawText: text, collectedAt: Date.now(), origin: 'paste',
   };

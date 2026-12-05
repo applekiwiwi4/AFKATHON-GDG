@@ -1,4 +1,5 @@
-const defaultModel = 'gemini-2.5-flash';
+const defaultModel = 'gemini-3.5-flash-lite';
+const defaultFallback = 'gemini-3.6-flash';
 const fallbackStatuses = new Set([404, 429, 503]);
 
 export function jsonFromModel(text) {
@@ -9,7 +10,7 @@ export function createGemini({ env = process.env, fetchImpl = fetch } = {}) {
   const key = env.GEMINI_API_KEY?.trim();
   if (!key) return undefined;
   const model = env.GEMINI_MODEL?.trim() || defaultModel;
-  const models = [...new Set([model, ...(env.GEMINI_FALLBACKS ?? '').split(',').map((name) => name.trim()).filter(Boolean)])];
+  const models = [...new Set([model, ...(env.GEMINI_FALLBACKS ?? defaultFallback).split(',').map((name) => name.trim()).filter(Boolean)])];
 
   return async ({ instruction, input, schema, search = false, timeout = 9_000 }) => {
     const generationConfig = { maxOutputTokens: search ? 8_192 : 4_096 };

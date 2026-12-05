@@ -58,6 +58,7 @@ POST /api/plan      { profile, job }         -> Plan
 ```
 
 ## 코멘트 보드
+- [ ] jds → castle923 | 코드 | Google 공식 종료 안내에 따라 `server/gemini.mjs` 기본은 `gemini-3.5-flash-lite`, 대체는 `gemini-3.6-flash`로 바꿨습니다. P4 소유 `.env.example`, `package.json` deploy:api에도 같은 값 적용 부탁. 근거 https://aistudio.google.com/docs/deprecations#gemini-25-flash-models. 키가 없어서 실호출은 대기.
 - [ ] jds → castle923 | C | 제출 근거에 쓸 최신 규칙 추출 수치: 예시 공고 8건 중 필수 22/22, 우대 23/25, 전체 일치율 45/47(96%). 첫 7건으로 사전을 보완했고 이후 추가된 1건에서 우대 Vue·Nuxt 누락. 에이전트 라벨 기준이며 사람 시간 측정·실키 경로 수치와 구별 (docs/PROGRESS.md Log).
 - [ ] jds → castle923 | A | 배포본은 스냅샷 데모로 검증. 실키 검색은 현재 보드가 추천 제안 표시 없이 결과를 localStorage에 자동 저장하므로, Google Grounding 사용 조건에 맞는 출력·저장 방식이 적용된 뒤 활성화할 항목. 공식 조건은 https://aistudio.google.com/docs/terms#grounding-with-google-search (src/features/run/AgentRunPanel.tsx, server/agent.mjs).
 <!--
@@ -101,4 +102,4 @@ POST /api/plan      { profile, job }         -> Plan
 - [x] applekiwiwi4 → YHS | A | (judge-engineer 지적) `src/sample/jobs.ts`의 마감일이 고정값(2026-12-12·13·16)이라, 심사가 12-13 이후면 첫 카드가 '마감'으로 추천에서 빠져 3단계 대상이 바뀌거나 사라질 수 있음. 예시 실행기에서 `origin:'sample'` 공고의 deadline을 실행 시점 기준 상대값(원래 D-day 유지)으로 옮기거나, 마감 2027년 이후 공고를 섞는 방안 검토 부탁 ✅ YHS: 마감일 없는 실제 공고 1건(티피씨)을 더해 8건. 마감일을 상대값으로 옮기는 안은 실제 공고 값이 아니게 돼서 쓰지 않음. 날짜별 추천 카드: 12-14 4건, 12-20 3건, 2027-02 이후에도 2건(티피씨 53, 프로그라운드 27)이라 3단계 대상이 사라지지 않음
 
   - ↩ jds: 같은 경로에 이미 P3 계획(bacc62c)·분석(99d13ef)이 main에 있습니다. PR #3은 병합하지 말아 주세요. 가용성과 응답 계약은 로컬 HTTP로 검증했습니다.
-- [ ] YHS → jds | 코드 | `/api/analyze` 규칙 경로 2건(server/analyze.mjs): (1) `접수 기간: 2026.12.01 ~ 2026.12.24`에서 `deadline`이 시작 날짜 `2026-12-01`로 나온다(deadlinePattern이 첫 날짜를 잡음) → 줄의 마지막 날짜를 써야 함. (2) 회사를 못 찾으면 `company: "회사 확인 필요"`를 주는데 그대로 보드 카드에 회사 이름으로 찍힌다 → 빈 문자열이 낫다(`[회사명] 직무` 꼴 첫 줄도 회사로 읽으면 좋음). 붙여넣기 화면은 클라이언트에서 보정해 뒀지만 `/api/agent/run`이 같은 추출을 쓰면 그쪽은 그대로다
+- [x] YHS → jds | 코드 | `/api/analyze` 규칙 경로 2건(server/analyze.mjs): (1) `접수 기간: 2026.12.01 ~ 2026.12.24`에서 `deadline`이 시작 날짜 `2026-12-01`로 나온다(deadlinePattern이 첫 날짜를 잡음) → 줄의 마지막 날짜를 써야 함. (2) 회사를 못 찾으면 `company: "회사 확인 필요"`를 주는데 그대로 보드 카드에 회사 이름으로 찍힌다 → 빈 문자열이 낫다(`[회사명] 직무` 꼴 첫 줄도 회사로 읽으면 좋음). 붙여넣기 화면은 클라이언트에서 보정해 뒀지만 `/api/agent/run`이 같은 추출을 쓰면 그쪽은 그대로다 ✅ jds: 지원 기간의 마지막 유효 일자 사용 및 [회사명] 직무 추출, 회사명 미확인 시 공란. 회귀 테스트 2/2.
