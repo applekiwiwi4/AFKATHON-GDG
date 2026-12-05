@@ -197,3 +197,4 @@
 - 15:23 ✅ applekiwiwi4: /sync — 새 커밋·내 코멘트 없음 / 다음: 대기
 - 15:23 ⏸ applekiwiwi4: 차단 재점검 — 변화 없음 / 다음: 대기
 - 15:24 ⏸ applekiwiwi4: 막힌 파트 없음 / 다음: 대기
+- 15:24 ⏸ applekiwiwi4: /judge 생략(P2 변경 없음) / 다음: 대기
