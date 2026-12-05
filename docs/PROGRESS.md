@@ -62,3 +62,4 @@
 - 14:37 ✅ applekiwiwi4: /sync — 받은 커밋 0(castle923 라우터 연결 6a7a9e4 리뷰), 열린 PR 0, P1·P3 차단 코멘트 갱신, 내 로그 시각 정정(앞서 추정 시각을 적었음) / 다음: 14:55에 P1 푸시 확인, 없으면 sample-run PR
 - 14:38 ✅ applekiwiwi4: 결과물 차단 점검 — ①배포: firebase 미로그인(HUMAN QUEUE 보강) ②데모 1·2단계: P1 코드 main에 없음 → TASKS에 조건부 대체 PR 항목 추가 / 다음: 14:55 P1 확인
 - 14:42 ✅ applekiwiwi4: 대체본(AgentRunPanel·sampleRunner·HomePage 예시 버튼) 브랜치 team/applekiwiwi4/sample-run 로컬 worktree에 준비, build OK. 실제 공고 스냅샷은 P1 builder5 담당이라 보류 / 다음: 14:55 판단
+- 14:43 ✅ castle923(P4): 라우터에 Home·Board+AgentRunPanel·JobDetail 연결, favicon 404 콘솔 에러 제거. 브라우저 확인 1·2단계 통과, 3단계는 src/sample 공고 0건으로 대기(P1) / 다음: sample 오면 3단계 재확인

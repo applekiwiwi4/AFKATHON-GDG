@@ -33,3 +33,4 @@ firebase-debug.log
 .claude/afk/reviewer-state.json
 docs/REVIEW.md
 *.tsbuildinfo
+.playwright-mcp/
