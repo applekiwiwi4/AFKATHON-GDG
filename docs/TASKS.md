@@ -45,7 +45,7 @@
 - [ ] [P1] [@builder4] 배포본 최종 점검: 로봇 리허설 3회 연속 통과, 콘솔 에러 0, `/judge`로 RUBRIC 기준 셀프 채점. 검증: `docs/JUDGE_REPORT.md`
 
 ## Polish & Submit (17:30–18:00)
-- [ ] [P4] `/submit`: `docs/SUBMISSION.md`(핵심 플로우 3단계 문구 포함), `docs/VIDEO_SCRIPT.md`, 제출 체크리스트. 검증: 체크리스트 항목이 모두 확인됨
+- [!] [P4] `/submit`: `docs/SUBMISSION.md`(핵심 플로우 3단계 문구 포함), `docs/VIDEO_SCRIPT.md`, 제출 체크리스트. 검증: 체크리스트 항목이 모두 확인됨 (14:58 castle923: SUBMISSION·VIDEO_SCRIPT 초안 작성. 배포·측정·영상은 사람 대기 → 17:30 최종 확정)
 
 ## Backlog (스코프 동결: MVP 밖 아이디어, 체크박스 없이 `- 💡`로만. 결과물 완성 후 사람이 골라 올림)
 - 💡 서버 스케줄 일일 실행(Cloud Scheduler + 익명 보드 ID)

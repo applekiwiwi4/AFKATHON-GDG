@@ -107,3 +107,4 @@
 - 14:50 ✅ [YHS/builder2] 375px 점검(Edge, 빌드본): 첫 화면·프로필·공고 붙여넣기·실행 패널(실행 전·실행 중·완료) 가로 넘침 0, 44px 미만 버튼·입력 칸 0, placeholder 없는 입력 칸 0, select 0, 콘솔 에러 0. 빈 값 저장·빈 원문 분석 시 오류 문구 확인. 코드 수정은 필요 없었음. 스크린샷 docs/demo/p1-home-375.png, p1-run-375.png, p1-profile-375.png, p1-paste-375.png. 보드 쪽 발견 2건은 TEAM.md에 P2 코멘트 / 다음: 새 배정 대기, 서버 /api/analyze 오면 붙여넣기 재확인
 - 14:50 ✅ applekiwiwi4: P3 무진척(커밋 0) → server/index.mjs(healthz·규칙 /api/plan) PR #3 제안, TEAM.md jds 코멘트 / 다음: 14:58 PR #3 처리
 
+- 14:58 ⏸ castle923(P4): docs/SUBMISSION.md(3단계 문구·체크리스트)·docs/VIDEO_SCRIPT.md 초안. 확정은 배포·측정 후 / 다음: 자유시간 로그인·측정 받으면 배포·README 확정
