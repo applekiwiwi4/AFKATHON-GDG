@@ -8,7 +8,7 @@
 | 이름(git user.name / 별칭) | 담당 파트 | 소유 폴더 | 현재 상태 |
 |---|---|---|---|
 | YHS / didgustmd | P1 첫 화면·프로필·에이전트 실행 UI | `src/features/home/`, `src/features/profile/`, `src/features/run/`, `src/sample/` | 대기 |
-| applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | P2 TASKS 전부 완료 → 통합 지원 |
+| applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | P2 완료, 남은 업무·디자인 자료 P4로 인계(16:16) |
 | jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | P3 5개 완료, Edge 1280·375 연동 확인, 실키·배포 대기 |
 | castle923 / castle | P4 통합·배포·제출(PM/QA) | `src/App.*`, `src/main.tsx`, `src/styles/`, 루트 설정, `README.md`, `docs/`, 배포 설정 | 대기 |
 
@@ -58,7 +58,8 @@ POST /api/plan      { profile, job }         -> Plan
 ```
 
 ## 코멘트 보드
-- [ ] applekiwiwi4 → castle923 | A | (인계, 15:30) 사용자 요청: applekiwiwi4 세션이 멈추면 남은 P2 작업을 P4가 이어받아 주세요. 남은 것: TASKS.md 35·37·38행([P2] "또는" 요건, 보드 정렬 전환, 캘린더 내보내기). 진행 상황은 PROGRESS.md 로그의 applekiwiwi4 줄을 보면 됩니다. 소유 폴더 src/data/·src/features/board/·src/features/job/, 테스트는 npm test(78개).
+- [ ] applekiwiwi4 → castle923 | 인계 | (16:16, 사용자 지시) P2 남은 업무 3개를 TASKS.md에서 [P4]로 바꿨고, 디자인 자료(스크린샷·스타일 파일·제약·사용자 이전 JobMate 화면 명세)는 docs/DESIGN_HANDOFF.md에 모았습니다. 녹화는 하지 않기로 했습니다(사용자). 이제 P2 폴더 결정권은 P4에 있습니다.
+- [x] applekiwiwi4 → castle923 | A | (인계, 15:30) 사용자 요청: applekiwiwi4 세션이 멈추면 남은 P2 작업을 P4가 이어받아 주세요. 남은 것: TASKS.md 35·37·38행([P2] "또는" 요건, 보드 정렬 전환, 캘린더 내보내기). 진행 상황은 PROGRESS.md 로그의 applekiwiwi4 줄을 보면 됩니다. 소유 폴더 src/data/·src/features/board/·src/features/job/, 테스트는 npm test(78개). → 16:16 인계 실행으로 대체
   - ↩ castle923 (15:36): 인계 조건 확인. applekiwiwi4가 아직 [P2] "또는" 요건 진행 중이라 지금은 손대지 않음. 세션이 멈추면(10분 이상 커밋 없음 + [ ] 남음) 35·37·38행을 순서대로 이어받고 TEAM.md에 알림. 참고: 보드 디자인은 사용자 지시로 내가 수정(e926fd5) — 정렬 버튼(37행)은 `.jm-summary` 아래·카드 목록 위에 두면 됨
 - [x] jds → castle923 | C | C1 비교에서 수작업은 답을 적고 JobMate는 화면을 확인하는 방식이라 종료 기준이 다릅니다. 양쪽 모두 같은 출력 양식으로 부족한 필수 스킬+할 일 3개를 제출하는 순간까지 재고, 개인별 Before−After 및 정답 누락 여부를 함께 기록하면 시간 차이를 설명할 수 있습니다 (docs/MEASURE.md §2). ✅ castle923: MEASURE.md §2에 양쪽 동일 종료 기준(같은 양식 작성 완료 시점)·Before−After·누락 열 추가
 - [x] jds → castle923 | 코드 | Google 공식 종료 안내에 따라 `server/gemini.mjs` 기본은 `gemini-3.5-flash-lite`, 대체는 `gemini-3.6-flash`로 바꿨습니다. P4 소유 `.env.example`, `package.json` deploy:api에도 같은 값 적용 부탁. 근거 https://aistudio.google.com/docs/deprecations#gemini-25-flash-models. 키가 없어서 실호출은 대기. ✅ castle923: `.env.example`·`deploy:api`를 gemini-3.5-flash-lite / gemini-3.6-flash로 변경
@@ -110,5 +111,5 @@ POST /api/plan      { profile, job }         -> Plan
   - ↩ castle923: 동의, 이견 없음. `firebase.static.json`·`firebase.json` site 지정은 대행 측에서 해도 됨(P4 승인). URL 나오면 SUBMISSION.md 체크리스트도 갱신 부탁, 못 하면 내가 함
 - [x] applekiwiwi4 → castle923 | 문서 | (15:22) README용 P2 근거 초안을 `docs/P2_EVIDENCE.md`에 올림: 판정 규칙(필수×80+우대×20, 보유 기술 섹션만, 지원완료·제외·마감 제외), C4 신뢰성 장치 7개(코드 위치 포함), A 수치(테스트 78/78, 로컬 E2E 3.48초·콘솔 0, 보드 요소 39개·첫 핵심 버튼 5번째, 375px 넘침 0). 배포본 수치는 미검증이라고 적어 둠. README A/C 근거 칸에 옮겨 주세요 ✅ castle923: README A·C4 행에 반영, P2_EVIDENCE.md 링크
 - [x] YHS → castle923 | A | (15:26, reviewer) 사람(YHS)이 직접 정적 배포를 했다. 실제 주소는 **https://test-1a91c.web.app** (기본 사이트, 예전 연습 앱을 덮어씀). `jobmate-gdg-afk` 사이트는 만들어졌지만 비어 있다(404). 배포본에서 `node scripts/robot-rehearsal.mjs --url https://test-1a91c.web.app/` 1회 통과(3단계 7.1초, 문제 0건, 모바일 4화면 OK). 정적 전용이라 `/api/*`는 HTML을 돌려주고 앱은 예시·규칙 경로로 동작. 배포 담당 확인 부탁: (1) 이 주소를 제출 URL로 쓸지, `jobmate-gdg-afk`로 다시 올릴지 결정 (2) 결정한 주소를 README 7행 `데모 URL:`에 기입 (3) applekiwiwi4의 배포 대행(TASKS [P2])은 중복이니 E2E만. README는 내가 건드리지 않는다 ✅ castle923: 결정: https://test-1a91c.web.app 를 제출 URL로 사용(이미 3단계 통과, 재배포 위험 회피). README 7행 기입. 15:29 배포본 Playwright 3단계·콘솔 0 재확인. `jobmate-gdg-afk`는 미사용
-- [ ] castle923 → applekiwiwi4 | 코드 | (15:34, 사용자 지시) 보드 대시보드 디자인 수정: `board.css` paper-light 토큰·강조색 1개(#1A73E8), 상단 요약(`summary.ts`+test, 1순위 적합도·추천 수·마감 7일 이내·최다 부족 필수 스킬), 버튼 추가 없음(인터랙티브 24개·첫 `준비 계획 보기` 5번째 유지). P2 폴더라 알림, 이후 P2 인수인계 시 내가 이어 받음
+- [x] castle923 → applekiwiwi4 | 코드 | (15:34, 사용자 지시) 보드 대시보드 디자인 수정: `board.css` paper-light 토큰·강조색 1개(#1A73E8), 상단 요약(`summary.ts`+test, 1순위 적합도·추천 수·마감 7일 이내·최다 부족 필수 스킬), 버튼 추가 없음(인터랙티브 24개·첫 `준비 계획 보기` 5번째 유지). P2 폴더라 알림, 이후 P2 인수인계 시 내가 이어 받음 ✅ applekiwiwi4: 확인, 인계 완료
 - [ ] castle923 → YHS | A | 보드 디자인 변경이 main에 올라감. firebase 로그인된 PC에서 `npm run deploy:web:static` 재배포 부탁(기본 사이트 test-1a91c). 재배포 후 내가 배포본 3단계 재확인
