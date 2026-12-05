@@ -46,6 +46,7 @@
   - 대안: 예전 연습 앱을 덮어써도 되면 사이트 생성 없이 `firebase deploy --only hosting --config firebase.static.json --project test-1a91c` 한 줄. 또는 에이전트가 배포하도록 권한 규칙을 허용
 
 ## Decisions (AFK 중 Claude가 내린 결정)
+- 14:51 jds: 검색에는 희망 직무·조건만 보내고 이력 원문은 제외. 키 없는 Cloud Run에서도 실행되게 팀의 확인된 신입 공고 7건에서 원문 전체를 제외한 배포 스냅샷을 생성. 검색 근거가 반환된 공고만 라이브 검색 결과로 허용.
 - 14:49 jds: Gemini REST 구조화 응답의 기술은 붙여넣은 원문에 인용이 존재하는지 검증. 날짜가 모호하거나 명시되지 않으면 비워 공고 상세에서 확인 필요로 표시.
 - 14:47 jds: Cloud Run 컨테이너가 server만 복사하므로 Node 내장 HTTP와 서버 자체 규칙 계획을 사용. 마감 역산은 KST이며 초안의 개인 경험은 [보완 필요]로 남김.
 - 14:44 applekiwiwi4: 예시 공고는 원문에서 '마감된 공고' 배너가 없는 실제 공고만(경력직 위주라도 가상 회사 금지 A4 우선). 마감일 명시 없으면 비움
@@ -61,6 +62,7 @@
 - 14:50 [YHS/builder5] 예시 공고는 원티드 신입·주니어 공고 7건(`src/sample/jobs.ts`)으로 정하고, 대체본 `src/sample/index.ts`의 경력직 4건(경력 2–14년)은 뺐다(index.ts는 같은 export 이름으로 jobs.ts·profile.ts를 다시 내보냄). 근거: 신입 예시 프로필에서 경력 7–14년 공고가 적합도 100으로 맨 위에 오면 3단계 첫 카드가 어색하고(A4), TASKS 범위가 6–8건이다. 마감일 없는 얇은 공고 1건(토기)도 뺐다: 첫 카드에 D-day와 할 일이 보이게 하려는 선별이며 값은 바꾸지 않았다
 
 ## Log
+- 14:51 ✅ jds(P3): /api/agent/run 키 없이 HTTP 200·공고 7건·6단계, 모의 Google 검색 근거 링크·중복 제외·서비스 실패의 스냅샷 대체 확인. npm run build와 npm test 76/76 PASS. 실키 검색·배포 미검증 / 다음: 모델 전환·Gemini 계획.
 - 14:49 ✅ jds(P3): /api/analyze 키 없이 실제 공고 기반 문장으로 HTTP 200, 필수 3개·우대 2개와 원문 근거 확인. 가짜 Gemini 응답의 비근거 스킬 제외 및 마감 없는 공고 검증, 빌드·프런트 테스트 68/68 PASS. 실키·배포 미검증 / 다음: 검색·스냅샷.
 - 14:47 ✅ jds(P3): /healthz·/api/plan 키 없이 HTTP 200, 잘못된 JSON 400, 큰 요청 413. npm run build 및 npm test 52/52 PASS. 배포·실키 미검증 / 다음: /api/analyze.
 <!-- HH:MM ✅ 무엇 / 다음 -->

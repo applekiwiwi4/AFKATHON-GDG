@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { createRulePlan } from './plan.mjs';
 import { analyzePosting } from './analyze.mjs';
 import { createGemini } from './gemini.mjs';
+import { runAgent } from './agent.mjs';
 
 const maxBodyBytes = 128 * 1024;
 
@@ -40,7 +41,7 @@ export function createAppServer({ gemini = createGemini() } = {}) {
   return createServer({ requestTimeout: 15_000 }, async (request, response) => {
     const path = request.url?.split('?', 1)[0];
     if (request.method === 'GET' && path === '/healthz') return send(response, 200, { ok: true });
-    if (request.method !== 'POST' || !['/api/plan', '/api/analyze'].includes(path)) return send(response, 404, { error: 'Not found' });
+    if (request.method !== 'POST' || !['/api/plan', '/api/analyze', '/api/agent/run'].includes(path)) return send(response, 404, { error: 'Not found' });
 
     let body;
     try {
@@ -51,6 +52,12 @@ export function createAppServer({ gemini = createGemini() } = {}) {
     if (path === '/api/analyze') {
       if (!nonempty(body?.text)) return send(response, 400, { error: 'Posting text is required' });
       return send(response, 200, { job: await analyzePosting(body.text.trim(), gemini) });
+    }
+    if (path === '/api/agent/run') {
+      const profile = body?.profile;
+      if (typeof profile?.role !== 'string' || typeof profile?.conditions !== 'string' || !strings(profile?.skills)
+        || !strings(body.knownJobIds)) return send(response, 400, { error: 'Invalid profile or known job IDs' });
+      return send(response, 200, await runAgent(profile, body.knownJobIds, gemini));
     }
     if (!validPlanRequest(body)) return send(response, 400, { error: 'Invalid job or profile' });
     return send(response, 200, createRulePlan(body.profile, body.job));

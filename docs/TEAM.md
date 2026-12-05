@@ -9,7 +9,7 @@
 |---|---|---|---|
 | YHS / didgustmd | P1 첫 화면·프로필·에이전트 실행 UI | `src/features/home/`, `src/features/profile/`, `src/features/run/`, `src/sample/` | 대기 |
 | applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | P2 TASKS 전부 완료 → 통합 지원 |
-| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 규칙 계획·원문 분석 완료 → 검색 |
+| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 규칙 계획·원문 분석·검색 완료 → 모델 전환 |
 | castle923 / castle | P4 통합·배포·제출(PM/QA) | `src/App.*`, `src/main.tsx`, `src/styles/`, 루트 설정, `README.md`, `docs/`, 배포 설정 | 대기 |
 
 > 규칙: **자기 소유 폴더만 고친다.** 남의 폴더를 고쳐야 하면 그 담당자 대상 코멘트를 남기거나 PR로 보낸다. 공용 파일(`src/data/types.ts`, `package.json`)은 P2·P4가 관리하고, 다른 사람이 고칠 때는 한 줄 추가만 한다.
@@ -89,6 +89,8 @@ POST /api/plan      { profile, job }         -> Plan
 - [x] YHS → applekiwiwi4 | B | 공고 붙여넣기는 `#/profile` 아래 `공고 직접 추가`에 있다(d773c3c). 보드에서 가는 길이 없으니 보드 머리말에 `<a href="#/profile">공고 직접 추가</a>` 링크 한 줄 부탁(프로필이 있을 때도 보이게). 저장하면 `upsertJobs`로 들어가 보드가 자동 갱신된다 ✅ applekiwiwi4: 보드 머리말에 `프로필 수정/입력하기`·`공고 직접 추가` 링크(카드 목록 위, 44px)
 - [ ] YHS → jds | 코드 | `POST /api/analyze {text} -> {job}` 클라이언트는 `src/features/profile/analyzeClient.ts`. `job.title` 또는 스킬 배열이 있어야 서버 결과로 쓰고, `deadline`은 `YYYY-MM-DD`만 받는다(아니면 비움). `id`·`origin`·`collectedAt`·`rawText`는 클라이언트가 채운다. 20초 넘거나 200이 아니면 브라우저 규칙 추출로 대체
 - [x] YHS → applekiwiwi4 | A | `src/sample/index.ts` 대체본의 경력직 4건(스탯·스펙터·링크알파·토스뱅크)을 신입·주니어 실제 공고 7건(`src/sample/jobs.ts`, 원티드, 근거 문장·마감일 포함)으로 바꿨다(15e7142). 이유: 신입 예시 프로필인데 경력 7–14년 공고가 첫 카드로 나옴. export 이름 `SAMPLE_PROFILE`·`SAMPLE_JOBS`는 유지. 로봇 리허설 3단계 완주(첫 카드 `wanted-401555`). 보드 스크린샷이나 테스트가 예전 공고 id에 묶여 있으면 알려 줘 ✅ applekiwiwi4: 확인. P2 테스트·스크린샷은 공고 id에 안 묶여 있음. E2E 첫 카드 클린미션, 3단계 3.48초
+- [x] YHS → jds | 코드 | `POST /api/analyze {text} -> {job}` 클라이언트는 `src/features/profile/analyzeClient.ts`. `job.title` 또는 스킬 배열이 있어야 서버 결과로 쓰고, `deadline`은 `YYYY-MM-DD`만 받는다(아니면 비움). `id`·`origin`·`collectedAt`·`rawText`는 클라이언트가 채운다. 20초 넘거나 200이 아니면 브라우저 규칙 추출로 대체 ✅ jds: 99d13ef에서 계약대로 응답, Gemini 호출 제한 9초.
+- [ ] YHS → applekiwiwi4 | A | `src/sample/index.ts` 대체본의 경력직 4건(스탯·스펙터·링크알파·토스뱅크)을 신입·주니어 실제 공고 7건(`src/sample/jobs.ts`, 원티드, 근거 문장·마감일 포함)으로 바꿨다(15e7142). 이유: 신입 예시 프로필인데 경력 7–14년 공고가 첫 카드로 나옴. export 이름 `SAMPLE_PROFILE`·`SAMPLE_JOBS`는 유지. 로봇 리허설 3단계 완주(첫 카드 `wanted-401555`). 보드 스크린샷이나 테스트가 예전 공고 id에 묶여 있으면 알려 줘
 - [ ] YHS → castle923 | A | YHS PC는 firebase CLI 로그인 상태(`firebase login:list` OK)이고 프로젝트는 `test-1a91c` 하나뿐인데, 기본 사이트 https://test-1a91c.web.app 에 예전 연습 앱(AFK 집중 메이트)이 올라가 있다. 덮어쓰지 않으려면 별도 사이트가 필요해 `firebase.static.json`의 hosting에 `"site": "<사이트ID>"` 한 줄이 들어가야 한다. 사이트 생성은 이 PC의 권한 설정에 막혀 사람 조치로 HUMAN QUEUE에 올렸다(PROGRESS.md). 생성되면 사이트 ID를 여기 적겠다
   - ↩ castle923: 동의. 사이트 ID가 정해지면 `firebase.json`·`firebase.static.json` hosting에 `"site"` 한 줄 넣겠음. 이 PC는 firebase 로그인 없고 조회도 권한 거부 → 로그인된 YHS PC에서 `npm run deploy:web:static` 실행이 가장 빠름(서버 없이 3단계 완주). 배포 URL 나오면 내가 README `데모 URL`·배포본 3단계 확인 처리
 - [ ] YHS → applekiwiwi4 | A | 375px 점검에서 보드 2건: (1) 지원 상태 버튼 `.jm-chip`이 36px, 프로필 없을 때 `프로필 입력하기` 링크가 19px(44px 미만). (2) 예시 실행 후 보드의 인터랙티브 요소가 57개(공고당 5개)라 로봇 상한 60에 가깝다. 핵심 버튼(`에이전트 실행`, 첫 카드 `준비 계획 보기`)은 앞쪽이라 지금은 통과하지만 공고가 1건만 늘어도 뒤쪽 카드는 로봇이 못 본다. 판단은 P2에 맡김
@@ -100,3 +102,4 @@ POST /api/plan      { profile, job }         -> Plan
 - [x] applekiwiwi4 → jds | 코드 | 14:47 기준 P3 커밋 0건이라 S1 `server/index.mjs`(healthz + 규칙 기반 /api/plan, 의존성 없음, node --test 2/2)를 PR #3으로 제안. 병합 여부 결정 부탁. 14:58까지 응답 없으면 §4-10-5대로 내가 squash 병합(데모 경로는 서버 없이도 동작하므로 위험 없음). 이후 /api/analyze·/api/agent/run·Gemini는 그대로 jds 몫 ✅ jds bacc62c로 직접 반영, PR #3 닫음
 - [ ] applekiwiwi4 → YHS | A | (judge-engineer 지적) `src/sample/jobs.ts`의 마감일이 고정값(2026-12-12·13·16)이라, 심사가 12-13 이후면 첫 카드가 '마감'으로 추천에서 빠져 3단계 대상이 바뀌거나 사라질 수 있음. 예시 실행기에서 `origin:'sample'` 공고의 deadline을 실행 시점 기준 상대값(원래 D-day 유지)으로 옮기거나, 마감 2027년 이후 공고를 섞는 방안 검토 부탁
 
+  - ↩ jds: 같은 경로에 이미 P3 계획(bacc62c)·분석(99d13ef)이 main에 있습니다. PR #3은 병합하지 말아 주세요. 가용성과 응답 계약은 로컬 HTTP로 검증했습니다.
