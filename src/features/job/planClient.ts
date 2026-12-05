@@ -27,16 +27,16 @@ export async function requestPlan(profile: Profile | undefined, job: Job, match:
       body: JSON.stringify({ profile, job }),
       signal: ctrl?.signal,
     });
-    if (!res.ok) return fallback(`서버 응답 ${res.status}`);
+    if (!res.ok) return fallback(res.status === 404 ? 'AI 서버가 아직 연결되지 않았어요' : 'AI 서버가 잠시 응답하지 않아요');
     const data: unknown = await res.json();
-    if (!isPlan(data, job.id)) return fallback('서버 응답 형식 오류');
+    if (!isPlan(data, job.id)) return fallback('AI 응답을 읽지 못했어요');
     const todos = data.todos
       .filter((t) => t && typeof t.text === 'string' && t.text.trim())
       .map((t, i) => ({ id: typeof t.id === 'string' && t.id ? t.id : `s${i + 1}`, text: t.text, dueInDays: typeof t.dueInDays === 'number' ? t.dueInDays : undefined, done: false }));
-    if (!todos.length) return fallback('서버 계획이 비어 있음');
+    if (!todos.length) return fallback('AI가 빈 계획을 돌려줬어요');
     return { plan: { jobId: job.id, todos, coverDraft: data.coverDraft, source: data.source === 'gemini' ? 'gemini' : 'rule' } };
   } catch (e) {
-    return fallback((e as Error)?.name === 'AbortError' ? '서버 응답 시간 초과' : '서버에 연결할 수 없음');
+    return fallback((e as Error)?.name === 'AbortError' ? 'AI 응답이 15초 안에 오지 않았어요' : 'AI 서버에 연결할 수 없어요');
   } finally {
     clearTimeout(timer);
   }

@@ -46,16 +46,14 @@ export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) 
       <header className="jm-board__head">
         <h1>추천 공고</h1>
         <p className="jm-muted">
-          {profile ? (
-            <>
-              {profile.role || '희망 직무 미입력'} · 보유 스킬 {skills.length}개 기준 적합도 높은 순 → 마감 가까운 순
-            </>
-          ) : (
-            <>
-              프로필이 없어요. <a href="#/profile">프로필 입력하기</a>
-            </>
-          )}
+          {profile
+            ? `${profile.role || '희망 직무 미입력'} · 보유 스킬 ${skills.length}개 기준 적합도 높은 순 → 마감 가까운 순`
+            : '프로필이 없어요. 프로필을 입력하면 내 경험과 대조해 드려요.'}
         </p>
+        <nav className="jm-board__links">
+          <a className="jm-pill" href="#/profile">{profile ? '프로필 수정' : '프로필 입력하기'}</a>
+          <a className="jm-pill" href="#/profile">공고 직접 추가</a>
+        </nav>
       </header>
 
       {ranked.length === 0 ? (
@@ -128,9 +126,13 @@ function JobCard({
               <span className="jm-score__bar" style={{ width: `${m.score}%` }} />
               <span className="jm-score__num">적합도 {m.score}</span>
             </span>
-            <span className={m.missingRequired.length ? 'jm-warn' : 'jm-ok'}>
-              {m.missingRequired.length ? `부족한 필수 스킬 ${m.missingRequired.length}개` : '필수 스킬 모두 충족'}
-            </span>
+            {job.requiredSkills.length === 0 ? (
+              <span className="jm-muted" style={{ margin: 0 }}>필수 스킬 정보 없음 · 우대 기준</span>
+            ) : (
+              <span className={m.missingRequired.length ? 'jm-warn' : 'jm-ok'}>
+                {m.missingRequired.length ? `부족한 필수 스킬 ${m.missingRequired.length}개` : '필수 스킬 모두 충족'}
+              </span>
+            )}
           </>
         ) : (
           <span className="jm-muted" style={{ margin: 0 }}>적합도 판단 불가 · 원문에 기술 요건 없음</span>

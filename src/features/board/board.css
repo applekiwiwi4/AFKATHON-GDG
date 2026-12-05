@@ -22,10 +22,12 @@
 .jm-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
 .jm-primary { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #3949ab; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
 .jm-status { display: flex; flex-wrap: wrap; gap: 6px; }
-.jm-chip { min-height: 36px; padding: 0 10px; border: 1px solid #d0d3dc; border-radius: 18px; background: #fff; font-size: .85rem; cursor: pointer; }
+.jm-chip { min-height: 44px; padding: 0 10px; border: 1px solid #d0d3dc; border-radius: 18px; background: #fff; font-size: .85rem; cursor: pointer; }
 .jm-chip.is-on { background: #3949ab; border-color: #3949ab; color: #fff; }
 .jm-tag { display: inline-block; font-size: .75rem; padding: 2px 6px; border-radius: 6px; background: #f0f1f5; color: #556; }
-.jm-link { background: none; border: 0; padding: 4px 0; color: #3949ab; text-decoration: underline; cursor: pointer; font-size: .9rem; min-height: 32px; }
+.jm-link { background: none; border: 0; padding: 4px 0; min-width: 44px; color: #3949ab; text-decoration: underline; cursor: pointer; font-size: .9rem; min-height: 44px; }
+.jm-board__links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.jm-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #c5cae9; border-radius: 22px; color: #3949ab; text-decoration: none; font-size: .9rem; font-weight: 600; background: #fff; }
 .jm-hidden { margin-top: 20px; }
 .jm-hidden ul { list-style: none; padding: 0; display: grid; gap: 8px; }
 .jm-hidden li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .9rem; }

@@ -61,7 +61,7 @@ export default function JobDetailPage({ id }: { id: string }) {
     const doneTexts = new Set(plan.todos.filter((t) => t.done).map((t) => t.text));
     savePlan({ ...r.plan, todos: r.plan.todos.map((t) => ({ ...t, done: doneTexts.has(t.text) })) });
     setDraft(undefined);
-    setNote(r.fallbackReason ? `AI 계획을 받지 못해 규칙 기반 계획으로 다시 만들었어요 (${r.fallbackReason}).` : 'AI가 계획을 다시 만들었어요.');
+    setNote(r.fallbackReason ? `${r.fallbackReason}. 부족 스킬과 마감일로 계산한 계획으로 다시 만들었어요.` : 'AI가 계획을 다시 만들었어요.');
     setBusy(false);
   };
   const draftValue = draft ?? plan.coverDraft;

@@ -20,7 +20,7 @@ describe('requestPlan', () => {
   it('falls back to rule plan on server error', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('x', { status: 503 })));
     const r = await requestPlan(undefined, job, m);
-    expect(r.fallbackReason).toContain('503');
+    expect(r.fallbackReason).toContain('응답하지 않아요');
     expect(r.plan.source).toBe('rule');
     expect(r.plan.todos.some((t) => t.text.includes('Vue'))).toBe(true);
   });
