@@ -1,0 +1,26 @@
+.pf { max-width: 720px; margin: 0 auto; padding: 16px; box-sizing: border-box; }
+.pf h1 { font-size: 1.4rem; margin: 12px 0 4px; }
+.pf__lead { color: #667; font-size: .95rem; margin: 0 0 16px; }
+.pf__nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .9rem; }
+.pf__nav a { color: #3949ab; display: inline-flex; align-items: center; min-height: 44px; }
+.pf__form { display: grid; gap: 16px; }
+.pf__field { display: grid; gap: 6px; }
+.pf__label { font-weight: 700; font-size: .95rem; }
+.pf__hint { color: #667; font-size: .85rem; margin: 0; }
+.pf input, .pf textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cfd3de; border-radius: 10px; background: #fff; font: inherit; font-size: 1rem; box-sizing: border-box; }
+.pf textarea { resize: vertical; line-height: 1.5; }
+.pf input:focus-visible, .pf textarea:focus-visible, .pf button:focus-visible, .pf a:focus-visible { outline: 2px solid #3949ab; outline-offset: 2px; }
+.pf__preview { border: 1px solid #e2e4ea; border-radius: 12px; padding: 14px; background: #fff; }
+.pf__preview h2 { font-size: 1rem; margin: 0 0 4px; }
+.pf__chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0 0; }
+.pf__chips li { padding: 4px 10px; border-radius: 14px; background: #eef2ff; color: #3949ab; font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
+.pf__chips li.is-extra { background: #eef7ee; color: #2e7d32; }
+.pf__empty { color: #667; font-size: .9rem; margin: 8px 0 0; }
+.pf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pf__primary { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: #3949ab; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.pf__error { color: #c62828; font-size: .9rem; margin: 0; }
+.pf__saved { color: #2e7d32; font-size: .9rem; margin: 0; }
+@media (max-width: 420px) {
+  .pf { padding: 12px; }
+  .pf__primary { width: 100%; }
+}
