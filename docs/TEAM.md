@@ -8,7 +8,7 @@
 | 이름(git user.name / 별칭) | 담당 파트 | 소유 폴더 | 현재 상태 |
 |---|---|---|---|
 | YHS / didgustmd | P1 첫 화면·프로필·에이전트 실행 UI | `src/features/home/`, `src/features/profile/`, `src/features/run/`, `src/sample/` | 대기 |
-| applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | types.ts·store.ts 완료 → score.ts 진행 |
+| applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | types·store·score 완료 → BoardPage 진행 |
 | jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 대기 |
 | castle923 / castle | P4 통합·배포·제출(PM/QA) | `src/App.*`, `src/main.tsx`, `src/styles/`, 루트 설정, `README.md`, `docs/`, 배포 설정 | 대기 |
 

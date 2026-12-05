@@ -9,7 +9,7 @@
 ## Session 1 (14:30–15:10): walking skeleton (예시 스냅샷으로 3단계가 끝까지)
 - [ ] [P4] Vite + React + TS 스캐폴딩(`package.json`의 dev·build·test, `index.html`, `src/main.tsx`, `src/App.tsx`, `vite.config.ts`, `tsconfig.json`, `.env.example`)과 해시 라우터(`#/`, `#/profile`, `#/board`, `#/job/:id`), 각 경로에 빈 화면. 검증: `npm install && npm run build` 성공
 - [x] [P2] `src/data/types.ts` 공용 계약(TEAM.md 그대로)과 `src/data/store.ts`(localStorage `jobmate:v1`, 손상 데이터 방어). 검증: store 단위 테스트 통과
-- [ ] [P2] `src/data/score.ts`: `normalizeSkills`(별칭 사전), `matchScore`(필수 80 + 우대 20), `dDay`, `rankJobs`(지원 완료·제외·마감 제외). 검증: PRD 판정 규칙을 덮는 vitest 통과
+- [x] [P2] `src/data/score.ts`: `normalizeSkills`(별칭 사전), `matchScore`(필수 80 + 우대 20), `dDay`, `rankJobs`(지원 완료·제외·마감 제외). 검증: PRD 판정 규칙을 덮는 vitest 통과
 - [ ] [P1] [@builder] `src/features/home/HomePage.tsx`: 제품 한 줄 설명, 맨 위에 `예시 프로필로 체험하기` 버튼(누르면 예시 프로필 저장 후 `#/board`), `내 프로필로 시작하기` 버튼. P2 store가 아직 없으면 내 폴더의 임시 스텁으로 진행하고 TEAM.md에 P2 대상 코멘트. 검증: 버튼을 누르면 보드로 이동하고 localStorage에 프로필이 있음
 - [ ] [P1] [@builder2] `src/features/profile/ProfilePage.tsx`: 희망 직무·조건·이력 텍스트 입력(모두 placeholder), 이력에서 스킬 추출 미리보기, `저장하고 보드로` 버튼. 검증: 저장 후 새로고침해도 값 유지
 - [ ] [P1] [@builder] `src/features/run/AgentRunPanel.tsx`: `에이전트 실행` 버튼과 6단계 로그(대기·진행·완료·실패), 끝나면 "새로 찾은 공고 N건". `runAgent(profile, knownJobIds)`를 prop으로 받아 서버 없이도 예시 실행기로 동작. 검증: 예시 프로필에서 실행하면 5초 안에 6단계가 완료되고 공고가 보드에 들어감

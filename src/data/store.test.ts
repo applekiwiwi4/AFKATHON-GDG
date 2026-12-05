@@ -2,91 +2,116 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import * as store from './store';
 import type { Job } from './types';
 
-function fakeKV() {
-  const m = new Map<string, string>();
-  return {
-    m,
-    getItem: (k: string) => (m.has(k) ? m.get(k)! : null),
-    setItem: (k: string, v: string) => void m.set(k, v),
-    removeItem: (k: string) => void m.delete(k),
-  };
+class MemStorage {
+  data = new Map<string, string>();
+  getItem(k: string) {
+    return this.data.has(k) ? this.data.get(k)! : null;
+  }
+  setItem(k: string, v: string) {
+    this.data.set(k, String(v));
+  }
+  removeItem(k: string) {
+    this.data.delete(k);
+  }
 }
 
+let ls: MemStorage;
+
 const job = (id: string, extra: Partial<Job> = {}): Job => ({
-  id, company: 'C', title: 'T', requiredSkills: ['React'], preferredSkills: [], collectedAt: 1, origin: 'sample', ...extra,
+  id,
+  company: '회사' + id,
+  title: '프론트엔드 개발자',
+  requiredSkills: ['React'],
+  preferredSkills: ['TypeScript'],
+  collectedAt: 1,
+  origin: 'sample',
+  ...extra,
 });
 
-let kv: ReturnType<typeof fakeKV>;
 beforeEach(() => {
-  kv = fakeKV();
-  store.setStorage(kv);
+  ls = new MemStorage();
+  (globalThis as { localStorage?: unknown }).localStorage = ls;
+  store.clearAll();
 });
 
 describe('store', () => {
-  it('profile round-trip', () => {
+  it('빈 저장소 기본값', () => {
     expect(store.getProfile()).toBeUndefined();
-    store.saveProfile({ role: 'FE', conditions: '서울', resumeText: 'r', skills: ['React'] });
-    expect(store.getProfile()).toEqual({ role: 'FE', conditions: '서울', resumeText: 'r', skills: ['React'] });
-    expect(kv.m.has(store.STORAGE_KEY)).toBe(true);
+    expect(store.listJobs()).toEqual([]);
+    expect(store.getStatus('x')).toBe('none');
+    expect(store.getPlan('x')).toBeUndefined();
+    expect(store.getLastRun()).toBeUndefined();
   });
 
-  it('upsertJobs returns only newly added count and updates existing', () => {
+  it('프로필 저장·조회가 jobmate:v1 키에 남는다', () => {
+    const p = { role: '프론트엔드', conditions: '서울', resumeText: 'React 2년', skills: ['React'] };
+    store.saveProfile(p);
+    expect(store.getProfile()).toEqual(p);
+    expect(ls.getItem(store.STORAGE_KEY)).toContain('프론트엔드');
+  });
+
+  it('upsertJobs는 새 공고 수만 센다', () => {
     expect(store.upsertJobs([job('a'), job('b')])).toBe(2);
-    expect(store.upsertJobs([job('a', { title: 'T2' }), job('c')])).toBe(1);
+    expect(store.upsertJobs([job('b', { title: '수정됨' }), job('c')])).toBe(1);
     expect(store.listJobs().map((j) => j.id)).toEqual(['a', 'b', 'c']);
-    expect(store.getJob('a')?.title).toBe('T2');
+    expect(store.getJob('b')?.title).toBe('수정됨');
     expect(store.getJob('zz')).toBeUndefined();
   });
 
-  it('status defaults to none and can be reset', () => {
-    expect(store.getStatus('a')).toBe('none');
+  it('상태·계획·마지막 실행 저장', () => {
     store.setStatus('a', 'applied');
     expect(store.getStatus('a')).toBe('applied');
     store.setStatus('a', 'none');
     expect(store.getStatus('a')).toBe('none');
-  });
 
-  it('plan and lastRun round-trip', () => {
-    store.savePlan({ jobId: 'a', todos: [{ id: 't1', text: 'x', done: true }], coverDraft: 'd', source: 'rule' });
-    expect(store.getPlan('a')?.todos[0].done).toBe(true);
+    const plan = { jobId: 'a', todos: [{ id: 't1', text: 'Docker 학습', dueInDays: 3, done: true }], coverDraft: '초안', source: 'rule' as const };
+    store.savePlan(plan);
+    expect(store.getPlan('a')).toEqual(plan);
+
     store.setLastRun(123);
     expect(store.getLastRun()).toBe(123);
   });
 
-  it('survives corrupted JSON', () => {
-    kv.setItem(store.STORAGE_KEY, '{not json');
+  it('손상된 JSON이면 빈 상태로 복구하고 다시 저장할 수 있다', () => {
+    ls.setItem(store.STORAGE_KEY, '{not json');
     expect(store.listJobs()).toEqual([]);
-    expect(store.getProfile()).toBeUndefined();
-    store.saveProfile({ role: 'x', conditions: '', resumeText: '', skills: [] });
-    expect(store.getProfile()?.role).toBe('x');
+    expect(store.upsertJobs([job('a')])).toBe(1);
+    expect(store.listJobs()).toHaveLength(1);
   });
 
-  it('drops malformed entries but keeps valid ones', () => {
-    kv.setItem(store.STORAGE_KEY, JSON.stringify({
-      profile: 'bad',
-      jobs: [null, { id: 'ok', company: 'C', title: 'T', requiredSkills: 'nope' }, { title: 'no id' }],
-      status: { ok: 'applied', bad: 'whatever' },
-      plans: { p: { jobId: 'p', todos: [{ id: 1 }, { id: 't', text: 'y' }] }, q: 5 },
-      lastRun: 'yesterday',
-    }));
-    expect(store.getProfile()).toBeUndefined();
-    expect(store.listJobs()).toHaveLength(1);
-    expect(store.listJobs()[0].requiredSkills).toEqual([]);
+  it('형식이 틀린 항목만 버린다', () => {
+    ls.setItem(
+      store.STORAGE_KEY,
+      JSON.stringify({
+        profile: { role: 1, skills: ['React', 3] },
+        jobs: [job('ok', { deadline: '12월 31일' }), { id: 'bad' }, null, job('ok')],
+        statuses: { ok: 'applied', x: 'weird' },
+        plans: { ok: { jobId: 'ok', todos: [{ id: 't', text: 'a' }, { nope: 1 }] }, bad: 5 },
+        lastRun: 'yesterday',
+      }),
+    );
+    expect(store.getProfile()).toEqual({ role: '', conditions: '', resumeText: '', skills: ['React'] });
+    expect(store.listJobs().map((j) => j.id)).toEqual(['ok']);
+    expect(store.getJob('ok')?.deadline).toBeUndefined();
     expect(store.getStatus('ok')).toBe('applied');
-    expect(store.getStatus('bad')).toBe('none');
-    expect(store.getPlan('p')?.todos).toHaveLength(1);
-    expect(store.getPlan('q')).toBeUndefined();
+    expect(store.getStatus('x')).toBe('none');
+    expect(store.getPlan('ok')?.todos).toHaveLength(1);
+    expect(store.getPlan('ok')?.source).toBe('rule');
     expect(store.getLastRun()).toBeUndefined();
   });
 
-  it('survives a throwing storage', () => {
-    store.setStorage({
-      getItem: () => { throw new Error('denied'); },
-      setItem: () => { throw new Error('quota'); },
-      removeItem: () => { throw new Error('x'); },
-    });
-    expect(store.listJobs()).toEqual([]);
-    expect(() => store.saveProfile({ role: '', conditions: '', resumeText: '', skills: [] })).not.toThrow();
-    expect(() => store.resetAll()).not.toThrow();
+  it('localStorage가 없거나 setItem이 실패해도 메모리로 동작한다', () => {
+    (globalThis as { localStorage?: unknown }).localStorage = undefined;
+    store.upsertJobs([job('m')]);
+    expect(store.getJob('m')).toBeDefined();
+
+    (globalThis as { localStorage?: unknown }).localStorage = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('QuotaExceeded');
+      },
+      removeItem: () => {},
+    };
+    expect(() => store.setLastRun(5)).not.toThrow();
   });
 });
