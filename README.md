@@ -19,18 +19,18 @@
 | 시간 | 할 일 |
 |---|---|
 | 행사 전 | `.claude/afk/config.json`의 `eventDate`를 행사일(`YYYY-MM-DD`)로 설정. `gcloud auth login`, GCP 크레딧·프로젝트 연결, Gemini API 키를 `.env`에 |
-| 12:30–14:00 | `/kickoff <주제> \| <아이디어>` → PRD·TASKS 확정, 스캐폴딩, 의존성 설치 |
+| 13:00–14:30 | `/kickoff <주제> \| <아이디어>` → PRD·TASKS 확정, 스캐폴딩, 의존성 설치 |
 | 13:58 | `/afk` 실행 후 손 떼기 |
 | xx:40–xx:00 (자유 20분) | `docs/PROGRESS.md`의 "사람이 볼 것"과 HUMAN QUEUE 처리, `/judge`, 다음 세션 직전에 `/afk` |
-| 17:00 | `/afk off` → `/submit` |
-| 17:30 | **제출 마감** (결과물과 소개 영상) |
+| 17:30 | `/afk off` → `/submit` |
+| 18:00 | **제출 마감** (결과물과 소개 영상) |
 
 ## 구성
 - `CLAUDE.md`: 행사 규칙, 심사 공식 `(A+B+C)×D`, AFK 운영 규칙
 - `.claude/settings.json`: AFK 중 프롬프트가 뜨지 않게 하는 allow 목록, 위험 명령 deny, 훅 연결
 - `.claude/hooks/`
   - `afk-clock.mjs`: 매 프롬프트마다 현재 단계(KICKOFF/AFK/FREE/SUBMIT)와 마감까지 남은 시간을 주입
-  - `afk-continue.mjs`: Stop 훅. AFK ON이고 `docs/TASKS.md`에 `- [ ]`가 남아 있으면 멈추지 않고 다음 작업을 넘긴다. 같은 작업이 4회 반복되면 `[!]`로 건너뛰게 하고, 자동 계속은 60회까지, 행사일 17:30 이후에는 멈춘다
+  - `afk-continue.mjs`: Stop 훅. AFK ON이고 `docs/TASKS.md`에 `- [ ]`가 남아 있으면 멈추지 않고 다음 작업을 넘긴다. 같은 작업이 4회 반복되면 `[!]`로 건너뛰게 하고, 자동 계속은 60회까지, 행사일 18:00 이후에는 멈춘다
   - `afk-toggle.mjs`: `on|off|status`
 - `.claude/agents/`: `judge-founder`·`judge-engineer`·`judge-investor`(AI 심사관 모의), `demo-qa`(데모 경로 검증)
 - `.claude/skills/`: `/kickoff`, `/afk`, `/judge`, `/submit`
@@ -39,6 +39,6 @@
 
 ## 테스트
 ```bash
-AFK_NOW=14:10 node .claude/hooks/afk-clock.mjs < /dev/null   # 시각을 가정해 단계 확인
+AFK_NOW=14:40 node .claude/hooks/afk-clock.mjs < /dev/null   # 시각을 가정해 단계 확인
 node .claude/hooks/afk-toggle.mjs status
 ```

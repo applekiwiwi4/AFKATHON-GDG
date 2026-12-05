@@ -1,45 +1,45 @@
 {
   "eventDate": "2026-12-05",
   "timezoneNote": "로컬 시스템 시각(KST) 기준. eventDate가 null이면 '오늘'로 간주",
-  "kickoff": "12:30",
+  "kickoff": "13:00",
   "sessions": [
     {
       "name": "Session 1",
       "afk": [
-        "14:00",
-        "14:40"
+        "14:30",
+        "15:10"
       ],
       "free": [
-        "14:40",
-        "15:00"
+        "15:10",
+        "15:30"
       ]
     },
     {
       "name": "Session 2",
       "afk": [
-        "15:00",
-        "15:40"
+        "15:30",
+        "16:10"
       ],
       "free": [
-        "15:40",
-        "16:00"
+        "16:10",
+        "16:30"
       ]
     },
     {
       "name": "Session 3",
       "afk": [
-        "16:00",
-        "16:40"
+        "16:30",
+        "17:10"
       ],
       "free": [
-        "16:40",
-        "17:00"
+        "17:10",
+        "17:30"
       ]
     }
   ],
-  "featureFreeze": "16:40",
-  "codeFreeze": "17:00",
-  "deadline": "17:30",
+  "featureFreeze": "17:10",
+  "codeFreeze": "17:30",
+  "deadline": "18:00",
   "maxAutoContinues": 60,
   "maxSameTaskRepeats": 4,
   "team": {

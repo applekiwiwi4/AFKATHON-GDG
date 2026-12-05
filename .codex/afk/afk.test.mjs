@@ -5,7 +5,8 @@ import path from "node:path";
 import { test } from "node:test";
 import { run } from "./afk.mjs";
 
-const schedule = JSON.parse(fs.readFileSync(new URL("./schedule.json", import.meta.url), "utf8"));
+// fixed fixture so live schedule.json edits (event delays) do not break time-based assertions
+const schedule = {"eventDate":"2026-12-05","kickoff":"12:30","sessions":[["14:00","14:40"],["15:00","15:40"],["16:00","16:40"]],"featureFreeze":"16:40","codeFreeze":"17:00","deadline":"17:30","maxAutoContinues":60,"maxSameTaskRepeats":4};
 const day = "2026-12-05T";
 const start = day + "04:58:00Z";
 

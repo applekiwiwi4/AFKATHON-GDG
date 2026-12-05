@@ -70,7 +70,7 @@ export function clock(now = new Date()) {
     ? " ⚠️ 기능 프리즈: 새 기능 금지, 버그·문서·데모만" : "";
   return {
     now: `${hh}:${mm}`, phase, practice, detail, minsToDeadline, afkWindow,
-    line: `[AFK-CLOCK ${hh}:${mm}] 단계=${phase} | ${detail} | 제출 마감(17:30)까지 ${fmt(minsToDeadline)}${freeze}${practice ? " (연습 모드: config.json eventDate 미설정/다른 날)" : ""}`,
+    line: `[AFK-CLOCK ${hh}:${mm}] 단계=${phase} | ${detail} | 제출 마감(${cfg.deadline || "17:30"})까지 ${fmt(minsToDeadline)}${freeze}${practice ? " (연습 모드: config.json eventDate 미설정/다른 날)" : ""}`,
   };
 }
 

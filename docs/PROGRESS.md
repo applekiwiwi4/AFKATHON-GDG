@@ -30,3 +30,4 @@
 - 14:00 ⏸ castle923: 결과물 차단 원인 = 주제 미확정, HUMAN QUEUE 등록 / 다음: /kickoff 대기
 - 14:00 ⏸ castle923: 도울 다른 파트 없음(담당 표 비어 있음, PR 0) / 다음: /kickoff 대기
 - 14:01 ⏸ castle923: /judge 생략 — 앱·PRD 없어 채점 대상 없음(A=0 자명) / 다음: /kickoff 대기
+- 14:02 ✅ castle923: 행사 30분 지연 반영 — config.json·schedule.json·문서 시각 +30분(AFK 14:30/15:30/16:30, 마감 18:00), lib.mjs 마감 표시 하드코딩 제거, Codex 테스트 시간표 고정(3/3 pass) / 다음: /kickoff 대기

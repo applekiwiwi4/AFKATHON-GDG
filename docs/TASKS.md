@@ -4,10 +4,10 @@
 > 한 항목은 15분 이내, 사람 없이 끝낼 수 있고, 완료를 검증할 수 있게 쓴다. `/kickoff`가 채운다.
 > Stop 훅은 이 파일에 `- [ ]`가 남아 있으면 AFK 중 Claude를 멈추지 않게 한다.
 
-## Session 1 (14:00–14:40): walking skeleton
+## Session 1 (14:30–15:10): walking skeleton
 
-## Session 2 (15:00–15:40): 핵심 기능 + Gemini 연동
+## Session 2 (15:30–16:10): 핵심 기능 + Gemini 연동
 
-## Session 3 (16:00–16:40): 다듬기 + README 근거
+## Session 3 (16:30–17:10): 다듬기 + README 근거
 
-## Polish & Submit (17:00–17:30)
+## Polish & Submit (17:30–18:00)
