@@ -185,3 +185,4 @@
 - 15:19 ⏸ applekiwiwi4: /judge 생략 — 14:49 이후 P2 관련 변경 없음, 남은 손실은 사람 조치(로그인·측정) / 다음: 대기
 - 15:20 ⏸ applekiwiwi4: 대기 — 백그라운드 감시(로그인·URL) 진행 중 / 다음: 감지 시 재개
 - 15:20 ✅ applekiwiwi4: /judge 대신 14:49 채점의 문서 약점 대응 — P2 근거 초안(docs/P2_EVIDENCE.md)을 afkathon-gdg-35 세션에 분담 / 다음: firebase 로그인 대기
+- 15:21 ✅ applekiwiwi4: /sync — 팀원 새 커밋·내 코멘트 확인, README URL 없음 / 다음: 로그인 대기
