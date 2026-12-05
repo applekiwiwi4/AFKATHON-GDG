@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import snapshots from './sample-jobs.json' with { type: 'json' };
 import { analyzePosting, extractDeadline } from './analyze.mjs';
+import { dateInSeoul } from './plan.mjs';
 
 const limit = 8;
 const steps = [
@@ -21,8 +22,8 @@ function httpsUrl(value) {
 function citedUrl(item, grounding) {
   const direct = httpsUrl(item.sourceUrl);
   const chunks = grounding?.groundingChunks ?? [];
-  const exact = chunks.map((chunk) => httpsUrl(chunk.web?.uri)).find((url) => url?.href === direct?.href && url);
-  if (exact) return exact;
+  const exact = direct && chunks.some((chunk) => httpsUrl(chunk.web?.uri)?.href === direct.href);
+  if (exact) return direct;
 
   const company = identity(item.company);
   const title = identity(item.title);
@@ -46,18 +47,20 @@ function postingKey(url, job) {
     ?? `agent-${createHash('sha256').update(companyTitle(job)).digest('hex').slice(0, 20)}`;
 }
 
-export function uniqueJobs(jobs, knownJobIds) {
+export function uniqueJobs(jobs, knownJobIds, today = dateInSeoul()) {
   const ids = new Set(knownJobIds);
   const titles = new Set();
   const result = [];
   for (const job of jobs) {
+    if (job.deadline && job.deadline < today) continue;
     const title = companyTitle(job);
     if (titles.has(title) || ids.has(job.id)) continue;
     titles.add(title);
     ids.add(job.id);
     result.push(job);
+    if (result.length === limit) break;
   }
-  return result.slice(0, limit);
+  return result;
 }
 
 const short = (value, max = 160) => typeof value === 'string' ? value.trim().slice(0, max) : '';

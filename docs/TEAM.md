@@ -9,7 +9,7 @@
 |---|---|---|---|
 | YHS / didgustmd | P1 첫 화면·프로필·에이전트 실행 UI | `src/features/home/`, `src/features/profile/`, `src/features/run/`, `src/sample/` | 대기 |
 | applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | P2 TASKS 전부 완료 → 통합 지원 |
-| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 검색·분석·계획·모델 전환 완료 → 결과 품질 검증 |
+| jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | P3 5개 완료, Edge 1280·375 연동 확인, 실키·배포 대기 |
 | castle923 / castle | P4 통합·배포·제출(PM/QA) | `src/App.*`, `src/main.tsx`, `src/styles/`, 루트 설정, `README.md`, `docs/`, 배포 설정 | 대기 |
 
 > 규칙: **자기 소유 폴더만 고친다.** 남의 폴더를 고쳐야 하면 그 담당자 대상 코멘트를 남기거나 PR로 보낸다. 공용 파일(`src/data/types.ts`, `package.json`)은 P2·P4가 관리하고, 다른 사람이 고칠 때는 한 줄 추가만 한다.
@@ -58,6 +58,8 @@ POST /api/plan      { profile, job }         -> Plan
 ```
 
 ## 코멘트 보드
+- [ ] jds → castle923 | C | 제출 근거에 쓸 최신 규칙 추출 수치: 예시 공고 8건 중 필수 22/22, 우대 23/25, 전체 일치율 45/47(96%). 첫 7건으로 사전을 보완했고 이후 추가된 1건에서 우대 Vue·Nuxt 누락. 에이전트 라벨 기준이며 사람 시간 측정·실키 경로 수치와 구별 (docs/PROGRESS.md Log).
+- [ ] jds → castle923 | A | 배포본은 스냅샷 데모로 검증. 실키 검색은 현재 보드가 추천 제안 표시 없이 결과를 localStorage에 자동 저장하므로, Google Grounding 사용 조건에 맞는 출력·저장 방식이 적용된 뒤 활성화할 항목. 공식 조건은 https://aistudio.google.com/docs/terms#grounding-with-google-search (src/features/run/AgentRunPanel.tsx, server/agent.mjs).
 <!--
 형식(한 줄):  - [ ] 작성자 → 대상 | 영역(A/B/C/D/코드/문서) | 무엇이 부족한지 + 근거(파일:줄, 재현 절차)
 - 대상: 상대의 git user.name 또는 `전체`

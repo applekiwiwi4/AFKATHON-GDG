@@ -46,6 +46,7 @@
   - 대안: 예전 연습 앱을 덮어써도 되면 사이트 생성 없이 `firebase deploy --only hosting --config firebase.static.json --project test-1a91c` 한 줄. 또는 에이전트가 배포하도록 권한 규칙을 허용
 
 ## Decisions (AFK 중 Claude가 내린 결정)
+- 14:55 jds: Google Grounding 검색은 제공 조건의 검색 제안 동반 표시와 저장 제한을 적용한 뒤 공개 사용. 현 제출 데모는 기존 정적 스냅샷 경로로 검증. 공식 조건은 https://aistudio.google.com/docs/terms#grounding-with-google-search.
 - 14:53 jds: Gemini 준비 계획에서 이력 관련 내용은 원문과 정확히 일치하는 문장만 초안에 채택. 확인 못 한 경험은 기존 [보완 필요]를 유지. 모델은 404·429·503에만 다른 모델로 넘어가고 동일 시간 제한을 공유.
 - 14:51 jds: 검색에는 희망 직무·조건만 보내고 이력 원문은 제외. 키 없는 Cloud Run에서도 실행되게 팀의 확인된 신입 공고 7건에서 원문 전체를 제외한 배포 스냅샷을 생성. 검색 근거가 반환된 공고만 라이브 검색 결과로 허용.
 - 14:49 jds: Gemini REST 구조화 응답의 기술은 붙여넣은 원문에 인용이 존재하는지 검증. 날짜가 모호하거나 명시되지 않으면 비워 공고 상세에서 확인 필요로 표시.
@@ -63,6 +64,7 @@
 - 14:50 [YHS/builder5] 예시 공고는 원티드 신입·주니어 공고 7건(`src/sample/jobs.ts`)으로 정하고, 대체본 `src/sample/index.ts`의 경력직 4건(경력 2–14년)은 뺐다(index.ts는 같은 export 이름으로 jobs.ts·profile.ts를 다시 내보냄). 근거: 신입 예시 프로필에서 경력 7–14년 공고가 적합도 100으로 맨 위에 오면 3단계 첫 카드가 어색하고(A4), TASKS 범위가 6–8건이다. 마감일 없는 얇은 공고 1건(토기)도 뺐다: 첫 카드에 D-day와 할 일이 보이게 하려는 선별이며 값은 바꾸지 않았다
 
 ## Log
+- 14:55 ✅ jds(P3): 검색 품질 `node --test server/agent.test.mjs server/gemini.test.mjs` 9/9 PASS. 마감 근거 없음은 공란, 지난 마감·중복 제외, 최대 8건, 동일 조건 재실행 새 공고 0건. Edge 1280·375px에서 프로필 → 실로컬 `/api/agent/run` → 상세 `/api/plan`, 붙여넣기 `/api/analyze` → 보드 저장 통과, 콘솔 오류/가로 넘침 0, 테스트 서버·브라우저 종료. 추가 1건을 포함한 예시 8건 평가 전체 45/47(96%), 필수 22/22·우대 23/25. 에이전트 라벨이며 실키·공개 배포 미검증.
 - 14:53 ✅ jds(P3): 모델 전환, 타임아웃, 근거 없는 경험 제외 검증 `node --test server/gemini.test.mjs` 6/6, npm run build·npm test 76/76 PASS. 실키·배포는 미검증 / 다음: 중복·공고 수·마감 품질 검증.
 - 14:52 ✅ jds(P3): [자격요건]·【우대사항】 헤더, 기술 스택 경계, 누락 기술 보완. 키 없는 `/api/analyze` 대상으로 `node scripts/eval-extract.mjs --url <로컬주소>`: 예시 공고 7/7, 에이전트가 만든 기준 라벨 대비 필수 19/19·우대 23/23 일치. 이 7건을 보고 사전을 보완한 결과이며 독립 검증은 아직 없음. 마감 정보가 없는 원문에는 날짜를 부여하지 않음. npm run build·npm test 76/76 PASS.
 - 14:51 ✅ jds(P3): /api/agent/run 키 없이 HTTP 200·공고 7건·6단계, 모의 Google 검색 근거 링크·중복 제외·서비스 실패의 스냅샷 대체 확인. npm run build와 npm test 76/76 PASS. 실키 검색·배포 미검증 / 다음: 모델 전환·Gemini 계획.

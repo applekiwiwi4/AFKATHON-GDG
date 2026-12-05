@@ -262,6 +262,36 @@
     "origin": "sample"
   },
   {
+    "id": "wanted-322989",
+    "company": "티피씨",
+    "title": "웹 프론트엔드 개발자 (신입·주니어)",
+    "location": "서울특별시 강남구 삼성로85길 26 V&S빌딩 13층",
+    "employmentType": "정규직",
+    "experience": "1~4년",
+    "requiredSkills": [
+      "Vue",
+      "React",
+      "TypeScript"
+    ],
+    "preferredSkills": [
+      "Vue",
+      "Nuxt"
+    ],
+    "sourceUrl": "https://www.wanted.co.kr/wd/322989",
+    "evidence": [
+      {
+        "field": "required",
+        "quote": "Vue 또는 React와 TypeScript로 웹 기능을 구현한 경험이 있는 분 (실무·개인·팀 프로젝트 모두 가능)"
+      },
+      {
+        "field": "preferred",
+        "quote": "Vue/Nuxt, 모바일 웹, Vue 2에서 Vue 3로의 전환 경험"
+      }
+    ],
+    "collectedAt": 1796449299622,
+    "origin": "sample"
+  },
+  {
     "id": "wanted-401980",
     "company": "포스타입",
     "title": "백엔드 엔지니어(신입~5년 이하)",

@@ -3,6 +3,11 @@ const kstDate = new Intl.DateTimeFormat('en-CA', {
 });
 const dayMs = 86_400_000;
 
+export function dateInSeoul(date = new Date()) {
+  const parts = Object.fromEntries(kstDate.formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
 export function validDeadline(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
   const instant = new Date(value);
@@ -30,8 +35,7 @@ export function createRulePlan(profile, job, today = new Date()) {
   const preferred = missing(job.preferredSkills).filter((skill) => !requiredKeys.has(canonicalKey(skill))).slice(0, 2);
   const matched = job.requiredSkills.filter((skill) => held.has(canonicalKey(skill)));
   const deadline = validDeadline(job.deadline);
-  const dateParts = Object.fromEntries(kstDate.formatToParts(today).map(({ type, value }) => [type, value]));
-  const currentDay = Date.parse(`${dateParts.year}-${dateParts.month}-${dateParts.day}`);
+  const currentDay = Date.parse(dateInSeoul(today));
   const daysLeft = deadline ? (Date.parse(deadline) - currentDay) / dayMs : undefined;
   const submitOn = daysLeft === undefined ? undefined : Math.max(daysLeft - 1, 0);
   const tasks = [
