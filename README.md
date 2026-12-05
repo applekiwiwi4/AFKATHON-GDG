@@ -38,6 +38,50 @@ npm run build      # dist/
 npm run server     # API 서버(:8080, server/ 준비 후). 서버가 없어도 3단계는 예시 스냅샷·규칙 기반으로 동작
 ```
 
+## 시스템 구성도
+실선은 공개 데모(정적 배포)에서 지금 동작하는 경로, 점선은 코드는 있으나 서버·키가 배포되지 않아 공개 데모에서는 동작하지 않는 경로다.
+
+```mermaid
+flowchart LR
+  U["사용자 · 심사 로봇<br/>브라우저"]
+  subgraph FH["Firebase Hosting · test-1a91c.web.app"]
+    SPA["React + Vite SPA<br/>해시 라우터 #/ #/profile #/board #/job/:id"]
+  end
+  subgraph BR["브라우저 안에서 실행"]
+    HOME["첫 화면 · 프로필<br/>공고 붙여넣기"]
+    RUN["에이전트 실행 패널<br/>6단계 로그 · 재방문 자동 실행"]
+    BOARD["공고 보드<br/>적합도 · D-day · 지원 상태"]
+    JOB["공고 상세<br/>대조표 · 할 일 · 지원동기 초안 · 원문 근거"]
+    RULE["규칙 엔진<br/>적합도 계산 · 규칙 기반 계획 · 규칙 요건 추출"]
+    SAMPLE[("예시 공고 스냅샷 8건<br/>src/sample")]
+    LS[("localStorage<br/>jobmate:v1")]
+  end
+  subgraph CR["Cloud Run · jobmate-api (미배포)"]
+    API["Node 서버<br/>/api/agent/run · /api/analyze · /api/plan · /healthz"]
+    SNAP[("서버 스냅샷<br/>server/sample-jobs.json")]
+  end
+  GEM["Gemini Flash<br/>+ Google 검색 그라운딩"]
+
+  U --> SPA --> HOME --> RUN --> BOARD --> JOB
+  RUN --> SAMPLE
+  BOARD --> RULE
+  JOB --> RULE
+  HOME --> RULE
+  HOME --> LS
+  RUN --> LS
+  BOARD --> LS
+  JOB --> LS
+  RUN -. "/api/agent/run" .-> API
+  HOME -. "/api/analyze" .-> API
+  JOB -. "/api/plan" .-> API
+  API -.-> GEM
+  API -.-> SNAP
+```
+
+- 공개 데모: `에이전트 실행`은 예시 공고 스냅샷을 읽고, 적합도·준비 계획·요건 추출은 브라우저의 규칙 엔진이 계산한다. 서버 호출이 실패하면 같은 화면에서 규칙 경로로 대체한다
+- 서버 경로: `firebase.json`이 `/api/**`를 Cloud Run `jobmate-api`로 넘기도록 설정돼 있다. 서버는 키가 있으면 Gemini(검색 그라운딩 포함)를 쓰고, 없거나 실패하면 서버 스냅샷·규칙으로 대체한다. 키 없는 경로만 로컬에서 확인했고 Gemini 실키 호출은 미검증이다
+- 데이터: 프로필·공고·지원 상태·계획은 모두 브라우저 localStorage에만 저장한다(계정·DB 없음)
+
 ## 구조
 - 프런트: React + Vite + TypeScript, 해시 라우터, 저장은 브라우저 localStorage. 배포 데모의 예시 경로는 출처 링크가 있는 실제 공고 스냅샷으로 동작
 - 서버: Node(Cloud Run) + Gemini Flash. 키는 서버 환경변수에만 둔다
