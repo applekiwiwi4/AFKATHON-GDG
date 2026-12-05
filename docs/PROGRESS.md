@@ -116,3 +116,4 @@
 - 14:49 ✅ [YHS/builder2] /sync: 받은 커밋 2(문서), 나에게 온 열린 코멘트 0, [@builder2] 새 배정 0. PR #3(server-plan)에는 /api/analyze가 없어 붙여넣기는 규칙 추출 경로 유지. /judge는 builder4 담당이라 실행하지 않음 / 다음: 새 배정·/api/analyze 도착 대기
 - 14:52 ✅ castle923: /sync — 팀원 커밋 리뷰(P1 sample·PasteJob·eval, P3 server, P2 fix), favicon 코멘트 처리, 배포 사이트 코멘트에 답(YHS PC에서 deploy:web:static 제안), 로봇 60개 요소 코멘트 확인 / 다음: 사이트 ID·배포 URL 대기
 - 14:49 ⏸ [YHS/builder2] 결과물 차단 점검: 남은 차단은 배포 로그인(HUMAN QUEUE 긴급, Firebase login + use --add)과 당일 인터뷰 수치뿐으로 사람 조치 대기. 내 담당(프로필·붙여넣기·375px)에는 열린 항목·버그 없음, TASKS 추가 없음 / 다음: 새 배정·/api/analyze 도착 시 붙여넣기 재확인
+- 15:12 ✅ [YHS/builder] /sync: jds 서버(bacc62c 이후 `/api/plan`·`/api/analyze`) 리뷰. `/api/agent/run`은 아직 없어 404 → 클라이언트는 대체 경로로 동작. jds 대상으로 클라이언트가 기대하는 응답 모양을 TEAM.md에 남김 / 다음: `/api/agent/run`이 올라오면 실제 응답으로 확인
