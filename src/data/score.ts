@@ -205,3 +205,9 @@ export function rankJobs(
     .sort((a, b) => b.score - a.score || a.d - b.d)
     .map((x) => x.j);
 }
+
+/** 마감 임박 순(안정 정렬). 마감일을 모르는 공고는 맨 뒤 */
+export function sortByDeadline(jobs: Job[], today: Date = new Date()): Job[] {
+  const d = (j: Job) => dDay(j.deadline, today) ?? Number.POSITIVE_INFINITY;
+  return [...jobs].sort((a, b) => d(a) - d(b));
+}

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { getProfile, getStatus, listJobs } from '../../data/store';
-import { dDayLabel, deadlineState, hasSkillRequirements, matchScore, normalizeSkills, rankJobs } from '../../data/score';
+import { dDayLabel, deadlineState, hasSkillRequirements, matchScore, normalizeSkills, rankJobs, sortByDeadline } from '../../data/score';
 import type { AppStatus, Job, Profile } from '../../data/types';
 import { StatusButtons, STATUS_LABEL } from './StatusButtons';
 import { useStoreValue } from './useStore';
@@ -34,11 +34,13 @@ const openDefault = (id: string) => {
 export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) {
   const { profile, jobs, status } = useStoreValue(readSnapshot);
   const [showHidden, setShowHidden] = useState(false);
+  const [order, setOrder] = useState<'fit' | 'deadline'>('fit');
   const skills = normalizeSkills(profile?.skills ?? []);
   const statusOf = (id: string) => status[id] ?? 'none';
   const ranked = rankJobs(jobs, skills, statusOf);
   const rankedIds = new Set(ranked.map((j) => j.id));
   const hidden = jobs.filter((j) => !rankedIds.has(j.id));
+  const shown = order === 'deadline' ? sortByDeadline(ranked) : ranked;
 
   return (
     <main className="jm-board">
@@ -48,7 +50,7 @@ export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) 
         <h1>추천 공고</h1>
         <p className="jm-muted">
           {profile
-            ? `${profile.role || '희망 직무 미입력'} · 보유 스킬 ${skills.length}개 기준 적합도 높은 순 → 마감 가까운 순`
+            ? `${profile.role || '희망 직무 미입력'} · 보유 스킬 ${skills.length}개 기준 ${order === 'deadline' ? '마감 가까운 순' : '적합도 높은 순 → 마감 가까운 순'}`
             : '프로필이 없어요. 프로필을 입력하면 내 경험과 대조해 드려요.'}
         </p>
         <nav className="jm-board__links">
@@ -58,6 +60,13 @@ export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) 
       </header>
 
       {ranked.length > 0 && <BoardSummaryStrip ranked={ranked} skills={skills} />}
+
+      {ranked.length > 1 && (
+        <div className="jm-sort" role="group" aria-label="정렬">
+          <button type="button" className="jm-chip" aria-pressed={order === 'fit'} onClick={() => setOrder('fit')}>적합도 순</button>
+          <button type="button" className="jm-chip" aria-pressed={order === 'deadline'} onClick={() => setOrder('deadline')}>마감 임박 순</button>
+        </div>
+      )}
 
       {ranked.length === 0 ? (
         <section className="jm-empty">
@@ -69,7 +78,7 @@ export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) 
         </section>
       ) : (
         <ol className="jm-cards">
-          {ranked.map((job, i) => (
+          {shown.map((job, i) => (
             <JobCard key={job.id} job={job} rank={i + 1} skills={skills} status={statusOf(job.id)} onOpen={onOpenJob} />
           ))}
         </ol>

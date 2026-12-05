@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dDay, dDayLabel, deadlineState, hasSkillRequirements, matchScore, normalizeSkills, rankJobs, skillsFromResume } from './score';
+import { dDay, dDayLabel, deadlineState, hasSkillRequirements, matchScore, normalizeSkills, rankJobs, skillsFromResume, sortByDeadline } from './score';
 import type { AppStatus, Job } from './types';
 
 const job = (id: string, req: string[], pref: string[] = [], deadline?: string): Job => ({
@@ -137,5 +137,13 @@ describe('requiredAnyOf ("A 또는 B")', () => {
   });
   it('anyOf alone counts as a skill requirement', () => {
     expect(hasSkillRequirements({ ...job('y', []), requiredAnyOf: [['Vue', 'React']] })).toBe(true);
+  });
+});
+
+describe('sortByDeadline', () => {
+  it('nearest deadline first, unknown last, input untouched', () => {
+    const input = [job('none', []), job('far', [], [], '2026-12-30'), job('near', [], [], '2026-12-07')];
+    expect(sortByDeadline(input, TODAY).map((j) => j.id)).toEqual(['near', 'far', 'none']);
+    expect(input.map((j) => j.id)).toEqual(['none', 'far', 'near']);
   });
 });
