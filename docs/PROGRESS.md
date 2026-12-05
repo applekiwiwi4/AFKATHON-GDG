@@ -108,3 +108,4 @@
 - 14:50 ✅ applekiwiwi4: P3 무진척(커밋 0) → server/index.mjs(healthz·규칙 /api/plan) PR #3 제안, TEAM.md jds 코멘트 / 다음: 14:58 PR #3 처리
 
 - 14:58 ⏸ castle923(P4): docs/SUBMISSION.md(3단계 문구·체크리스트)·docs/VIDEO_SCRIPT.md 초안. 확정은 배포·측정 후 / 다음: 자유시간 로그인·측정 받으면 배포·README 확정
+- 14:58 ✅ [YHS/builder5] `scripts/eval-extract.mjs` 작성: 예시 공고 7건의 원문을 `POST /api/analyze`에 넣고 기준 라벨 대비 필수·우대 스킬의 재현율·정밀도·일치율을 출력(`--url`로 배포본 지정). 일부러 불완전하게 답하는 로컬 스텁으로 계산을 확인했고, 서버가 없으면 "측정 불가"로 끝남(종료 코드 2). 실제 일치율은 아직 없음: main의 서버에 `/api/analyze`가 없어 측정하지 못함 / 다음: P3 `/api/analyze`가 올라오면 측정해 숫자 기록
