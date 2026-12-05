@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { getJob, getPlan, getProfile, getStatus, savePlan } from '../../data/store';
 import { dDayLabel, deadlineState, matchScore, normalizeSkills } from '../../data/score';
 import type { AppStatus, Job, Plan, Profile } from '../../data/types';
 import { StatusButtons } from '../board/StatusButtons';
 import { useStoreValue } from '../board/useStore';
 import { rulePlan } from './rulePlan';
+import { requestPlan } from './planClient';
 import './job.css';
 
 interface Snap {
@@ -36,6 +37,11 @@ export default function JobDetailPage({ id }: { id: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, !!saved, !!job]);
 
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string>();
+  const [draft, setDraft] = useState<string>();
+  useEffect(() => setDraft(undefined), [id]);
+
   if (!job || !match || !plan) {
     return (
       <main className="jm-job">
@@ -47,6 +53,24 @@ export default function JobDetailPage({ id }: { id: string }) {
 
   const toggle = (todoId: string) =>
     savePlan({ ...plan, todos: plan.todos.map((t) => (t.id === todoId ? { ...t, done: !t.done } : t)) });
+  const regenerate = async () => {
+    setBusy(true);
+    setNote(undefined);
+    const r = await requestPlan(profile, job, match);
+    // 이미 체크한 할 일은 같은 문장이면 체크 상태를 이어받는다
+    const doneTexts = new Set(plan.todos.filter((t) => t.done).map((t) => t.text));
+    savePlan({ ...r.plan, todos: r.plan.todos.map((t) => ({ ...t, done: doneTexts.has(t.text) })) });
+    setDraft(undefined);
+    setNote(r.fallbackReason ? `AI 계획을 받지 못해 규칙 기반 계획으로 다시 만들었어요 (${r.fallbackReason}).` : 'AI가 계획을 다시 만들었어요.');
+    setBusy(false);
+  };
+  const draftValue = draft ?? plan.coverDraft;
+  const draftDirty = draft !== undefined && draft !== plan.coverDraft;
+  const saveDraft = () => {
+    savePlan({ ...plan, coverDraft: draftValue });
+    setDraft(undefined);
+    setNote('초안을 저장했어요.');
+  };
   const doneCount = plan.todos.filter((t) => t.done).length;
   const ev = (f: 'required' | 'preferred' | 'deadline') => (job.evidence ?? []).filter((e) => e.field === f);
   const dState = deadlineState(job.deadline);
@@ -107,13 +131,30 @@ export default function JobDetailPage({ id }: { id: string }) {
             </li>
           ))}
         </ul>
-        <p className="jm-muted">{plan.source === 'gemini' ? 'Gemini가 만든 계획' : '부족 스킬과 마감일로 역산한 규칙 기반 계획'}</p>
+        <div className="jm-row">
+          <span className="jm-muted">{plan.source === 'gemini' ? 'Gemini가 만든 계획' : '부족 스킬과 마감일로 역산한 규칙 기반 계획'}</span>
+          <button type="button" className="jm-secondary" onClick={regenerate} disabled={busy}>
+            {busy ? '만드는 중…' : 'AI로 계획 다시 만들기'}
+          </button>
+        </div>
+        {note && <p className="jm-note" role="status">{note}</p>}
       </section>
 
       <section className="jm-sec">
         <h2>지원동기 초안</h2>
-        <pre className="jm-draft">{plan.coverDraft}</pre>
-        <p className="jm-muted">이력에 없는 경험은 지어내지 않고 <b>[보완 필요]</b>로 표시했어요.</p>
+        <textarea
+          className="jm-draft"
+          rows={10}
+          value={draftValue}
+          placeholder="지원동기 초안을 직접 고쳐 쓰세요"
+          onChange={(e) => setDraft(e.target.value)}
+        />
+        <div className="jm-row">
+          <span className="jm-muted">이력에 없는 경험은 지어내지 않고 <b>[보완 필요]</b>로 표시했어요.</span>
+          <button type="button" className="jm-secondary" onClick={saveDraft} disabled={!draftDirty}>
+            {draftDirty ? '초안 저장' : '저장됨'}
+          </button>
+        </div>
       </section>
 
       <section className="jm-sec">
