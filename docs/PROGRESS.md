@@ -203,3 +203,4 @@
 - 15:24 ⏸ applekiwiwi4: 10번째 무작업 점검 — 사람 조치(firebase 로그인 또는 YHS PC 배포)만 남음 / 다음: 로그인·URL 감지 시 재개
 - 15:31 ✅ castle923(P4): 데모 URL https://test-1a91c.web.app 확정·README 기입, 배포본 3단계 Playwright 완주·콘솔 0, P2 근거 README 반영, SUBMISSION 체크 갱신 / 다음: P2 인수인계 대기, 측정 수치 오면 README B1·C1·C3
 - 15:30 ✅ applekiwiwi4: 배포 대행 [!]→[x](데모 URL 생김), 사용자 요청으로 P2 남은 작업 P4 인계 코멘트 / 다음: [P2] "또는" 요건
+- 15:35 ✅ castle923: 사용자 지시로 my-designs 절차 적용 — 보드 대시보드 재디자인(paper-light, 강조 1색, 상단 요약: 핵심 숫자 좌상단+통계 3줄, 원칙 B1·4·5·7). 버튼 추가 없음, 1280/375 넘침 0·콘솔 0·3단계 통과, test 80/80 / 다음: 재배포(로그인 PC), P2 인수인계

@@ -4,6 +4,7 @@ import { dDayLabel, deadlineState, hasSkillRequirements, matchScore, normalizeSk
 import type { AppStatus, Job, Profile } from '../../data/types';
 import { StatusButtons, STATUS_LABEL } from './StatusButtons';
 import { useStoreValue } from './useStore';
+import { summarize } from './summary';
 import './board.css';
 
 export interface BoardPageProps {
@@ -56,6 +57,8 @@ export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) 
         </nav>
       </header>
 
+      {ranked.length > 0 && <BoardSummaryStrip ranked={ranked} skills={skills} />}
+
       {ranked.length === 0 ? (
         <section className="jm-empty">
           {jobs.length === 0 ? (
@@ -97,6 +100,28 @@ export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) 
         </section>
       )}
     </main>
+  );
+}
+
+/** 대시보드 원칙: 핵심 숫자 하나를 왼쪽 위에 크게, 나머지는 한 줄 요약. 버튼 없음(로봇 60개 한도 유지) */
+function BoardSummaryStrip({ ranked, skills }: { ranked: Job[]; skills: string[] }) {
+  const s = summarize(ranked, skills);
+  if (!s.top) return null;
+  const { job, score, metRequired, totalRequired } = s.top;
+  return (
+    <section className="jm-summary" aria-label="추천 요약">
+      <div className="jm-summary__hero">
+        <span className="jm-summary__label">지금 먼저 준비할 공고</span>
+        <span className="jm-summary__value">{hasSkillRequirements(job) ? score : '–'}<small>/100</small></span>
+        <span className="jm-summary__sub">{job.company} · {job.title}</span>
+        {totalRequired > 0 && <span className="jm-summary__chip">필수 {metRequired}/{totalRequired} 충족</span>}
+      </div>
+      <dl className="jm-summary__stats">
+        <div><dt>추천 공고</dt><dd>{s.count}건</dd></div>
+        <div><dt>마감 7일 이내</dt><dd className={s.soon ? 'is-accent' : undefined}>{s.soon}건</dd></div>
+        <div><dt>가장 많이 부족한 필수 스킬</dt><dd>{s.gap ? `${s.gap.skill} (${s.gap.jobs}건)` : '없음'}</dd></div>
+      </dl>
+    </section>
   );
 }
 
