@@ -54,3 +54,12 @@ describe('sample profile', () => {
     expect(new Set(scores).size).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('app wiring', () => {
+  it('the sample runner and the home screen pick up exactly this data', async () => {
+    const { loadSampleJobs } = await import('../../features/run/sampleRunner');
+    const { exampleProfile } = await import('../../features/home/exampleProfile');
+    expect(loadSampleJobs().map((j) => j.id).sort()).toEqual(sampleJobs.map((j) => j.id).sort());
+    expect(exampleProfile()).toEqual(sampleProfile);
+  });
+});
