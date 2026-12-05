@@ -192,3 +192,4 @@
 - 15:22 ✅ applekiwiwi4: /sync — 새 리뷰 대상 없음, 내 코멘트 0 / 다음: 로그인 대기
 - 15:22 ⏸ applekiwiwi4: 차단 재점검 — 변화 없음(firebase 로그인) / 다음: 대기
 - 15:23 ⏸ applekiwiwi4: 막힌 파트 없음 / 다음: 로그인 대기
+- 15:23 ⏸ applekiwiwi4: /judge 생략(P2 변경 없음) / 다음: 로그인 대기
