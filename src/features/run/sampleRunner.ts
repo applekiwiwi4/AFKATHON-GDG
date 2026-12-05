@@ -3,11 +3,14 @@
 import { matchScore, normalizeSkills } from '../../data/score';
 import type { AgentRunResult, AgentStep, Job, Profile } from '../../data/types';
 
+/** 실행 결과. `notice`는 대체 경로로 실행했을 때 사용자에게 보여 줄 안내 문구 */
+export type RunResult = AgentRunResult & { notice?: string };
+
 export type RunAgent = (
   profile: Profile,
   knownJobIds: string[],
   onProgress?: (steps: AgentStep[]) => void,
-) => Promise<AgentRunResult>;
+) => Promise<RunResult>;
 
 export const STEP_DEFS: { key: AgentStep['key']; label: string }[] = [
   { key: 'parse', label: '조건 해석' },

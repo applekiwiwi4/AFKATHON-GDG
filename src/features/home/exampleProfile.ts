@@ -32,6 +32,12 @@ function findSampleProfile(): Profile | undefined {
   return undefined;
 }
 
+/** 저장된 프로필이 예시 프로필 그대로인지(예시 체험 경로는 서버를 기다리지 않는다) */
+export function isExampleProfile(profile: Profile): boolean {
+  const ex = exampleProfile();
+  return profile.role === ex.role && profile.conditions === ex.conditions && profile.resumeText === ex.resumeText;
+}
+
 export function exampleProfile(): Profile {
   const found = findSampleProfile();
   if (found) {

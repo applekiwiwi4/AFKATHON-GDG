@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { getProfile, listJobs, setLastRun, upsertJobs } from '../../data/store';
 import type { AgentRunResult, AgentStep } from '../../data/types';
 import { AutoRunControl } from './AutoRunControl';
-import { initialSteps, sampleRunAgent, type RunAgent } from './sampleRunner';
+import { isExampleProfile } from '../home/exampleProfile';
+import { initialSteps, type RunAgent } from './sampleRunner';
+import { createDefaultRunner } from './serverRunner';
 import './run.css';
 
 export interface AgentRunPanelProps {
-  /** 에이전트 실행기. 기본은 서버 없이 도는 예시 실행기 */
+  /** 에이전트 실행기. 기본: 예시 프로필은 스냅샷으로 바로, 내 프로필은 서버(`/api/agent/run`)로 실행하고 실패하면 스냅샷으로 대체 */
   runAgent?: RunAgent;
   /** 화면에 들어오면 바로 한 번 실행(재방문 자동 실행용) */
   autoStart?: boolean;
@@ -23,6 +25,8 @@ const STATUS_TEXT: Record<AgentStep['status'], string> = {
   failed: '실패',
 };
 
+const defaultRunAgent = createDefaultRunner({ isExample: isExampleProfile });
+
 /** 실행 결과를 저장소에 반영하고 새로 추가된 공고 수를 돌려준다. 보드는 store 구독으로 갱신된다. */
 export function applyRunResult(result: AgentRunResult, now: number = Date.now()): number {
   const added = upsertJobs(result.jobs);
@@ -30,12 +34,13 @@ export function applyRunResult(result: AgentRunResult, now: number = Date.now())
   return added;
 }
 
-export default function AgentRunPanel({ runAgent = sampleRunAgent, autoStart = false, onFinished }: AgentRunPanelProps) {
+export default function AgentRunPanel({ runAgent = defaultRunAgent, autoStart = false, onFinished }: AgentRunPanelProps) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [steps, setSteps] = useState<AgentStep[]>(initialSteps);
   const [added, setAdded] = useState(0);
   const [source, setSource] = useState<AgentRunResult['source']>('sample');
   const [message, setMessage] = useState('');
+  const [notice, setNotice] = useState('');
   const busy = useRef(false);
   const alive = useRef(true);
 
@@ -50,6 +55,7 @@ export default function AgentRunPanel({ runAgent = sampleRunAgent, autoStart = f
     busy.current = true;
     setPhase('running');
     setMessage('');
+    setNotice('');
     setSteps(initialSteps());
     try {
       const result = await runAgent(
@@ -62,6 +68,7 @@ export default function AgentRunPanel({ runAgent = sampleRunAgent, autoStart = f
         if (result.steps.length > 0) setSteps(result.steps);
         setAdded(count);
         setSource(result.source);
+        setNotice(result.notice ?? '');
         setPhase('done');
       }
       onFinished?.(count, result);
@@ -123,9 +130,10 @@ export default function AgentRunPanel({ runAgent = sampleRunAgent, autoStart = f
             {added > 0
               ? ' · 아래 첫 번째 공고의 준비 계획 보기를 눌러 보세요.'
               : ' · 이미 본 공고는 다시 추천하지 않습니다.'}
-            {source === 'sample' && <span className="jm-run__source"> 예시 공고 스냅샷으로 실행했습니다.</span>}
+            {source === 'sample' && !notice && <span className="jm-run__source"> 예시 공고 스냅샷으로 실행했습니다.</span>}
           </p>
         )}
+        {phase === 'done' && notice && <p className="jm-run__notice">{notice}</p>}
         {phase === 'failed' && message && (
           <p className="jm-run__error">
             {message} <a href="#/">첫 화면으로</a>
