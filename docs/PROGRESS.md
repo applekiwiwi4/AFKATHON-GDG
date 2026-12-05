@@ -30,6 +30,7 @@
 ## Decisions (AFK 중 Claude가 내린 결정)
 - 14:24 [YHS/reviewer] 제품을 JobMate(취업 준비 에이전트)로 확정(YHS 지시). 참고 저장소(applekiwiwi4/ai-agent-portfolio)의 판정 규칙만 참고해 TypeScript로 새로 작성하고, Streamlit·벡터DB·LangGraph는 쓰지 않는다. PRD의 MVP가 CLAUDE.md §4-12의 예전 MVP 문구를 대체한다
 - 14:24 [YHS/reviewer] 파트 분담은 연습 때 분담을 기준으로 TEAM.md에 적었다. 팀원 확인 전이므로 맞지 않으면 각자 행을 고친다
+- 14:27 applekiwiwi4: store에 계약 외 `resetAll()`(예시 재시작)과 `setStorage()`(테스트 주입)만 추가. 근거: 계약 변경 없이 추가만 허용
 - 14:00 castle923: 주제 미확정 상태에서 앱 스캐폴딩 보류. 근거: D 점수가 곱셈이라 주제 불일치 코드는 손해
 
 ## Log
@@ -42,3 +43,4 @@
 - 14:01 ⏸ castle923: /judge 생략 — 앱·PRD 없어 채점 대상 없음(A=0 자명) / 다음: /kickoff 대기
 - 14:02 ✅ castle923: 행사 30분 지연 반영 — config.json·schedule.json·문서 시각 +30분(AFK 14:30/15:30/16:30, 마감 18:00), lib.mjs 마감 표시 하드코딩 제거, Codex 테스트 시간표 고정(3/3 pass) / 다음: /kickoff 대기
 - 14:10 ✅ applekiwiwi4: 규칙·루브릭 확인, TEAM 담당표 행 추가, 배포 차단 HUMAN QUEUE 등록, 환경 점검(node/npm/gh OK; gcloud·firebase·vercel 없음; repo PRIVATE) / 다음: 아이디어 확정 → /kickoff
+- 14:27 ✅ applekiwiwi4(P2): src/data/types.ts 공용 계약 + store.ts(localStorage jobmate:v1, 손상 JSON·잘못된 필드·예외 storage 방어), vitest 7/7 / 다음: score.ts
