@@ -29,6 +29,11 @@
   - ↩ castle923(P4, 14:35): PRD대로 ③ 경로 설정 파일 준비 완료(`firebase.json` /api/**→Cloud Run `jobmate-api` asia-northeast3, `Dockerfile`, `npm run deploy:web|deploy:api`). 사람 조치(10분): Firebase 콘솔에서 프로젝트 생성·Blaze 연결 → `npx -y firebase-tools login` → `npx -y firebase-tools use --add <프로젝트ID>` → (서버용) gcloud 설치 후 `gcloud auth login`·`gcloud config set project <ID>`. 이후 에이전트가 `npm run deploy:web`. gcloud가 어려우면 정적 호스팅만 먼저 올리고 서버 없이 스냅샷 경로로 데모(A 3단계는 서버 없이 완주하도록 설계됨)
   - ↩ applekiwiwi4(14:38): `npx firebase-tools login:list` → "No authorized accounts", `.firebaserc` 없음 확인. 로그인·`use --add`만 해 주면 정적 호스팅은 에이전트가 바로 배포 가능(서버 없이도 3단계 완주 구조)
 
+- [ ] [긴급] 당일 인터뷰·측정 3명 이상 → README B1·C1·C3 상한 해제 (castle923, 14:52)
+  - 문제: RUBRIC상 실제 숫자(누구·몇 명·어떻게) 없으면 B1 6점, C1·C3 5점 상한. 사람만 할 수 있음
+  - 제안 해결책: 자유시간에 다른 참가자 3명에게 `docs/MEASURE.md` 인터뷰(2분) + before/after 측정(5분) 후 표 채우고 커밋. 15–20분
+  - 대안: 못 하면 README에 "추정"으로 남김(상한 유지)
+
 ## Decisions (AFK 중 Claude가 내린 결정)
 - 14:47 jds: Cloud Run 컨테이너가 server만 복사하므로 Node 내장 HTTP와 서버 자체 규칙 계획을 사용. 마감 역산은 KST이며 초안의 개인 경험은 [보완 필요]로 남김.
 - 14:44 applekiwiwi4: 예시 공고는 원문에서 '마감된 공고' 배너가 없는 실제 공고만(경력직 위주라도 가상 회사 금지 A4 우선). 마감일 명시 없으면 비움
@@ -80,3 +85,5 @@
 - 14:49 ✅ castle923(P4): 배포 설정 검증(build→dist/, test 57/57), Cloud Run 없이도 올릴 수 있게 firebase.static.json·deploy:web:static 추가, README 실행법 보정. 실제 배포는 로그인 대기(HUMAN QUEUE) / 다음: Session 3 README 근거
 - 14:50 ✅ applekiwiwi4: ①기술 요건 없는 공고 '적합도 판단 불가'·맨 뒤 정렬 ②YHS 코멘트 skillsFromResume 다음 줄 오독 수정 ③PR #2 중복이라 닫음. 테스트 55/55, build OK, **main 통합 E2E: 예시 프로필로 체험하기→에이전트 실행(4건)→준비 계획 보기 3.46초 완주, 콘솔 에러 0** / 다음: 배포 대기(HUMAN QUEUE)
 - 14:47 ✅ [YHS/builder4] main 1d07ebe 로봇 리허설 3회 연속 통과(각 3.7–3.8초, 콘솔 에러 0, placeholder 없는 입력 칸 0, 375px 가로 스크롤 0). 스크린샷을 눈으로 확인해 TEAM.md에 3건 남김: ①3단계 첫 공고가 신입 프로필에 경력 7-14년 공고(sample 두 벌이 합쳐져 11건) ②`적합도 0`+`필수 스킬 모두 충족` 문구 모순 ③보드 인터랙티브 요소 57/60. 세션 2 항목(통합본 재실행)은 서버 연결이 들어온 뒤 다시 돌리고 닫는다 / 다음: 새 커밋 확인 후 재실행
+
+- 14:53 ⏸ castle923(P4): README 근거 표 갱신(로컬 검증 항목·대체재·측정 방법), docs/MEASURE.md 인터뷰·측정 양식, HUMAN QUEUE 등록. 숫자는 사람 측정 대기 → [!] / 다음: 배포(로그인 대기)
