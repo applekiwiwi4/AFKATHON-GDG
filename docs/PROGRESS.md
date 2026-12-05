@@ -52,3 +52,4 @@
 - 14:36 ✅ castle923(P4): firebase.json(/api→Cloud Run jobmate-api)·Dockerfile·deploy 스크립트, HUMAN QUEUE 배포 항목에 사람 조치 구체화 / 다음: P1·P2 화면 오면 라우터 연결·3단계 확인
 - 14:40 ✅ castle923(P4): README를 제품 README 초안으로 교체(첫 3줄·3단계·근거 표·실행법), 하네스 문서는 docs/HARNESS.md로 이동 / 다음: 화면 라우터 연결
 - 14:45 ✅ applekiwiwi4(P2): BoardPage(우선순위 카드·적합도 바·D-day·부족 필수 스킬·`준비 계획 보기` button·지원 상태 버튼·추천에서 빠진 공고 접기) + store `subscribe()` 변경 이벤트. 지원 완료/제외/마감 제외는 rankJobs 테스트로 검증, `npm run build` OK / 다음: 보드 375px, P1 AgentRunPanel을 보드 topSlot에 연결(P4)
+- 14:37 ✅ castle923(P4): BoardPage(P2) 라우터 연결, topSlot에 P1 AgentRunPanel 자동 연결 준비. build·test 24/24 / 다음: P1 Home·Run·sample, P2 JobDetail 오면 3단계 확인
