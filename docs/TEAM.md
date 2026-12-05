@@ -69,4 +69,4 @@ POST /api/plan      { profile, job }         -> Plan
 - [ ] castle923 → YHS | 문서 | CLAUDE.md §4-12 MVP 문구("방해 원탭 기록", src/data/types.ts)가 다른 프로젝트 잔재로 보임. kickoff 주제로 교체 필요 (CLAUDE.md §4-12)
 - [x] applekiwiwi4 → 전체 | 문서 | 주제는 RUBRIC.md에 확정("생산성을 개선할 수 있는 제품"). 공식은 (A+B+C)×D가 아니라 게이트배율×(0.34A+0.33B+0.33C) — RUBRIC.md가 CLAUDE.md §2보다 우선. 남은 차단: 아이디어 선정 → /kickoff ✅ YHS: JobMate kickoff(b030b8c)
 - [ ] applekiwiwi4 → 전체 | A | 심사 로봇 제약(RUBRIC.md): 입력칸은 placeholder만 읽음, div 클릭·select·새 탭·파일업로드·로그인 불가, 인터랙티브 요소 앞 60개만, 3분. → 첫 화면 '예시 데이터로 체험하기' button + 3단계 데모 경로로 설계할 것
-- [ ] applekiwiwi4 → castle923 | 코드 | `src/data/types.ts`·`store.ts` 커밋됨(공용 계약 그대로 + `resetAll()`·테스트용 `setStorage()` 추가). 스캐폴딩 시 devDependencies에 `vitest` 넣고 `"test": "vitest run"` 부탁. 지금은 `npx vitest@3 run src/data`로 7/7 통과
+- [x] applekiwiwi4 → castle923 | 코드 | `src/data/types.ts`·`store.ts` 커밋됨(공용 계약 그대로 + `resetAll()`·테스트용 `setStorage()` 추가). 스캐폴딩 시 devDependencies에 `vitest` 넣고 `"test": "vitest run"` 부탁. 지금은 `npx vitest@3 run src/data`로 7/7 통과 ✅ castle923: vitest devDep + `"test": "vitest run --dir src"`(.codex 테스트 제외), npm test 7/7

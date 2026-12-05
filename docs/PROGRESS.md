@@ -46,3 +46,4 @@
 - 14:10 ✅ applekiwiwi4: 규칙·루브릭 확인, TEAM 담당표 행 추가, 배포 차단 HUMAN QUEUE 등록, 환경 점검(node/npm/gh OK; gcloud·firebase·vercel 없음; repo PRIVATE) / 다음: 아이디어 확정 → /kickoff
 - 14:27 ✅ applekiwiwi4(P2): src/data/types.ts 공용 계약 + store.ts(localStorage jobmate:v1, 손상 JSON·잘못된 필드·예외 storage 방어), vitest 7/7 / 다음: score.ts
 - 14:33 ✅ applekiwiwi4(P2): score.ts(별칭 사전 정규화, 보유 기술 섹션 우선 추출, 필수80+우대20, dDay/deadlineState/dDayLabel, rankJobs) vitest 24/24 / 다음: BoardPage
+- 14:30 ✅ castle923(P4): Vite+React+TS 스캐폴딩, 해시 라우터 4경로·빈 화면 스텁, build·test(7/7) 통과 / 다음: 각 파트 화면 라우터 연결·Firebase 배포 설정
