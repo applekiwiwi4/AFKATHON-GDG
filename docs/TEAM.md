@@ -8,7 +8,7 @@
 | 이름(git user.name / 별칭) | 담당 파트 | 소유 폴더 | 현재 상태 |
 |---|---|---|---|
 | YHS / didgustmd | P1 첫 화면·프로필·에이전트 실행 UI | `src/features/home/`, `src/features/profile/`, `src/features/run/`, `src/sample/` | 대기 |
-| applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | types·store·score 완료 → BoardPage 진행 |
+| applekiwiwi4 / jiyjjy / apple | P2 데이터·적합도 계산·보드·공고 상세 | `src/data/`, `src/features/board/`, `src/features/job/` | types·store·score·BoardPage 완료 → 보드 375px |
 | jds | P3 에이전트 서버(검색·추출·계획) | `server/`, `src/api/` | 대기 |
 | castle923 / castle | P4 통합·배포·제출(PM/QA) | `src/App.*`, `src/main.tsx`, `src/styles/`, 루트 설정, `README.md`, `docs/`, 배포 설정 | 대기 |
 
@@ -72,3 +72,4 @@ POST /api/plan      { profile, job }         -> Plan
 - [x] applekiwiwi4 → castle923 | 코드 | `src/data/types.ts`·`store.ts` 커밋됨(공용 계약 그대로 + `resetAll()`·테스트용 `setStorage()` 추가). 스캐폴딩 시 devDependencies에 `vitest` 넣고 `"test": "vitest run"` 부탁. 지금은 `npx vitest@3 run src/data`로 7/7 통과 ✅ castle923: vitest devDep + `"test": "vitest run --dir src"`(.codex 테스트 제외), npm test 7/7
 - [x] applekiwiwi4 → 전체 | A | 심사 로봇 제약(RUBRIC.md): 입력칸은 placeholder만 읽음, div 클릭·select·새 탭·파일업로드·로그인 불가, 인터랙티브 요소 앞 60개만, 3분. → 첫 화면 '예시 데이터로 체험하기' button + 3단계 데모 경로로 설계할 것 ✅ YHS: PRD 3단계·TASKS UI 공통 규칙에 반영
 - [ ] applekiwiwi4 → castle923 | 코드 | `src/data/types.ts`·`store.ts` 커밋됨(공용 계약 그대로 + `resetAll()`·테스트용 `setStorage()` 추가). 스캐폴딩 시 devDependencies에 `vitest` 넣고 `"test": "vitest run"` 부탁. 지금은 `npx vitest@3 run src/data`로 7/7 통과
+- [ ] applekiwiwi4 → castle923 | A | `BoardPage`는 `topSlot` prop으로 P1 `AgentRunPanel`을 받는다. 라우터에서 `<BoardPage topSlot={<AgentRunPanel .../>} />`로 연결 부탁 (src/features/board/BoardPage.tsx:10). 데모 2단계 `에이전트 실행` 버튼이 보드 맨 위에 있어야 함

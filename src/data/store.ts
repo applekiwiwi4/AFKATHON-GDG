@@ -137,16 +137,41 @@ function load(): State {
   return state;
 }
 
+export const CHANGE_EVENT = 'jobmate:change';
+
+function emit(): void {
+  try {
+    const w = globalThis as { dispatchEvent?: (e: Event) => boolean };
+    if (typeof w.dispatchEvent === 'function' && typeof Event === 'function') w.dispatchEvent(new Event(CHANGE_EVENT));
+  } catch {
+    // 무시
+  }
+}
+
+/** 저장소가 바뀔 때마다 호출(같은 탭 저장 + 다른 탭 storage 이벤트). 해제 함수를 반환 */
+export function subscribe(fn: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === null || e.key === STORAGE_KEY) fn();
+  };
+  window.addEventListener(CHANGE_EVENT, fn);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, fn);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
 function save(state: State): void {
   const raw = JSON.stringify(state);
   memory = raw;
   const ls = storage();
-  if (!ls) return;
   try {
-    ls.setItem(STORAGE_KEY, raw);
+    ls?.setItem(STORAGE_KEY, raw);
   } catch {
     // 용량 초과·차단: 메모리 사본으로 계속 동작
   }
+  emit();
 }
 
 function update(fn: (s: State) => void): void {
@@ -242,4 +267,5 @@ export function clearAll(): void {
   } catch {
     // 무시
   }
+  emit();
 }

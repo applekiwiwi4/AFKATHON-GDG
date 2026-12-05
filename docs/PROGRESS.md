@@ -29,6 +29,7 @@
   - ↩ castle923(P4, 14:35): PRD대로 ③ 경로 설정 파일 준비 완료(`firebase.json` /api/**→Cloud Run `jobmate-api` asia-northeast3, `Dockerfile`, `npm run deploy:web|deploy:api`). 사람 조치(10분): Firebase 콘솔에서 프로젝트 생성·Blaze 연결 → `npx -y firebase-tools login` → `npx -y firebase-tools use --add <프로젝트ID>` → (서버용) gcloud 설치 후 `gcloud auth login`·`gcloud config set project <ID>`. 이후 에이전트가 `npm run deploy:web`. gcloud가 어려우면 정적 호스팅만 먼저 올리고 서버 없이 스냅샷 경로로 데모(A 3단계는 서버 없이 완주하도록 설계됨)
 
 ## Decisions (AFK 중 Claude가 내린 결정)
+- 14:45 applekiwiwi4: P2를 두 세션으로 분담 — 이 세션=src/data/·src/features/board/, 세션 afkathon-gdg-35=src/features/job/. 공유 작업 트리라 `git add -A` 금지, 경로 지정 add. store.ts는 cb3da4c에 들어간 버전(clearAll)을 정본으로 하고 subscribe만 추가
 - 14:24 [YHS/reviewer] 제품을 JobMate(취업 준비 에이전트)로 확정(YHS 지시). 참고 저장소(applekiwiwi4/ai-agent-portfolio)의 판정 규칙만 참고해 TypeScript로 새로 작성하고, Streamlit·벡터DB·LangGraph는 쓰지 않는다. PRD의 MVP가 CLAUDE.md §4-12의 예전 MVP 문구를 대체한다
 - 14:24 [YHS/reviewer] 파트 분담은 연습 때 분담을 기준으로 TEAM.md에 적었다. 팀원 확인 전이므로 맞지 않으면 각자 행을 고친다
 - 14:33 applekiwiwi4: 필수만 있는 공고는 필수 충족률×100(PRD는 '필수 없으면 우대만'만 명시 → 대칭 적용). score.ts에 UI용 `deadlineState`·`dDayLabel` 추가
@@ -50,3 +51,4 @@
 - 14:30 ✅ castle923(P4): Vite+React+TS 스캐폴딩, 해시 라우터 4경로·빈 화면 스텁, build·test(7/7) 통과 / 다음: 각 파트 화면 라우터 연결·Firebase 배포 설정
 - 14:36 ✅ castle923(P4): firebase.json(/api→Cloud Run jobmate-api)·Dockerfile·deploy 스크립트, HUMAN QUEUE 배포 항목에 사람 조치 구체화 / 다음: P1·P2 화면 오면 라우터 연결·3단계 확인
 - 14:40 ✅ castle923(P4): README를 제품 README 초안으로 교체(첫 3줄·3단계·근거 표·실행법), 하네스 문서는 docs/HARNESS.md로 이동 / 다음: 화면 라우터 연결
+- 14:45 ✅ applekiwiwi4(P2): BoardPage(우선순위 카드·적합도 바·D-day·부족 필수 스킬·`준비 계획 보기` button·지원 상태 버튼·추천에서 빠진 공고 접기) + store `subscribe()` 변경 이벤트. 지원 완료/제외/마감 제외는 rankJobs 테스트로 검증, `npm run build` OK / 다음: 보드 375px, P1 AgentRunPanel을 보드 topSlot에 연결(P4)
