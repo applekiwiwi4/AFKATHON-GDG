@@ -39,6 +39,7 @@
 - 14:28 applekiwiwi4: 필수만 있는 공고는 필수 충족률×100(PRD는 '필수 없으면 우대만'만 명시 → 대칭 적용). score.ts에 UI용 `deadlineState`·`dDayLabel` 추가
 - 14:27 applekiwiwi4: store에 계약 외 `resetAll()`(예시 재시작)과 `setStorage()`(테스트 주입)만 추가. 근거: 계약 변경 없이 추가만 허용
 - 14:00 castle923: 주제 미확정 상태에서 앱 스캐폴딩 보류. 근거: D 점수가 곱셈이라 주제 불일치 코드는 손해
+- 14:50 [YHS/builder] 예시 공고는 applekiwiwi4가 원문 확인한 4건(`team/applekiwiwi4/sample-run`의 `src/sample/index.ts`)을 그대로 main에 넣었다. 근거: builder5 작업분이 아직 없어 데모 3단계가 막혀 있었고, 예시 실행기는 `src/sample/*.ts`의 Job·Profile 모양 export를 이름과 상관없이 읽으므로 builder5가 파일을 더하거나 바꿔도 충돌하지 않는다.
 
 ## Log
 <!-- HH:MM ✅ 무엇 / 다음 -->
@@ -67,4 +68,4 @@
 - 14:44 ✅ applekiwiwi4: 데모 차단 대응 — YHS 06def34 들어와 PR #1(대체본) 닫음. main E2E에서 src/sample 부재로 3단계 실패 확인 → 원문 확인한 실제 공고 4건만 PR #2로 제안(적용 시 3단계 3.45초 완주). favicon 404 P4 코멘트 / 다음: 14:55 PR #2 처리
 - 14:43 ✅ [YHS/builder2] ProfilePage(희망 직무·조건·이력·스킬 직접 추가, 입력 4칸 모두 placeholder, 스킬 미리보기 실시간, 빈 값 저장 시 오류 문구, `저장하고 보드로`). Edge 1280·375px 검증: 저장 → 보드 이동 → 새로고침 후 값 유지, 가로 넘침 0, 44px 미만 요소 0. 테스트 35/35, build OK. 스크린샷 docs/demo/p1-profile-375.png / 다음: PasteJob(세션 2)
 - 14:44 ✅ applekiwiwi4: /sync — 새 커밋 0(06def34 리뷰: HomePage 핵심 버튼 button·맨 앞, div onClick·select 없음 OK), 전체 테스트 48/48, 열린 PR #2(내 것) / 다음: 14:55 PR #2 처리
-
+- 14:52 ✅ [YHS/builder] HomePage(`예시 프로필로 체험하기` button이 첫 인터랙티브 요소, `내 프로필로 시작하기` 링크)와 AgentRunPanel(6단계 로그 대기·진행·완료·실패, 새로 찾은 공고 N건, `runAgent` 선택 prop, 예시 실행기 기본, AutoRunControl 장착). Chrome 로컬 빌드 검증: 예시 버튼 → #/board + localStorage 프로필, 에이전트 실행 2.9초에 6단계 완료·공고 4건·카드 4개, `준비 계획 보기`(인터랙티브 3번째) → 상세, 다시 실행하면 새 공고 0건, 콘솔 에러 0, 가로 넘침 없음. 테스트 48/48, build OK / 다음: 세션 2 서버(`/api/agent/run`) 연결
