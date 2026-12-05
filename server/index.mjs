@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { createRulePlan } from './plan.mjs';
+import { createPlan } from './plan.mjs';
 import { analyzePosting } from './analyze.mjs';
 import { createGemini } from './gemini.mjs';
 import { runAgent } from './agent.mjs';
@@ -60,7 +60,7 @@ export function createAppServer({ gemini = createGemini() } = {}) {
       return send(response, 200, await runAgent(profile, body.knownJobIds, gemini));
     }
     if (!validPlanRequest(body)) return send(response, 400, { error: 'Invalid job or profile' });
-    return send(response, 200, createRulePlan(body.profile, body.job));
+    return send(response, 200, await createPlan(body.profile, body.job, gemini));
   });
 }
 
