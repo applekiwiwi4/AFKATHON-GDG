@@ -20,7 +20,9 @@
 - [x] 공개 데모 3단계 영상 녹화·재생 검증 (`docs/demo/demo.webm`, 1280×720, 한국어 자막·커서)
 - [ ] 소개 영상 외부 공개 링크
 - [x] 로컬 Git 이력의 `.env` 계열은 `.env.example`만 확인. Google/Gemini 키 패턴과 일치한 커밋 없음(값 출력 없이 검색).
-- [ ] 최종 커밋·push
+- [x] 최종 통합본 검증 (16:35, main fe6a23c): `npm run build`, `npm test` 100/100, `node --test server/*.test.mjs` 11/11, 로컬 미리보기 3단계 완주·콘솔 0, 보드 요소 46개·첫 `준비 계획 보기` 7번째·placeholder 누락 0·가로 넘침 0. 키 패턴 커밋 0
+- [ ] 최종 통합본 재배포 (firebase 로그인된 PC에서 `npm run deploy:web:static`, TEAM.md 요청) → 배포본 재확인
+- [x] 최종 커밋·push
 - [ ] 제출 폼 입력 (사람)
 
 ## 하네스 검증 근거

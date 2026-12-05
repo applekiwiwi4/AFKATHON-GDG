@@ -29,13 +29,36 @@
 | C3 1인당 임팩트 | 주 확인 횟수 × 1회 공고 수 × 1건당 절감 시간 (숫자는 MEASURE.md에서) | 측정 전 |
 | C4 신뢰성 | 공고 상세에 원문 근거 문장·출처 링크, 적합도 계산식 표시, 이력에 없는 경험은 초안에 `[보완 필요]`, 초안 직접 수정. 공고 요건 규칙 추출 일치율: 예시 공고 8건 필수 22/22·우대 23/25, 전체 45/47(96%) (`node scripts/eval-extract.mjs`, 정답 라벨은 에이전트가 원문에서 작성·사람 검수 전). 기술 요건 없는 공고는 '판단 불가', 저장 데이터 손상 시 복구. 상세: [docs/P2_EVIDENCE.md](docs/P2_EVIDENCE.md) | 배포본 확인 |
 
-## 실행
+## 실행 방법
+
+### 1. 웹에서 바로 쓰기 (설치 없음)
+1. https://test-1a91c.web.app 를 연다.
+2. **체험**: `예시 프로필로 체험하기` → `에이전트 실행` → 첫 카드의 `준비 계획 보기`.
+3. **내 데이터로 쓰기**: `내 프로필로 시작하기` → 희망 직무·조건·이력(보유 기술 줄 포함)을 입력하고 `저장하고 보드로` → `에이전트 실행`.
+4. **공고 직접 추가**: 보드의 `공고 직접 추가` → 공고 원문 붙여넣기 → `분석하기` → `보드에 저장`.
+5. 보드에서 지원 상태(`관심`·`지원 예정`·`지원 완료`·`제외`)를 누르면 지원 완료·제외 공고는 추천에서 빠진다. `적합도 순`/`마감 임박 순`으로 정렬을 바꿀 수 있다.
+6. 공고 상세에서 할 일을 체크하고 지원동기 초안을 고친다. `캘린더로 내보내기`는 남은 할 일과 마감일을 `.ics` 파일로 내려받는다(구글·애플 캘린더에서 가져오기).
+
+데이터는 이 브라우저의 localStorage에만 저장된다. 다른 기기와 공유되지 않는다.
+
+### 2. 로컬에서 실행 (Node 18 이상)
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm test           # 적합도·저장소 단위 테스트
-npm run build      # dist/
-npm run server     # API 서버(:8080). 서버가 없어도 3단계는 예시 스냅샷·규칙 기반으로 동작
+npm run dev        # http://localhost:5173 (/api는 :8080으로 프록시)
+npm run server     # 선택: API 서버 :8080. GEMINI_API_KEY 없으면 스냅샷·규칙 기반으로 응답
+npm test           # 프런트 단위 테스트 (vitest)
+node --test server/*.test.mjs   # 서버 테스트
+npm run build      # dist/ 생성
+```
+Gemini를 쓰려면 `.env.example`을 참고해 서버 환경변수 `GEMINI_API_KEY`를 넣는다(커밋 금지). 키가 없어도 3단계 데모는 그대로 동작한다.
+
+### 3. 배포
+```bash
+npx -y firebase-tools login                 # 최초 1회
+npm run deploy:web:static                   # 정적 배포 (현재 공개 데모 방식, 서버 없음)
+# 서버까지 올릴 때 (gcloud 로그인, Blaze 요금제, Cloud Run API 필요)
+npm run deploy:api                          # Cloud Run jobmate-api (asia-northeast3, 최대 2대)
+npm run deploy:web                          # /api/** → Cloud Run 연결 포함 배포
 ```
 
 ## 시스템 구성도
@@ -82,6 +105,5 @@ flowchart LR
 - 서버 경로: `firebase.json`이 `/api/**`를 Cloud Run `jobmate-api`로 넘기도록 설정돼 있다. 서버는 키가 있으면 Gemini(검색 그라운딩 포함)를 쓰고, 없거나 실패하면 서버 스냅샷·규칙으로 대체한다. 키 없는 경로만 로컬에서 확인했고 Gemini 실키 호출은 미검증이다
 - 데이터: 프로필·공고·지원 상태·계획은 모두 브라우저 localStorage에만 저장한다(계정·DB 없음)
 
-- 배포: Firebase Hosting(`dist/`) + `/api/**` → Cloud Run (`npm run deploy`). 서버 배포 전에는 `npm run deploy:web:static`(정적만)
 - 기획: [docs/PRD.md](docs/PRD.md)
 - 개발 방식(AFK 해커톤): 사람이 키보드를 못 쓰는 세션 동안 Claude Code·Codex 에이전트 4개가 작업 큐(TASKS)를 나눠 처리하고, 커밋·리뷰·충돌 해결까지 에이전트끼리 했다. 하네스: [docs/HARNESS.md](docs/HARNESS.md)
