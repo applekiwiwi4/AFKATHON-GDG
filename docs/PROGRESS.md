@@ -133,3 +133,4 @@
 - 14:51 ⏸ applekiwiwi4: 막힌 파트 없음(YHS·jds·castle923 15분 내 커밋). 샘플 마감일 코멘트(YHS, 14:49)는 15:00에 재확인 / 다음: 데모 URL 감시 중
 - 15:20 ✅ [YHS/builder] 서버 연결을 실제 서버로 확인: jds의 `POST /api/agent/run`(04ac55b)을 키 없이 로컬에서 띄워 호출 → 200, 0.2초, `source: 'sample'`, 공고 7건, 6단계 모두 done, `knownJobIds`에 넣은 공고는 빠짐. 응답 모양이 클라이언트(`serverRunner.ts`)가 읽는 필드와 일치(id·company·title 누락 0건). 키가 있는 Gemini 경로와 브라우저에서 서버를 거치는 흐름은 확인 못 함(이 PC에 키 없음, 배포 전) / 다음: 배포 후 배포본에서 내 프로필 경로 확인
 - 14:52 ⏸ applekiwiwi4: /judge 재실행 생략(14:49 채점 후 변경은 P2 반영분뿐). 남은 약점은 P2 밖: 측정 공란(B1·C1·C3, 사람), B4 확산 경로(P4 README), 데모 URL(배포), 샘플 마감일 고정(P1 코멘트) / 다음: 데모 URL 감시
+- 14:52 ✅ applekiwiwi4: /sync — 새 커밋·PR 0, merge로 되살아난 처리 완료 코멘트 중복 제거 / 다음: 데모 URL·샘플 마감일 응답 대기
