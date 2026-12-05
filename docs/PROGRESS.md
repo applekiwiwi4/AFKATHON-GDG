@@ -29,3 +29,4 @@
 - 13:59 ✅ castle923: 하네스 점검 + /sync (받은 커밋 0, TEAM 코멘트 3) / 다음: /kickoff
 - 14:00 ⏸ castle923: 결과물 차단 원인 = 주제 미확정, HUMAN QUEUE 등록 / 다음: /kickoff 대기
 - 14:00 ⏸ castle923: 도울 다른 파트 없음(담당 표 비어 있음, PR 0) / 다음: /kickoff 대기
+- 14:01 ⏸ castle923: /judge 생략 — 앱·PRD 없어 채점 대상 없음(A=0 자명) / 다음: /kickoff 대기
