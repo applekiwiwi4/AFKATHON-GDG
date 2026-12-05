@@ -4,6 +4,7 @@
 - P3 완료: 공고 검색·분석·준비 계획과 실패 시 대체 경로를 main에 반영. 정적 빌드에서 가입·API 키 없이 3단계와 근거 확인·초안 수정 저장을 검증.
 - P3 막힘: 행사 Gemini 키가 설정되지 않아 실호출은 미검증. 심사용 공개 URL은 P4의 사이트 생성과 배포 대기.
 - P3 다음: 배포 URL이 생기면 브라우저 재검증. 당일 참가자 3명의 비교 시간을 `docs/MEASURE.md`에 기록하면 C1·C3 계산 반영.
+- applekiwiwi4/P2 (15:11): P2 TASKS 전부 완료, main 통합 E2E 3단계 3.48초·콘솔 0. 남은 결과물 = 데모 URL뿐 → HUMAN QUEUE 'Firebase 사이트 생성 1회'(YHS PC, 2분)
 - 완료: (applekiwiwi4/P2) data·score·보드·상세(규칙 계획·/api/plan 대체·초안 수정)·375px 전부 완료, 테스트 31/31
 - 막힘:
 - 다음 세션:
@@ -28,7 +29,7 @@
   - 제안 해결책: 사람이 `/kickoff <공식 주제 + 아이디어>` 실행 → `/afk`. 예상 5–10분
   - 대안: 없음(주제는 사람 결정 사항)
 
-- [ ] [긴급] 배포 경로 없음 → README `데모 URL` 생성 불가 (applekiwiwi4, 14:10)
+- [x] [긴급] 배포 경로 없음 → README `데모 URL` 생성 불가 (applekiwiwi4, 14:10) → 아래 'Firebase 사이트 생성 1회'(YHS, 15:05)로 통합
   - 문제: 저장소가 PRIVATE이라 GitHub Pages(무료) 불가. 이 PC에 gcloud·firebase·vercel CLI 없음/미로그인. 데모 URL 없으면 A2=0, 결과물 미완성
   - 시도한 것: gh 로그인 확인(applekiwiwi4 OK), node 26·npm 11 OK, `.env` 없음
   - 제안 해결책(택1, 5분): ① `gh repo edit --visibility public --accept-visibility-change-consequences` → 에이전트가 GitHub Actions로 Pages 자동 배포 ② `npx vercel login` 1회 → 에이전트가 `npx vercel --prod` ③ gcloud 설치·`gcloud auth login` → Cloud Run/Firebase Hosting
