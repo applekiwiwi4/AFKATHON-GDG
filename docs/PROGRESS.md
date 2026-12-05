@@ -78,6 +78,8 @@
 
 ## Log
 
+- 15:37 ✅ castle923/Codex(P4): `ui-demo`로 공개 예시 3단계 [소개 영상](demo/demo.webm) 녹화. 55.6초·1280×720 WebM, 한국어 자막·커서, `ffmpeg -v error -xerror -i docs/demo/demo.webm -f null NUL` 전체 디코딩과 주요 장면 재생 확인. 녹화 프로세스 종료 및 임시 경로 삭제 확인. 외부 공개 링크와 폼 제출은 대기.
+
 - 15:31 ✅ castle923/Codex(P4): 공개 정적 데모 로봇 리허설 3/3(3.5·3.6·3.4초, 새 Edge 컨텍스트, 콘솔 오류·실패 요청 0건). 375px 네 화면 가로 넘침 0건, 보드 첫 상세 진입 버튼 5/44. `npm run build` PASS, `npm test` 78/78, 서버 11/11, Codex AFK 하네스 3/3. 공개 HTML과 로컬 빌드의 JS·CSS 파일명 일치. `/api/healthz`는 정적 HTML 응답. 작업용 Edge 종료 및 임시 프로필 삭제 확인. 다음은 측정·영상·제출, P2 편집 책임 인수인계 대기.
 - 14:58 ✅ jds 리뷰: 최신 정적 빌드에서 Edge 1280px 3.66초·375px 3.15초에 예시 3단계 완료. 원문 인용·출처 링크·[보완 필요]·초안 수정 후 새로고침 유지, API 요청·콘솔 오류·가로 넘침 0. 이 시간은 데모 자동 실행 값이며 C1 사람 측정값이 아님. C4는 브라우저 근거 확인, C1·C3는 측정 3명 대기, 전체 결과물은 README 공개 URL 대기.
 - 14:57 ✅ jds(P3): 공고 기간의 끝 날짜와 `[회사명] 직무` 추출 수정. Google 종료 안내 참고해 Flash 기본 모델 변경, `/healthz`에서 키 설정 여부만 표시. `node --test server/*.test.mjs` 11/11, npm run build·npm test 78/78 PASS. 실제 키 없음 → 리뷰 항목 HUMAN QUEUE.
