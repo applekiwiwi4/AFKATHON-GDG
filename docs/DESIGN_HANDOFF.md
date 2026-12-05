@@ -28,7 +28,7 @@
 
 ## 3. 참고 디자인: 사용자의 이전 JobMate(Streamlit)
 
-- 원본: GitHub `applekiwiwi4/ai-agent-portfolio` 저장소의 `jobmate/app.py` (Python·Streamlit, 이 저장소와 스택이 달라 코드는 옮기지 않음)
+- 원본: GitHub `applekiwiwi4/ai-agent-portfolio` 저장소의 `jobmate/app.py`. 참고용 사본은 `docs/design/jobmate_streamlit_app.py` (Python·Streamlit이라 빌드에 포함되지 않음, 화면 구조만 참고)
 - 아래는 사용자가 준 화면 명세다. 이 앱(React)에 맞는 부분만 참고한다. 대시보드 지표, D-day 표기, 적합도 진행 막대, 이번 주 추천 순서, 부족 스킬 배지가 지금 보드와 겹친다.
 
 ### 사이드바
