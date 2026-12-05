@@ -26,7 +26,7 @@ export function summarize(ranked: Job[], skills: string[], today: Date = new Dat
       job: first,
       score: m.score,
       metRequired: m.matchedRequired.length,
-      totalRequired: first.requiredSkills.length,
+      totalRequired: m.matchedRequired.length + m.missingRequired.length,
     },
     count: ranked.length,
     soon,

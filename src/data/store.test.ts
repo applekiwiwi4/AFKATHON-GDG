@@ -115,3 +115,10 @@ describe('store', () => {
     expect(() => store.setLastRun(5)).not.toThrow();
   });
 });
+
+describe('requiredAnyOf persistence', () => {
+  it('keeps "또는" groups and drops empty ones', () => {
+    store.upsertJobs([job('a', { requiredAnyOf: [['Vue', 'React'], []] })]);
+    expect(store.getJob('a')?.requiredAnyOf).toEqual([['Vue', 'React']]);
+  });
+});

@@ -117,3 +117,25 @@ describe('jobs without skill requirements', () => {
   });
 });
 
+
+describe('requiredAnyOf ("A 또는 B")', () => {
+  const base = job('x', ['TypeScript']);
+  const anyJob = { ...base, requiredAnyOf: [['Vue', 'React']] };
+  it('one of the group held → that requirement is met', () => {
+    const m = matchScore(['React', 'TypeScript'], anyJob);
+    expect(m.missingRequired).toEqual([]);
+    expect(m.matchedRequired).toEqual(['TypeScript', 'React']);
+    expect(m.score).toBe(100);
+  });
+  it('none held → one missing requirement labelled with 또는', () => {
+    const m = matchScore(['TypeScript'], anyJob);
+    expect(m.missingRequired).toEqual(['Vue 또는 React']);
+    expect(m.score).toBe(50);
+  });
+  it('jobs without the field score as before', () => {
+    expect(matchScore(['TypeScript'], base)).toEqual(matchScore(['TypeScript'], { ...base, requiredAnyOf: undefined }));
+  });
+  it('anyOf alone counts as a skill requirement', () => {
+    expect(hasSkillRequirements({ ...job('y', []), requiredAnyOf: [['Vue', 'React']] })).toBe(true);
+  });
+});

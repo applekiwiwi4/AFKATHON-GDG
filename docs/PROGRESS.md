@@ -211,3 +211,4 @@
 - 16:16 ✅ applekiwiwi4: 사용자 지시로 P2 남은 업무 3개 [P4]로 인계, 디자인 자료 docs/DESIGN_HANDOFF.md 작성, 녹화 안 함 / 다음: 없음(P4 진행)
 - 16:19 ✅ applekiwiwi4: 사용자 디자인 원본(app.py, Streamlit) 참고용 사본 docs/design/jobmate_streamlit_app.py 추가 / 다음: 없음
 - 16:21 ✅ applekiwiwi4: 심사관 3명 셀프 채점 평균 146/270(루브릭 약 5.2/10), docs/JUDGE_REPORT.md / 다음: 사람 측정 대기
+- 16:22 ✅ castle923(P4, P2 인계 1/3): "또는" 요건 — Job.requiredAnyOf 선택 필드, matchScore 묶음 1건=필수 1건(미충족 시 'Vue 또는 React'), store 보존, 예시 공고 티피씨(wanted-322989) 원문 'Vue 또는 React'대로 수정. test 87/87·build / 다음: 보드 정렬 전환

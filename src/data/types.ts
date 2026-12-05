@@ -12,6 +12,8 @@ export interface Job {
   /** 'YYYY-MM-DD', 못 찾으면 비움("확인 필요"로 표시) */
   deadline?: string;
   requiredSkills: string[];
+  /** 선택: "Vue 또는 React"처럼 묶음 중 하나만 있으면 충족되는 필수 요건. 묶음 하나 = 필수 1건 */
+  requiredAnyOf?: string[][];
   preferredSkills: string[];
   /** 공고 출처 */
   sourceUrl?: string;

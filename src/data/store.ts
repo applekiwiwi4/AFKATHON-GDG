@@ -62,6 +62,7 @@ function cleanJob(v: unknown): Job | undefined {
     experience: optStr(v.experience),
     deadline: deadline && /^\d{4}-\d{2}-\d{2}$/.test(deadline) ? deadline : undefined,
     requiredSkills: strArr(v.requiredSkills),
+    requiredAnyOf: Array.isArray(v.requiredAnyOf) ? v.requiredAnyOf.map(strArr).filter((g) => g.length > 0) : undefined,
     preferredSkills: strArr(v.preferredSkills),
     sourceUrl: optStr(v.sourceUrl),
     evidence,

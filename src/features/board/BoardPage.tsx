@@ -151,7 +151,7 @@ function JobCard({
               <span className="jm-score__bar" style={{ width: `${m.score}%` }} />
               <span className="jm-score__num">적합도 {m.score}</span>
             </span>
-            {job.requiredSkills.length === 0 ? (
+            {m.matchedRequired.length + m.missingRequired.length === 0 ? (
               <span className="jm-muted" style={{ margin: 0 }}>필수 스킬 정보 없음 · 우대 기준</span>
             ) : (
               <span className={m.missingRequired.length ? 'jm-warn' : 'jm-ok'}>

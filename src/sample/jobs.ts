@@ -284,9 +284,13 @@ export const sampleJobs: Job[] = [
     "employmentType": "정규직",
     "experience": "1~4년",
     "requiredSkills": [
-      "Vue",
-      "React",
       "TypeScript"
+    ],
+    "requiredAnyOf": [
+      [
+        "Vue",
+        "React"
+      ]
     ],
     "preferredSkills": [
       "Vue",

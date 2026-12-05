@@ -128,6 +128,13 @@ function split(want: string[], have: Set<string>) {
 export function matchScore(skills: string[], job: Job): Match {
   const have = new Set(normalizeSkills(skills).map(key));
   const r = split(job.requiredSkills ?? [], have);
+  for (const group of job.requiredAnyOf ?? []) {
+    const names = normalizeSkills(group);
+    if (!names.length) continue;
+    const held = names.find((n) => have.has(key(n)));
+    if (held) r.matched.push(held);
+    else r.missing.push(names.join(' 또는 '));
+  }
   const p = split(job.preferredSkills ?? [], have);
   const rTotal = r.matched.length + r.missing.length;
   const pTotal = p.matched.length + p.missing.length;
@@ -146,7 +153,7 @@ export function matchScore(skills: string[], job: Job): Match {
 
 /** 공고에 대조할 기술 요건(필수·우대)이 하나라도 있는가. 없으면 적합도는 '판단 불가' */
 export function hasSkillRequirements(job: Job): boolean {
-  return normalizeSkills(job.requiredSkills ?? []).length + normalizeSkills(job.preferredSkills ?? []).length > 0;
+  return normalizeSkills([...(job.requiredSkills ?? []), ...(job.requiredAnyOf ?? []).flat(), ...(job.preferredSkills ?? [])]).length > 0;
 }
 
 /** 마감까지 남은 일수(오늘=0, 지남=음수). 마감일 없거나 형식 오류면 undefined */
