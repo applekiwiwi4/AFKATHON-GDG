@@ -49,6 +49,32 @@ export function countNewJobs(knownJobIds: Iterable<string>, jobs: Pick<Job, 'id'
   return newJobIds(knownJobIds, jobs).length;
 }
 
+export interface AutoRunDeps extends AutoRunInput {
+  /** 지금 보드에 있는 공고 id (실행 전후에 한 번씩 읽는다) */
+  listJobIds: () => string[];
+  /** 에이전트 실행. 결과 저장(upsertJobs·setLastRun)은 실행하는 쪽이 한다 */
+  run: () => Promise<unknown> | unknown;
+}
+
+export interface AutoRunOutcome {
+  ran: boolean;
+  /** 자동 실행으로 보드에 새로 들어온 공고 수 */
+  newCount: number;
+  failed?: boolean;
+}
+
+/** 조건이 맞으면 한 번 실행하고, 실행 전후 보드를 비교해 새 공고 수를 돌려준다. 실행이 실패해도 던지지 않는다 */
+export async function autoRunIfDue(deps: AutoRunDeps): Promise<AutoRunOutcome> {
+  if (!shouldAutoRun(deps)) return { ran: false, newCount: 0 };
+  const before = deps.listJobIds();
+  try {
+    await deps.run();
+  } catch {
+    return { ran: true, newCount: countNewJobs(before, deps.listJobIds().map((id) => ({ id }))), failed: true };
+  }
+  return { ran: true, newCount: countNewJobs(before, deps.listJobIds().map((id) => ({ id }))) };
+}
+
 /** "3시간 전" 같은 마지막 실행 표시 */
 export function lastRunLabel(lastRun: number | undefined, now: number): string {
   if (typeof lastRun !== 'number' || !Number.isFinite(lastRun)) return '아직 실행한 적 없음';

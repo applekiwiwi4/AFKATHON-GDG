@@ -1,0 +1,6 @@
+.jm-autorun { margin: 8px 0 16px; }
+.jm-autorun__badge { display: inline-block; margin: 0 0 8px; padding: 6px 12px; border-radius: 16px; background: #fff3cd; color: #6b4e00; font-size: .9rem; font-weight: 600; }
+.jm-autorun__badge.is-done { background: #e3f4e6; color: #1b5e20; }
+.jm-autorun__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.jm-autorun__text { flex: 1 1 200px; min-width: 0; color: #667; font-size: .9rem; }
+.jm-autorun__toggle { min-height: 44px; padding: 0 14px; border: 1px solid #d0d3dc; border-radius: 22px; background: #fff; font-size: .9rem; cursor: pointer; }

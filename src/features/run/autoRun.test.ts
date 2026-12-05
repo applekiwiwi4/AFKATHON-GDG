@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   AUTO_RUN_INTERVAL_MS,
+  autoRunIfDue,
   countNewJobs,
   getAutoRunEnabled,
   lastRunLabel,
@@ -80,5 +81,43 @@ describe('auto run setting', () => {
     expect(getAutoRunEnabled()).toBe(false);
     setAutoRunEnabled(true);
     expect(getAutoRunEnabled()).toBe(true);
+  });
+});
+
+describe('autoRunIfDue', () => {
+  it('runs once when due and reports how many jobs were added to the board', async () => {
+    const ids = ['a'];
+    let calls = 0;
+    const r = await autoRunIfDue({
+      ...base,
+      lastRun: now - 25 * HOUR,
+      listJobIds: () => [...ids],
+      run: async () => {
+        calls++;
+        ids.push('b', 'c');
+      },
+    });
+    expect(calls).toBe(1);
+    expect(r).toEqual({ ran: true, newCount: 2 });
+  });
+
+  it('does not call run when not due or turned off', async () => {
+    let calls = 0;
+    const deps = { listJobIds: () => [], run: () => void calls++ };
+    expect(await autoRunIfDue({ ...base, lastRun: now - HOUR, ...deps })).toEqual({ ran: false, newCount: 0 });
+    expect(await autoRunIfDue({ ...base, enabled: false, lastRun: now - 48 * HOUR, ...deps })).toEqual({ ran: false, newCount: 0 });
+    expect(calls).toBe(0);
+  });
+
+  it('reports failure without throwing when run rejects', async () => {
+    const r = await autoRunIfDue({
+      ...base,
+      lastRun: now - 25 * HOUR,
+      listJobIds: () => ['a'],
+      run: async () => {
+        throw new Error('network');
+      },
+    });
+    expect(r).toEqual({ ran: true, newCount: 0, failed: true });
   });
 });
