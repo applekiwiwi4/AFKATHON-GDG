@@ -2,7 +2,7 @@ import { getLastRun } from '../../data/store';
 import { dDay, dDayLabel, hasSkillRequirements, matchScore } from '../../data/score';
 import type { AppStatus, Job } from '../../data/types';
 import { useStoreValue } from './useStore';
-import { AgentOrb, Count, useAgentBusy } from './motion';
+import { AgentOrb, Count, useAgentStatus } from './motion';
 
 /** 추천 공고에서 부족한 필수 스킬을 공고 수가 많은 순으로 n개 (막대 그래프용) */
 export function topGaps(ranked: Job[], skills: string[], n = 4): { skill: string; jobs: number }[] {
@@ -33,8 +33,6 @@ const TRACK_DAYS = 30;
 
 /** 보드 대시보드: 에이전트 상태 오브, 지원 현황 도넛, 공고별 적합도 막대, 마감 타임라인, 부족 스킬 막대. 버튼·링크 없음(로봇 60개 한도 유지), 값은 모두 저장소에서 계산 */
 export function Dashboard({ jobs, ranked, skills, statusOf }: DashboardProps) {
-  const busy = useAgentBusy();
-  const lastRun = useStoreValue(getLastRun);
   const c = statusCounts(jobs, statusOf);
   const total = Math.max(1, jobs.length);
   const seg = [
@@ -50,26 +48,15 @@ export function Dashboard({ jobs, ranked, skills, statusOf }: DashboardProps) {
     acc += pct;
     return a;
   });
-  const bars = ranked.slice(0, 12).map((job, i) => ({ job, rank: i + 1, score: hasSkillRequirements(job) ? matchScore(skills, job).score : 0 }));
+  const bars = ranked.slice(0, 6).map((job, i) => ({ job, rank: i + 1, score: hasSkillRequirements(job) ? matchScore(skills, job).score : 0 }));
   const dots = ranked
     .map((job, i) => ({ job, rank: i + 1, d: dDay(job.deadline) }))
     .filter((x): x is { job: Job; rank: number; d: number } => x.d !== undefined && x.d >= 0);
   const gaps = topGaps(ranked, skills);
-  const lastText = lastRun
-    ? `마지막 실행 ${new Date(lastRun).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`
-    : '아직 실행 전';
+  if (jobs.length === 0) return null;
 
   return (
     <section className="jm-dash" aria-label="대시보드">
-      <div className={`jm-tile jm-tile--agent${busy ? ' is-busy' : ''}`}>
-        <AgentOrb busy={busy} />
-        <div>
-          <span className="jm-tile__label">에이전트</span>
-          <strong className="jm-tile__state">{busy ? '공고를 찾아 대조하는 중' : '대기 중'}</strong>
-          <span className="jm-tile__sub">{busy ? '끝나면 아래 목록이 바뀝니다' : lastText}</span>
-        </div>
-      </div>
-
       {jobs.length > 0 && (
       <div className="jm-tile jm-tile--donut">
         <span className="jm-donut">
@@ -97,15 +84,16 @@ export function Dashboard({ jobs, ranked, skills, statusOf }: DashboardProps) {
 
       {bars.length > 0 && (
         <div className="jm-tile jm-tile--bars">
-          <span className="jm-tile__label">공고별 적합도 <b><Count value={ranked.length} />건</b></span>
-          <div className="jm-bars" role="img" aria-label={`추천 공고 ${ranked.length}건의 적합도 막대`}>
+          <span className="jm-tile__label">공고별 적합도 <b>상위 {bars.length}건 / 전체 <Count value={ranked.length} />건</b></span>
+          <ul className="jm-gaps jm-gaps--fit">
             {bars.map((b) => (
-              <span key={b.job.id} className="jm-bars__col" title={`${b.rank}순위 ${b.job.company} · ${b.score}점`} style={{ ['--i' as string]: b.rank - 1 }}>
-                <span className="jm-bars__bar" style={{ height: `${Math.max(4, b.score)}%` }} />
-                <span className="jm-bars__no">{b.rank}</span>
-              </span>
+              <li key={b.job.id} style={{ ['--i' as string]: b.rank - 1 }}>
+                <span className="jm-gaps__name"><i>{b.rank}</i>{b.job.company}</span>
+                <span className="jm-gaps__bar"><span style={{ width: `${Math.max(2, b.score)}%` }} /></span>
+                <span className="jm-gaps__num">{b.score}점</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
@@ -122,12 +110,17 @@ export function Dashboard({ jobs, ranked, skills, statusOf }: DashboardProps) {
             ))}
           </div>
           <div className="jm-track__axis"><span>오늘</span><span>D-15</span><span>D-30 이후</span></div>
+          <ul className="jm-track__list">
+            {[...dots].sort((x, y) => x.d - y.d).slice(0, 4).map(({ job, rank, d }) => (
+              <li key={job.id} className={d <= 7 ? 'is-soon' : undefined}><b>{dDayLabel(job.deadline)}</b><i>{rank}</i>{job.company}</li>
+            ))}
+          </ul>
         </div>
       )}
 
       {gaps.length > 0 && (
         <div className="jm-tile jm-tile--gaps">
-          <span className="jm-tile__label">먼저 채울 필수 스킬</span>
+          <span className="jm-tile__label">먼저 갖출 필수 요건 (기술·자격)</span>
           <ul className="jm-gaps">
             {gaps.map((g, i) => (
               <li key={g.skill} style={{ ['--i' as string]: i }}>
@@ -139,6 +132,36 @@ export function Dashboard({ jobs, ranked, skills, statusOf }: DashboardProps) {
           </ul>
         </div>
       )}
+    </section>
+  );
+}
+
+/** 에이전트 상태 타일: 지금 하는 일을 큰 글씨와 오브로 보여 준다. 글은 role="status"라 화면 낭독기도 단계 변화를 읽는다. 버튼·링크 없음 */
+export function AgentTile() {
+  const agent = useAgentStatus();
+  const lastRun = useStoreValue(getLastRun);
+  const mode = agent.busy ? 'busy' : agent.result ? 'done' : 'idle';
+  const lastText = lastRun
+    ? `마지막 실행 ${new Date(lastRun).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`
+    : '아직 실행 전';
+  return (
+    <section className={`jm-tile jm-tile--agent is-${mode}`} aria-label="에이전트 상태">
+      <AgentOrb mode={mode} step={agent.no} size={128} />
+      <div role="status">
+        <span className="jm-tile__label">에이전트가 지금 하는 일</span>
+        <strong className="jm-tile__state">{mode === 'busy' ? agent.label || '공고를 찾아 대조하는 중' : mode === 'done' ? '분석 완료' : '대기 중'}</strong>
+        <span className="jm-tile__sub">
+          {mode === 'busy' ? agent.detail || '끝나면 아래 목록이 바뀝니다' : mode === 'done' ? `${agent.result} · ${lastText}` : lastText}
+        </span>
+        {mode === 'busy' && agent.total > 0 && (
+          <span className="jm-pips">
+            {Array.from({ length: agent.total }, (_, i) => (
+              <i key={i} className={i + 1 < agent.no ? 'is-done' : i + 1 === agent.no ? 'is-now' : undefined} />
+            ))}
+            <b>{agent.total}단계 중 {agent.no}단계</b>
+          </span>
+        )}
+      </div>
     </section>
   );
 }

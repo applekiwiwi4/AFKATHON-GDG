@@ -5,7 +5,7 @@ import type { AppStatus, Job, Profile } from '../../data/types';
 import { StatusButtons, STATUS_LABEL } from './StatusButtons';
 import { useStoreValue } from './useStore';
 import { summarize } from './summary';
-import { Dashboard } from './Dashboard';
+import { AgentTile, Dashboard } from './Dashboard';
 import { Count } from './motion';
 import './board.css';
 import './dashboard.css';
@@ -63,6 +63,7 @@ export function BoardPage({ topSlot, onOpenJob = openDefault }: BoardPageProps) 
       </header>
 
       {ranked.length > 0 && <BoardSummaryStrip ranked={ranked} skills={skills} />}
+      <AgentTile />
       <Dashboard jobs={jobs} ranked={ranked} skills={skills} statusOf={statusOf} />
 
       {ranked.length > 1 && (
