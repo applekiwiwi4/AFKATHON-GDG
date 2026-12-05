@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { getProfile, saveProfile } from '../../data/store';
+import PasteJob from './PasteJob';
 import { previewSkills, toForm, toProfile, validate, type ProfileForm } from './profileForm';
 import './profile.css';
 
@@ -123,6 +124,8 @@ export default function ProfilePage({ onSaved = goBoard }: ProfilePageProps) {
           </button>
         </div>
       </form>
+
+      <PasteJob />
     </main>
   );
 }

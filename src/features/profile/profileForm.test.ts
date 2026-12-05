@@ -42,7 +42,7 @@ describe('ProfilePage', () => {
     expect(html).toContain('저장하고 보드로');
     expect(html).toContain('프런트엔드 개발자');
     const fields = html.match(/<(input|textarea)\b[^>]*>/g) ?? [];
-    expect(fields.length).toBe(4);
+    expect(fields.length).toBe(5);
     expect(fields.every((f) => /placeholder="[^"]+"/.test(f))).toBe(true);
     expect(html).not.toContain('<select');
   });
