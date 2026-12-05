@@ -130,7 +130,7 @@ export default function PasteJob({ analyze = analyzeJob }: PasteJobProps) {
           <h3>추출 결과 확인</h3>
           <p className="pf__hint">
             {result.source === 'server'
-              ? 'AI가 원문에서 뽑은 값입니다.'
+              ? '분석 서버가 원문에서 뽑은 값입니다.'
               : '분석 서버에 연결하지 못해 규칙 기반으로 뽑았습니다.'}{' '}
             틀린 값은 아래 칸에서 고친 뒤 저장하세요.
           </p>

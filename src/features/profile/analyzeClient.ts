@@ -1,7 +1,7 @@
 // POST /api/analyze { text } -> { job }. 서버가 없거나 실패하면 규칙 기반 추출로 대체한다.
 import { normalizeSkills } from '../../data/score';
 import type { Job } from '../../data/types';
-import { pasteId, ruleExtract } from './ruleExtract';
+import { lastDateIn, pasteId, ruleExtract } from './ruleExtract';
 
 const TIMEOUT_MS = 20_000;
 
@@ -23,19 +23,32 @@ export function fromServer(data: unknown, text: string): Job | undefined {
   const requiredSkills = normalizeSkills(strArr(r.requiredSkills));
   const preferredSkills = normalizeSkills(strArr(r.preferredSkills));
   if (!str(r.title) && !requiredSkills.length && !preferredSkills.length) return undefined;
-  const deadline = str(r.deadline);
+  let deadline = /^\d{4}-\d{2}-\d{2}$/.test(str(r.deadline)) ? str(r.deadline) : '';
   const evidence = (Array.isArray(r.evidence) ? r.evidence : [])
     .filter((e): e is { field: 'required' | 'preferred' | 'deadline'; quote: string } =>
       typeof e === 'object' && e !== null && ['required', 'preferred', 'deadline'].includes((e as { field?: string }).field ?? '') && typeof (e as { quote?: unknown }).quote === 'string')
     .map((e) => ({ field: e.field, quote: e.quote }));
+  // 접수 기간("12.01 ~ 12.24")이면 마감은 끝 날짜다. 서버가 시작 날짜를 주면 근거 문장의 마지막 날짜로 바로잡는다
+  const quoted = evidence.filter((e) => e.field === 'deadline').map((e) => lastDateIn(e.quote)).find(Boolean);
+  if (deadline && quoted && quoted > deadline) deadline = quoted;
+  // 서버가 회사를 못 찾아 안내 문구를 넣은 경우 원문에서 다시 찾는다(못 찾으면 비워 사용자가 적게 한다)
+  let company = /확인\s*필요/.test(str(r.company)) ? '' : str(r.company);
+  let title = str(r.title);
+  if (!company) {
+    const guess = ruleExtract(text);
+    if (guess.company) {
+      company = guess.company;
+      if (guess.title && title.includes(company)) title = guess.title;
+    }
+  }
   return {
     id: pasteId(text),
-    company: str(r.company),
-    title: str(r.title),
+    company,
+    title,
     location: str(r.location) || undefined,
     employmentType: str(r.employmentType) || undefined,
     experience: str(r.experience) || undefined,
-    deadline: /^\d{4}-\d{2}-\d{2}$/.test(deadline) ? deadline : undefined,
+    deadline: deadline || undefined,
     requiredSkills,
     preferredSkills,
     sourceUrl: /^https?:\/\//.test(str(r.sourceUrl)) ? str(r.sourceUrl) : undefined,

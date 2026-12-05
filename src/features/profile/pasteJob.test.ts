@@ -68,6 +68,21 @@ describe('analyzeJob', () => {
   });
 });
 
+describe('fromServer corrections', () => {
+  it('uses the end date of a range and recovers a missing company from the text', () => {
+    const j = fromServer({ job: { company: '회사 확인 필요', title: '[테스트컴퍼니] 프런트엔드 개발자 신입 채용', deadline: '2026-12-01', requiredSkills: ['React'], preferredSkills: [], evidence: [{ field: 'deadline', quote: '접수 기간: 2026.12.01 ~ 2026.12.24 18:00' }] } }, posting);
+    expect(j?.deadline).toBe('2026-12-24');
+    expect(j?.company).toBe('테스트컴퍼니');
+    expect(j?.title).toBe('프런트엔드 개발자 신입 채용');
+  });
+
+  it('keeps a server company and a single-date deadline as they are', () => {
+    const j = fromServer({ job: { company: 'A사', title: '개발자', deadline: '2026-12-20', requiredSkills: ['React'], preferredSkills: [], evidence: [{ field: 'deadline', quote: '마감: 2026-12-20' }] } }, posting);
+    expect(j?.company).toBe('A사');
+    expect(j?.deadline).toBe('2026-12-20');
+  });
+});
+
 describe('PasteJob', () => {
   it('applies edits from the preview', () => {
     const j = applyDraft(ruleExtract(posting, today), { company: ' B사 ', title: '웹 개발자', deadline: '2026/12/24', required: '리액트, SQL', preferred: 'react, AWS' });
