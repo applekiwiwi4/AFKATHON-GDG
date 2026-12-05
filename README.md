@@ -19,7 +19,7 @@
 | 기준 | 근거 | 상태 |
 |---|---|---|
 | 주제 적합성 | 취업 준비(공고 탐색·요건 대조·준비 계획)의 수고를 줄이는 것이 제품의 핵심 목적 | — |
-| A 작동 | 공개 배포본 로봇 리허설 3/3(3.4–3.6초), 콘솔 오류·실패 요청 0건. 보드 요소 44개 중 첫 `준비 계획 보기`는 5번째(로봇 한도 60개), 375px 네 화면 가로 넘침 0. `npm test` 78/78 | 배포본 확인 |
+| A 작동 | 공개 배포본 로봇 리허설 3/3(3.4–3.6초), 콘솔 오류·실패 요청 0건. 보드 요소 44개 중 첫 `준비 계획 보기`는 5번째(로봇 한도 60개), 375px 네 화면 가로 넘침 0. `npm test` 98/98 (16:27) | 배포본 확인 |
 | B1 보편성 | 대상: 신입·주니어 취업 준비생. 모수: 2026년 5월 청년층(15–29세) 취업시험 준비자 **60만 명**, 이 중 일반기업체 준비 34.0% ≈ **20만 명** (국가데이터처 경제활동인구조사 청년층 부가조사, 2026-07-23 발표, [뉴시스](https://www.newsis.com/view/NISX20260723_0003720080)). 당일 인터뷰(공고 확인 빈도) → [docs/MEASURE.md](docs/MEASURE.md) | 모수 공식 통계, 인터뷰 측정 전 |
 | B2 진입 장벽 | 버튼 3번(`예시 프로필로 체험하기` → `에이전트 실행` → `준비 계획 보기`)으로 준비 계획 도달 | 배포본 확인 |
 | B3 환경 독립성 | 가입·설치·본인 API 키 없음. 저장은 브라우저 localStorage, 키는 서버 환경변수에만 | 배포본 확인 |
@@ -35,7 +35,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # 적합도·저장소 단위 테스트
 npm run build      # dist/
-npm run server     # API 서버(:8080, server/ 준비 후). 서버가 없어도 3단계는 예시 스냅샷·규칙 기반으로 동작
+npm run server     # API 서버(:8080). 서버가 없어도 3단계는 예시 스냅샷·규칙 기반으로 동작
 ```
 
 ## 시스템 구성도
@@ -82,8 +82,5 @@ flowchart LR
 - 서버 경로: `firebase.json`이 `/api/**`를 Cloud Run `jobmate-api`로 넘기도록 설정돼 있다. 서버는 키가 있으면 Gemini(검색 그라운딩 포함)를 쓰고, 없거나 실패하면 서버 스냅샷·규칙으로 대체한다. 키 없는 경로만 로컬에서 확인했고 Gemini 실키 호출은 미검증이다
 - 데이터: 프로필·공고·지원 상태·계획은 모두 브라우저 localStorage에만 저장한다(계정·DB 없음)
 
-## 구조
-- 프런트: React + Vite + TypeScript, 해시 라우터, 저장은 브라우저 localStorage. 배포 데모의 예시 경로는 출처 링크가 있는 실제 공고 스냅샷으로 동작
-- 서버: Node(Cloud Run) + Gemini Flash. 키는 서버 환경변수에만 둔다
 - 배포: Firebase Hosting(`dist/`) + `/api/**` → Cloud Run (`npm run deploy`). 서버 배포 전에는 `npm run deploy:web:static`(정적만)
-- 기획: [docs/PRD.md](docs/PRD.md), 팀 분담: [docs/TEAM.md](docs/TEAM.md), 해커톤 하네스: [docs/HARNESS.md](docs/HARNESS.md)
+- 기획: [docs/PRD.md](docs/PRD.md)
