@@ -28,6 +28,8 @@
 
 - [x] [P2] (A4 데모 품질) 요건 스킬이 0개인 공고는 적합도 '판단 불가'로 표시하고 순위는 맨 뒤, 상세 대조표에 '원문에 기술 요건 없음' 안내. 검증: 테스트 + 토스뱅크 예시 공고 화면
 
+- [ ] [P2] (배포 대행, P4 동의 전제) 이 PC `firebase-tools login` 완료 후: `hosting:sites:create jobmate-gdg-afk --project test-1a91c` → `firebase.static.json`에 site 지정 → build → `deploy --only hosting --config firebase.static.json` → 배포본 3단계 E2E → README `데모 URL` 기입. 로그인 전이거나 YHS PC가 먼저 배포하면 E2E만. 검증: 배포 URL에서 3단계 완주·콘솔 0
+
 ## Session 2 (15:30–16:10): 실제 에이전트 + 배포
 - [x] [P3] `POST /api/analyze`: 공고 원문 → `Job` 구조화 추출(Gemini 구조화 출력, 스킬·마감일의 근거 문장 포함), 실패 시 규칙 기반 추출. 검증: 예시 공고 원문으로 200과 필수 스킬 1개 이상
 - [x] [P3] `POST /api/agent/run`: 조건 해석 → Google 검색 그라운딩으로 공고 5–8건 → `knownJobIds` 제외 → 요건 추출 → 단계별 결과 반환. 전체 40초 타임아웃, 실패·키 없음이면 스냅샷으로 대체하고 `source` 표시. 검증: 키 없이 200과 스냅샷 공고, 키가 있으면 `sourceUrl`이 있는 공고
