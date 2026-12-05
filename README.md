@@ -25,7 +25,7 @@
 | C1 측정 | 같은 공고로 "부족 스킬 + 할 일 3개" 정리: 손으로 할 때 vs JobMate, 3명 이상 스톱워치 → [docs/MEASURE.md](docs/MEASURE.md) | 측정 전 |
 | C2 대체재 | 채용 사이트 알림: 키워드 매칭만, 내 경험과 대조 없음 / 범용 AI 챗봇: 매번 공고·이력 붙여넣기, 본 공고·지원 상태를 기억 못 함 → JobMate는 프로필 1회 입력, 본 공고 제외, 지원 상태 버튼 | — |
 | C3 1인당 임팩트 | 주 확인 횟수 × 1회 공고 수 × 1건당 절감 시간 (숫자는 MEASURE.md에서) | 측정 전 |
-| C4 신뢰성 | 공고 상세에 원문 근거 문장·출처 링크, 적합도 계산식 표시, 이력에 없는 경험은 초안에 `[보완 필요]`, 초안 직접 수정 | 로컬 확인 |
+| C4 신뢰성 | 공고 상세에 원문 근거 문장·출처 링크, 적합도 계산식 표시, 이력에 없는 경험은 초안에 `[보완 필요]`, 초안 직접 수정. 공고 요건 규칙 추출 일치율: 예시 공고 8건 필수 22/22·우대 23/25, 전체 45/47(96%) (`node scripts/eval-extract.mjs`, 정답 라벨은 에이전트가 원문에서 작성·사람 검수 전) | 로컬 확인 |
 
 ## 실행
 ```bash
@@ -37,7 +37,7 @@ npm run server     # API 서버(:8080, server/ 준비 후). 서버가 없어도 
 ```
 
 ## 구조
-- 프런트: React + Vite + TypeScript, 해시 라우터, 저장은 브라우저 localStorage
+- 프런트: React + Vite + TypeScript, 해시 라우터, 저장은 브라우저 localStorage. 배포 데모의 예시 경로는 출처 링크가 있는 실제 공고 스냅샷으로 동작
 - 서버: Node(Cloud Run) + Gemini Flash. 키는 서버 환경변수에만 둔다
 - 배포: Firebase Hosting(`dist/`) + `/api/**` → Cloud Run (`npm run deploy`). 서버 배포 전에는 `npm run deploy:web:static`(정적만)
 - 기획: [docs/PRD.md](docs/PRD.md), 팀 분담: [docs/TEAM.md](docs/TEAM.md), 해커톤 하네스: [docs/HARNESS.md](docs/HARNESS.md)

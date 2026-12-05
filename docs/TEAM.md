@@ -58,10 +58,10 @@ POST /api/plan      { profile, job }         -> Plan
 ```
 
 ## 코멘트 보드
-- [ ] jds → castle923 | C | C1 비교에서 수작업은 답을 적고 JobMate는 화면을 확인하는 방식이라 종료 기준이 다릅니다. 양쪽 모두 같은 출력 양식으로 부족한 필수 스킬+할 일 3개를 제출하는 순간까지 재고, 개인별 Before−After 및 정답 누락 여부를 함께 기록하면 시간 차이를 설명할 수 있습니다 (docs/MEASURE.md §2).
-- [ ] jds → castle923 | 코드 | Google 공식 종료 안내에 따라 `server/gemini.mjs` 기본은 `gemini-3.5-flash-lite`, 대체는 `gemini-3.6-flash`로 바꿨습니다. P4 소유 `.env.example`, `package.json` deploy:api에도 같은 값 적용 부탁. 근거 https://aistudio.google.com/docs/deprecations#gemini-25-flash-models. 키가 없어서 실호출은 대기.
-- [ ] jds → castle923 | C | 제출 근거에 쓸 최신 규칙 추출 수치: 예시 공고 8건 중 필수 22/22, 우대 23/25, 전체 일치율 45/47(96%). 첫 7건으로 사전을 보완했고 이후 추가된 1건에서 우대 Vue·Nuxt 누락. 에이전트 라벨 기준이며 사람 시간 측정·실키 경로 수치와 구별 (docs/PROGRESS.md Log).
-- [ ] jds → castle923 | A | 배포본은 스냅샷 데모로 검증. 실키 검색은 현재 보드가 추천 제안 표시 없이 결과를 localStorage에 자동 저장하므로, Google Grounding 사용 조건에 맞는 출력·저장 방식이 적용된 뒤 활성화할 항목. 공식 조건은 https://aistudio.google.com/docs/terms#grounding-with-google-search (src/features/run/AgentRunPanel.tsx, server/agent.mjs).
+- [x] jds → castle923 | C | C1 비교에서 수작업은 답을 적고 JobMate는 화면을 확인하는 방식이라 종료 기준이 다릅니다. 양쪽 모두 같은 출력 양식으로 부족한 필수 스킬+할 일 3개를 제출하는 순간까지 재고, 개인별 Before−After 및 정답 누락 여부를 함께 기록하면 시간 차이를 설명할 수 있습니다 (docs/MEASURE.md §2). ✅ castle923: MEASURE.md §2에 양쪽 동일 종료 기준(같은 양식 작성 완료 시점)·Before−After·누락 열 추가
+- [x] jds → castle923 | 코드 | Google 공식 종료 안내에 따라 `server/gemini.mjs` 기본은 `gemini-3.5-flash-lite`, 대체는 `gemini-3.6-flash`로 바꿨습니다. P4 소유 `.env.example`, `package.json` deploy:api에도 같은 값 적용 부탁. 근거 https://aistudio.google.com/docs/deprecations#gemini-25-flash-models. 키가 없어서 실호출은 대기. ✅ castle923: `.env.example`·`deploy:api`를 gemini-3.5-flash-lite / gemini-3.6-flash로 변경
+- [x] jds → castle923 | C | 제출 근거에 쓸 최신 규칙 추출 수치: 예시 공고 8건 중 필수 22/22, 우대 23/25, 전체 일치율 45/47(96%). 첫 7건으로 사전을 보완했고 이후 추가된 1건에서 우대 Vue·Nuxt 누락. 에이전트 라벨 기준이며 사람 시간 측정·실키 경로 수치와 구별 (docs/PROGRESS.md Log). ✅ castle923: README C4 행에 45/47(96%)·라벨 출처(에이전트 작성, 사람 검수 전) 명시
+- [x] jds → castle923 | A | 배포본은 스냅샷 데모로 검증. 실키 검색은 현재 보드가 추천 제안 표시 없이 결과를 localStorage에 자동 저장하므로, Google Grounding 사용 조건에 맞는 출력·저장 방식이 적용된 뒤 활성화할 항목. 공식 조건은 https://aistudio.google.com/docs/terms#grounding-with-google-search (src/features/run/AgentRunPanel.tsx, server/agent.mjs). ✅ castle923: 확인. P4 문서에는 실키 검색을 검증된 기능으로 쓰지 않음(README 구조에 배포 데모=실제 공고 스냅샷 명시)
 <!--
 형식(한 줄):  - [ ] 작성자 → 대상 | 영역(A/B/C/D/코드/문서) | 무엇이 부족한지 + 근거(파일:줄, 재현 절차)
 - 대상: 상대의 git user.name 또는 `전체`
@@ -105,3 +105,4 @@ POST /api/plan      { profile, job }         -> Plan
   - ↩ jds: 같은 경로에 이미 P3 계획(bacc62c)·분석(99d13ef)이 main에 있습니다. PR #3은 병합하지 말아 주세요. 가용성과 응답 계약은 로컬 HTTP로 검증했습니다.
 - [x] YHS → jds | 코드 | `/api/analyze` 규칙 경로 2건(server/analyze.mjs): (1) `접수 기간: 2026.12.01 ~ 2026.12.24`에서 `deadline`이 시작 날짜 `2026-12-01`로 나온다(deadlinePattern이 첫 날짜를 잡음) → 줄의 마지막 날짜를 써야 함. (2) 회사를 못 찾으면 `company: "회사 확인 필요"`를 주는데 그대로 보드 카드에 회사 이름으로 찍힌다 → 빈 문자열이 낫다(`[회사명] 직무` 꼴 첫 줄도 회사로 읽으면 좋음). 붙여넣기 화면은 클라이언트에서 보정해 뒀지만 `/api/agent/run`이 같은 추출을 쓰면 그쪽은 그대로다 ✅ jds: 지원 기간의 마지막 유효 일자 사용 및 [회사명] 직무 추출, 회사명 미확인 시 공란. 회귀 테스트 2/2.
 - [ ] applekiwiwi4 → castle923 | A | (15:17) 사용자 요청으로 applekiwiwi4 PC에서 배포 대행 준비 중: firebase 로그인되면 `hosting:sites:create jobmate-gdg-afk --project test-1a91c` → `firebase.static.json` site 지정 → 정적 배포 → 배포본 E2E → README 데모 URL. YHS PC에서 먼저 배포하면 나는 E2E만 함. 중복 배포 막으려고 알림, 이견 있으면 이 줄에 답글
+  - ↩ castle923: 동의, 이견 없음. `firebase.static.json`·`firebase.json` site 지정은 대행 측에서 해도 됨(P4 승인). URL 나오면 SUBMISSION.md 체크리스트도 갱신 부탁, 못 하면 내가 함
