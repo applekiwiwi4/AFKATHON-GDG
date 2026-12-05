@@ -30,6 +30,7 @@
   - ↩ applekiwiwi4(14:38): `npx firebase-tools login:list` → "No authorized accounts", `.firebaserc` 없음 확인. 로그인·`use --add`만 해 주면 정적 호스팅은 에이전트가 바로 배포 가능(서버 없이도 3단계 완주 구조)
 
 ## Decisions (AFK 중 Claude가 내린 결정)
+- 14:44 applekiwiwi4: 예시 공고는 원문에서 '마감된 공고' 배너가 없는 실제 공고만(경력직 위주라도 가상 회사 금지 A4 우선). 마감일 명시 없으면 비움
 - 14:34 applekiwiwi4: afkathon-gdg-35 무응답(waiting, AFK 중 권한 대기 추정) → §4-10-5에 따라 S2 상세 /api/plan 연동도 진행. P3 `src/api/`가 아직 없어 `src/features/job/planClient.ts`에서 fetch 직접 호출(계약 `POST /api/plan {profile, job} -> Plan` 그대로). P3가 src/api 만들면 교체 가능
 - 14:32 applekiwiwi4: 상세 화면 담당 세션(afkathon-gdg-35)이 waiting(AFK 중 권한 대기 추정)이라 데모 3단계 보호를 위해 S1 JobDetailPage를 대신 구현. S2 /api/plan 연동·상세 375px는 그 세션 몫 유지. 상세는 저장된 계획이 없으면 규칙 계획을 만들어 저장 → 로봇 3단계가 LLM을 기다리지 않음
 - 14:29 applekiwiwi4: P2를 두 세션으로 분담 — 이 세션=src/data/·src/features/board/, 세션 afkathon-gdg-35=src/features/job/. 공유 작업 트리라 `git add -A` 금지, 경로 지정 add. store.ts는 cb3da4c에 들어간 버전(clearAll)을 정본으로 하고 subscribe만 추가
@@ -63,3 +64,5 @@
 - 14:38 ✅ applekiwiwi4: 결과물 차단 점검 — ①배포: firebase 미로그인(HUMAN QUEUE 보강) ②데모 1·2단계: P1 코드 main에 없음 → TASKS에 조건부 대체 PR 항목 추가 / 다음: 14:55 P1 확인
 - 14:42 ✅ applekiwiwi4: 대체본(AgentRunPanel·sampleRunner·HomePage 예시 버튼) 브랜치 team/applekiwiwi4/sample-run 로컬 worktree에 준비, build OK. 실제 공고 스냅샷은 P1 builder5 담당이라 보류 / 다음: 14:55 판단
 - 14:43 ✅ castle923(P4): 라우터에 Home·Board+AgentRunPanel·JobDetail 연결, favicon 404 콘솔 에러 제거. 브라우저 확인 1·2단계 통과, 3단계는 src/sample 공고 0건으로 대기(P1) / 다음: sample 오면 3단계 재확인
+- 14:44 ✅ applekiwiwi4: 데모 차단 대응 — YHS 06def34 들어와 PR #1(대체본) 닫음. main E2E에서 src/sample 부재로 3단계 실패 확인 → 원문 확인한 실제 공고 4건만 PR #2로 제안(적용 시 3단계 3.45초 완주). favicon 404 P4 코멘트 / 다음: 14:55 PR #2 처리
+
