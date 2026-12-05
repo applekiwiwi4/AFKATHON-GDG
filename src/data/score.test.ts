@@ -28,6 +28,12 @@ describe('skillsFromResume', () => {
   it('falls back to dictionary scan without section', () => {
     expect(skillsFromResume('리액트와 타입스크립트로 쇼핑몰을 만들고 AWS에 배포')).toEqual(['React', 'TypeScript', 'AWS']);
   });
+  it('stops at the section line when the list is inline (YHS 재현)', () => {
+    expect(skillsFromResume(['보유 기술: React, Git', '프로젝트: 일정 관리 웹앱 (프런트엔드 담당, 3개월)'].join('\n'))).toEqual(['React', 'Git']);
+  });
+  it('multi-line list stops at a key: value line', () => {
+    expect(skillsFromResume(['보유 기술', '- React, Git', '프로젝트: 일정 관리 웹앱, 3개월'].join('\n'))).toEqual(['React', 'Git']);
+  });
   it('no false hits from short aliases', () => {
     expect(skillsFromResume('I like to go to the gym, next week')).toEqual([]);
   });

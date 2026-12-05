@@ -80,13 +80,15 @@ export function skillsFromResume(text: string): string[] {
     const chunk: string[] = [];
     const inline = lines[start].match(SECTION_RE)?.[2] ?? '';
     if (inline.trim()) chunk.push(inline);
-    for (let i = start + 1; i < lines.length; i++) {
+    // 섹션 줄에 목록이 같이 있으면 그 줄에서 끝낸다(다음 줄은 다른 항목)
+    for (let i = start + 1; !inline.trim() && i < lines.length; i++) {
       const l = lines[i];
       if (!l.trim()) {
         if (chunk.length) break;
         continue;
       }
       if (HEADING_RE.test(l) && !/[,，/·|]/.test(l)) break;
+      if (/^[^:：]{1,20}[:：]\s*\S/.test(l.replace(/^[\s\-*•]+/, ''))) break; // '프로젝트: ...' 같은 다른 항목
       chunk.push(l);
     }
     const items = chunk

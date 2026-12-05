@@ -76,3 +76,5 @@
 - 14:46 ✅ castle923(P4): 로컬 빌드(vite preview) 브라우저 3단계 완주 — 예시 프로필→#/board, 에이전트 실행 6단계 완료·카드 표시, 준비 계획 보기→#/job/wanted-375849(적합도표·할 일 3·초안·근거). 콘솔 에러 0 / 다음: 배포(로그인 대기)·README 근거
 - 15:00 ✅ [YHS/builder] 에이전트 실행 서버 연결(`src/features/run/serverRunner.ts`): 내 프로필은 `POST /api/agent/run`(45초 제한), 네트워크 오류·2xx 아님·JSON 아님·시간 초과면 예시 실행기로 대체하고 안내 문구 표시. 예시 프로필은 서버를 부르지 않고 스냅샷으로 바로 실행. Chrome 로컬 빌드(서버 꺼짐) 검증: 예시 프로필 2.7초·요청 0건, 내 프로필 2.8초에 대체 실행·안내 문구·공고 4건 → `준비 계획 보기` → 할 일 표시. 테스트 60/60, build OK. 실제 서버 응답으로는 아직 확인 못 함(P3 `server/` 없음) / 다음: P3 서버가 올라오면 실제 응답으로 재확인
 - 14:49 ✅ castle923(P4): 배포 설정 검증(build→dist/, test 57/57), Cloud Run 없이도 올릴 수 있게 firebase.static.json·deploy:web:static 추가, README 실행법 보정. 실제 배포는 로그인 대기(HUMAN QUEUE) / 다음: Session 3 README 근거
+- 14:50 ✅ applekiwiwi4: ①기술 요건 없는 공고 '적합도 판단 불가'·맨 뒤 정렬 ②YHS 코멘트 skillsFromResume 다음 줄 오독 수정 ③PR #2 중복이라 닫음. 테스트 55/55, build OK, **main 통합 E2E: 예시 프로필로 체험하기→에이전트 실행(4건)→준비 계획 보기 3.46초 완주, 콘솔 에러 0** / 다음: 배포 대기(HUMAN QUEUE)
+
