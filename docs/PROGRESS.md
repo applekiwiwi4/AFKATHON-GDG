@@ -53,6 +53,10 @@
   - 시도한 것: 덮어쓰지 않도록 별도 사이트를 만들려 했으나(`firebase hosting:sites:create`) 이 PC의 Claude Code 권한 설정이 거부했다. 우회하지 않았다
   - 제안 해결책(YHS PC에서 2분): `cd D:\workspace\wt-builder` → `firebase hosting:sites:create jobmate-gdg-afk --project test-1a91c` → `firebase.static.json`의 hosting에 `"site": "jobmate-gdg-afk"` 추가 → `npm run build` → `firebase deploy --only hosting --config firebase.static.json --project test-1a91c` → README에 `데모 URL: https://jobmate-gdg-afk.web.app`. 사이트 ID가 이미 쓰이고 있으면 다른 이름으로
   - 대안: 예전 연습 앱을 덮어써도 되면 사이트 생성 없이 `firebase deploy --only hosting --config firebase.static.json --project test-1a91c` 한 줄. 또는 에이전트가 배포하도록 권한 규칙을 허용
+- [ ] [긴급] applekiwiwi4 PC firebase 로그인 1회 → 에이전트가 배포 대행 (applekiwiwi4, 15:18)
+  - 문제: 데모 URL만 없음. YHS PC 경로(위 'Firebase 사이트 생성')가 안 되면 이 PC에서 배포 가능하지만 firebase 미로그인
+  - 제안 해결책(1분): applekiwiwi4 Claude 세션 프롬프트에 `! npx -y firebase-tools login` → test-1a91c 권한 있는 Google 계정으로 로그인. 이후 에이전트가 사이트 생성·배포·E2E·README 기입
+  - 대안: YHS PC에서 위 'Firebase 사이트 생성 1회' 절차
 
 ## Decisions (AFK 중 Claude가 내린 결정)
 - 14:55 jds: Google Grounding 검색은 제공 조건의 검색 제안 동반 표시와 저장 제한을 적용한 뒤 공개 사용. 현 제출 데모는 기존 정적 스냅샷 경로로 검증. 공식 조건은 https://aistudio.google.com/docs/terms#grounding-with-google-search.
@@ -171,3 +175,5 @@
 - 15:15 ⏸ applekiwiwi4: 막힌 파트 없음, 차단은 사람 조치뿐 / 다음: 대기
 - 15:15 ⏸ applekiwiwi4: 10번째 무작업 점검 — 사람 조치(Firebase 사이트 생성)만 남음. README URL 감시는 15:30까지 백그라운드 진행 / 다음: URL 생기면 배포본 E2E
 - 15:16 ⏸ applekiwiwi4: 사용자 '진행' → 이 PC에서 배포 대행 준비. firebase 미로그인이라 사람에게 `! npx -y firebase-tools login` 요청, TASKS에 조건부 배포 항목 추가 / 다음: 로그인 확인 후 배포
+- 15:18 ⏸ applekiwiwi4: 배포 대행 [!] — firebase 미로그인, HUMAN QUEUE 등록. 백그라운드로 로그인·README URL 감시(~15:30) / 다음: 로그인되면 재개
+
